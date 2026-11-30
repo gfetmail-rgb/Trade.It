@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Trade.It
@@ -16,63 +16,38 @@ namespace Trade.It
                     return;
 
                 active = value;
-                Invalidate();
+                ApplyVisualState();
             }
         }
 
         public FullScreenToggleButton()
         {
-            SetStyle(
-                ControlStyles.UserPaint |
-                ControlStyles.AllPaintingInWmPaint |
-                ControlStyles.OptimizedDoubleBuffer,
-                true);
-
-            FlatStyle = FlatStyle.Flat;
-            FlatAppearance.BorderSize = 1;
+            ApplyVisualState();
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        private void ApplyVisualState()
         {
-            var rect = ClientRectangle;
-            rect.Width--;
-            rect.Height--;
-
-            var backgroundColor = active
-                ? Color.FromArgb(219, 234, 250)
-                : SystemColors.Control;
-            var foregroundColor = SystemColors.ControlText;
-            var borderColor = active
-                ? Color.FromArgb(154, 193, 235)
-                : SystemColors.ControlDark;
-
-            using var background = new SolidBrush(backgroundColor);
-            using var border = new Pen(borderColor);
-
-            e.Graphics.FillRectangle(background, rect);
-            e.Graphics.DrawRectangle(border, rect);
-
-            if (Image != null)
+            if (active)
             {
-                var imageBounds = new Rectangle(
-                    (ClientRectangle.Width - Image.Width) / 2,
-                    (ClientRectangle.Height - Image.Height) / 2,
-                    Image.Width,
-                    Image.Height);
-                e.Graphics.DrawImage(Image, imageBounds);
+                UseVisualStyleBackColor = false;
+                FlatStyle = FlatStyle.Flat;
+                FlatAppearance.BorderSize = 1;
+                BackColor = Color.FromArgb(205, 226, 247);
+                ForeColor = SystemColors.ControlText;
+                FlatAppearance.BorderColor = Color.FromArgb(145, 187, 234);
+                FlatAppearance.MouseOverBackColor = Color.FromArgb(190, 218, 247);
+                FlatAppearance.MouseDownBackColor = Color.FromArgb(170, 205, 244);
             }
             else
             {
-                TextRenderer.DrawText(
-                    e.Graphics,
-                    Text,
-                    Font,
-                    ClientRectangle,
-                    foregroundColor,
-                    TextFormatFlags.HorizontalCenter |
-                    TextFormatFlags.VerticalCenter |
-                    TextFormatFlags.SingleLine);
+                // در حالت غیرفعال دقیقاً از رندر استاندارد دکمه‌های ویندوز استفاده می‌شود.
+                UseVisualStyleBackColor = true;
+                FlatStyle = FlatStyle.Standard;
+                ForeColor = SystemColors.ControlText;
+                FlatAppearance.BorderSize = 1;
             }
+
+            Invalidate();
         }
     }
 }
