@@ -39,11 +39,11 @@ namespace Trade.It
             rect.Height--;
 
             var backgroundColor = active
-                ? Color.FromArgb(226, 238, 251)
+                ? Color.FromArgb(219, 234, 250)
                 : SystemColors.Control;
             var foregroundColor = SystemColors.ControlText;
             var borderColor = active
-                ? Color.FromArgb(174, 205, 239)
+                ? Color.FromArgb(154, 193, 235)
                 : SystemColors.ControlDark;
 
             using var background = new SolidBrush(backgroundColor);
