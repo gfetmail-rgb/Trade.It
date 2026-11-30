@@ -1246,15 +1246,15 @@ namespace Trade.It
         {
             if (active)
             {
-                // پس‌زمینهٔ آبی بسیار ملایم تا آیکون و متن خوانا باقی بمانند.
+                // پس‌زمینهٔ آبی روشن با شدت ۲۵ درصد بیشتر، بدون کاهش خوانایی آیکون.
                 button.UseVisualStyleBackColor = false;
                 button.FlatStyle = FlatStyle.Flat;
                 button.FlatAppearance.BorderSize = 1;
-                button.BackColor = System.Drawing.Color.FromArgb(232, 242, 252);
+                button.BackColor = System.Drawing.Color.FromArgb(226, 238, 251);
                 button.ForeColor = SystemColors.ControlText;
-                button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(190, 215, 242);
-                button.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(220, 235, 250);
-                button.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(208, 228, 248);
+                button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(174, 205, 239);
+                button.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(211, 230, 249);
+                button.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(196, 221, 246);
             }
             else
             {
