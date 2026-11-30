@@ -1246,20 +1246,19 @@ namespace Trade.It
         {
             if (active)
             {
-                // فقط در حالت فعال، دکمه به حالت آبی تغییر می‌کند.
+                // پس‌زمینهٔ آبی بسیار ملایم تا آیکون و متن خوانا باقی بمانند.
                 button.UseVisualStyleBackColor = false;
                 button.FlatStyle = FlatStyle.Flat;
                 button.FlatAppearance.BorderSize = 1;
-                button.BackColor = SystemColors.Highlight;
-                button.ForeColor = SystemColors.HighlightText;
-                button.FlatAppearance.BorderColor = SystemColors.Highlight;
-                button.FlatAppearance.MouseOverBackColor = SystemColors.Highlight;
-                button.FlatAppearance.MouseDownBackColor = SystemColors.Highlight;
+                button.BackColor = Color.FromArgb(232, 242, 252);
+                button.ForeColor = SystemColors.ControlText;
+                button.FlatAppearance.BorderColor = Color.FromArgb(190, 215, 242);
+                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 235, 250);
+                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(208, 228, 248);
             }
             else
             {
-                // در حالت عادی هیچ رنگی به‌صورت دستی تحمیل نمی‌شود.
-                // با فعال بودن VisualStyle، ظاهر دقیقاً از Theme/Designer ویندوز گرفته می‌شود.
+                // در حالت عادی ظاهر از Theme/Designer ویندوز گرفته می‌شود.
                 button.UseVisualStyleBackColor = true;
                 button.FlatStyle = FlatStyle.Standard;
                 button.ForeColor = SystemColors.ControlText;
