@@ -49,8 +49,8 @@ namespace Trade.It
         private static Image CreateActiveImage(Image source)
         {
             var bitmap = new Bitmap(source);
-            const double originalWeight = 0.20;
-            const double blueWeight = 0.80;
+            const double originalWeight = 0.60;
+            const double blueWeight = 0.40;
             var accent = Color.FromArgb(80, 170, 245);
 
             for (var y = 0; y < bitmap.Height; y++)
