@@ -35,7 +35,7 @@ namespace Trade.It
             var set = new IconSet
             {
                 Normal = normalImage,
-                Active = active == null ? CreateActiveImage(normalImage) : FitImage(active),
+                Active = CreateActiveImage(normalImage),
                 Success = success == null ? null : FitImage(success)
             };
 
