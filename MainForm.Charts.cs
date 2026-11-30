@@ -1250,11 +1250,11 @@ namespace Trade.It
                 button.UseVisualStyleBackColor = false;
                 button.FlatStyle = FlatStyle.Flat;
                 button.FlatAppearance.BorderSize = 1;
-                button.BackColor = System.Drawing.Color.FromArgb(226, 238, 251);
+                button.BackColor = System.Drawing.Color.FromArgb(219, 234, 250);
                 button.ForeColor = SystemColors.ControlText;
-                button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(174, 205, 239);
-                button.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(211, 230, 249);
-                button.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(196, 221, 246);
+                button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(154, 193, 235);
+                button.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(200, 224, 248);
+                button.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(182, 213, 244);
             }
             else
             {
