@@ -773,7 +773,7 @@ namespace Trade.It
             // 
             // drawSdpButton
             //
-            drawSdpButton.Image = (Image)resources.GetObject("drawFibonacciExtensionButton.Image");
+            drawSdpButton.Image = CreateSdpToolbarIcon();
             drawSdpButton.Location = new Point(801, 46);
             drawSdpButton.Name = "drawSdpButton";
             drawSdpButton.RightToLeft = RightToLeft.Yes;
