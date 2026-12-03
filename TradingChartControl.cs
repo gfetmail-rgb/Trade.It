@@ -642,7 +642,7 @@ namespace Trade.It
                     FontSize = item.FontSize ?? 26f,
                     Date1 = item.Date1 ?? GetPointDate(x1),
                     Date2 = item.Date2 ?? GetPointDate(x2),
-                    StrokeColor = item.StrokeColorArgb.HasValue ? Color.FromArgb(item.StrokeColorArgb.Value) : (tool == AdvancedDrawingTool.FibonacciRetracement ? ChartAppearanceSettings.FibonacciRetracementColor : ChartAppearanceSettings.TextLabelColor),
+                    StrokeColor = item.StrokeColorArgb.HasValue ? Color.FromArgb(item.StrokeColorArgb.Value) : (tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci ? ChartAppearanceSettings.FibonacciRetracementColor : ChartAppearanceSettings.TextLabelColor),
                     StrokeWidth = item.StrokeWidth,
                     StrokeStyle = item.StrokeStyle
                 });
