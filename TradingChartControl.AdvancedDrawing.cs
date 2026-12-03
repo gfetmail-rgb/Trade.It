@@ -364,7 +364,7 @@ namespace Trade.It
                 Y2 = y2,
                 Date1 = DataXToDate(x1),
                 Date2 = DataXToDate(x2),
-                StrokeColor = ChartAppearanceSettings.FibonacciRetracementColor,
+                StrokeColor = tool == AdvancedDrawingTool.SdpFibonacci ? ChartAppearanceSettings.SdpFibonacciColor : ChartAppearanceSettings.FibonacciRetracementColor,
                 StrokeWidth = LineAppearanceSettings.DrawingLineWidth,
                 StrokeStyle = LineAppearanceSettings.DrawingLineStyle.ToString()
             });
@@ -441,9 +441,11 @@ namespace Trade.It
             {
                 var d = advancedDrawings[i];
                 var isSelected = IsDrawingSelected(DrawingSelectionKind.Advanced, i);
-                var color = d.StrokeColor ?? (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci
-                    ? ChartAppearanceSettings.FibonacciRetracementColor
-                    : ChartAppearanceSettings.TextLabelColor);
+                var color = d.Tool == AdvancedDrawingTool.SdpFibonacci
+                    ? ChartAppearanceSettings.SdpFibonacciColor
+                    : d.StrokeColor ?? (d.Tool == AdvancedDrawingTool.FibonacciRetracement
+                        ? ChartAppearanceSettings.FibonacciRetracementColor
+                        : ChartAppearanceSettings.TextLabelColor);
                 var baseWidth = d.StrokeWidth ?? LineAppearanceSettings.DrawingLineWidth;
                 var width = isSelected ? baseWidth + 0.9f : baseWidth;
                 using var pen = new Pen(color, width) { DashStyle = GetDrawingDashStyle(d.StrokeStyle) };
@@ -458,7 +460,7 @@ namespace Trade.It
 
             if (advancedDrawingInProgress && (activeAdvancedDrawingTool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci) && IsInsidePlot(advancedDrawingCurrentPoint))
             {
-                using var previewPen = new Pen(ChartAppearanceSettings.FibonacciRetracementColor, LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
+                using var previewPen = new Pen(activeAdvancedDrawingTool == AdvancedDrawingTool.SdpFibonacci ? ChartAppearanceSettings.SdpFibonacciColor : ChartAppearanceSettings.FibonacciRetracementColor, LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
                 DrawFibonacciLevels(g, previewPen, labelBrush, advancedDrawingStartPoint, advancedDrawingCurrentPoint, activeAdvancedDrawingTool == AdvancedDrawingTool.SdpFibonacci);
             }
 
@@ -538,15 +540,7 @@ namespace Trade.It
             // Point 1 is the 100% anchor and point 2 is the 0% anchor.
             // Values above 100% are Fibonacci extensions beyond point 1.
             IEnumerable<(float Value, string Text)> levels = sdp
-                ? new (float Value, string Text)[]
-                {
-                    (1.0f, "1"),
-                    (1.5f, "1.5"),
-                    (2.0f, "2"),
-                    (2.5f, "2.5"),
-                    (3.5f, "3.5"),
-                    (4.0f, "4")
-                }
+                ? ChartAppearanceSettings.GetEnabledSdpFibonacciLevels()
                 : ChartAppearanceSettings.GetEnabledFibonacciRetracementLevels();
 
             foreach (var level in levels)
