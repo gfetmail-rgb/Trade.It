@@ -243,6 +243,7 @@ namespace Trade.It
             drawingColorKeys[fibonacciExtensionColorButton] = nameof(ChartAppearanceSettings.FibonacciExtensionColor);
             drawingColorKeys[measureColorButton] = nameof(ChartAppearanceSettings.MeasureColor);
             foreach (var pair in drawingColorKeys) SetColorButton(pair.Key, GetDrawingColor(pair.Value));
+            if (sdpFibonacciColorButton != null) SetColorButton(sdpFibonacciColorButton, ChartAppearanceSettings.SdpFibonacciColor);
         }
 
         private void AttachColorEvents()
