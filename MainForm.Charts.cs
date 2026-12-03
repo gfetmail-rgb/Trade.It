@@ -594,6 +594,7 @@ namespace Trade.It
             shortPositionShapeMenuItem.Click += (_, _) => ActivateDrawingTool(ChartDrawingTool.ShortPosition, drawRectangleButton);
             hollowArrowShapeMenuItem.Click += (_, _) => ActivateDrawingTool(ChartDrawingTool.HollowArrow, drawRectangleButton);
             drawFibonacciButton.Click += (_, _) => ActivateAdvancedDrawingTool(AdvancedDrawingSelection.Fibonacci, drawFibonacciButton);
+            drawSdpButton.Click += (_, _) => ActivateAdvancedDrawingTool(AdvancedDrawingSelection.SDP, drawSdpButton);
             drawTextButton.Click += (_, _) => ActivateAdvancedDrawingTool(AdvancedDrawingSelection.Text, drawTextButton);
             drawPitchforkButton.Click += (_, _) => ActivateExtraDrawingTool(ExtraDrawingSelection.Pitchfork, drawPitchforkButton);
             drawFibonacciExtensionButton.Click += (_, _) => ActivateExtraDrawingTool(ExtraDrawingSelection.FibonacciExtension, drawFibonacciExtensionButton);
@@ -625,6 +626,7 @@ namespace Trade.It
         private enum AdvancedDrawingSelection
         {
             Fibonacci,
+            SDP,
             Text,
             QuestionMark,
             ExclamationMark
@@ -674,6 +676,9 @@ namespace Trade.It
             {
                 case AdvancedDrawingSelection.Fibonacci:
                     chart.ActivateFibonacciRetracement();
+                    break;
+                case AdvancedDrawingSelection.SDP:
+                    chart.ActivateSdpFibonacci();
                     break;
                 case AdvancedDrawingSelection.Text:
                     chart.ActivateTextLabel();
@@ -775,7 +780,7 @@ namespace Trade.It
             SetToggleButtonState(drawHorizontalRayButton, false);
             SetToggleButtonState(drawTrendLineArrowButton, false);
             SetToggleButtonState(drawRectangleButton, false);
-            SetToggleButtonState(drawFibonacciButton, false); SetToggleButtonState(drawTextButton, false);
+            SetToggleButtonState(drawFibonacciButton, false); SetToggleButtonState(drawSdpButton, false); SetToggleButtonState(drawTextButton, false);
             SetToggleButtonState(drawPitchforkButton, false);
             SetToggleButtonState(drawFibonacciExtensionButton, false);
             SetToggleButtonState(drawMeasureButton, false);
