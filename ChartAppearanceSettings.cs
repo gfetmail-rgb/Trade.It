@@ -30,6 +30,8 @@ namespace Trade.It
             public int MeasureColor { get; set; } = Color.FromArgb(155, 80, 45).ToArgb();
             public int FibonacciRetracementLevelsMask { get; set; } = (1 << 10) - 1;
             public int FibonacciExtensionLevelsMask { get; set; } = (1 << 10) - 1;
+            public int SdpFibonacciColor { get; set; } = Color.FromArgb(155, 80, 45).ToArgb();
+            public int SdpFibonacciLevelsMask { get; set; } = (1 << 6) - 1;
         }
 
         private static readonly string FilePath = Path.Combine(
@@ -61,6 +63,8 @@ namespace Trade.It
         public static Color MeasureColor { get; private set; } = Color.FromArgb(155, 80, 45);
         public static int FibonacciRetracementLevelsMask { get; private set; } = (1 << 15) - 1;
         public static int FibonacciExtensionLevelsMask { get; private set; } = (1 << 10) - 1;
+        public static Color SdpFibonacciColor { get; private set; } = Color.FromArgb(155, 80, 45);
+        public static int SdpFibonacciLevelsMask { get; private set; } = (1 << 6) - 1;
 
         private static readonly (float Value, string Text)[] AllFibonacciLevels =
         {
@@ -141,7 +145,9 @@ namespace Trade.It
                     FibonacciExtensionColor = FibonacciExtensionColor.ToArgb(),
                     MeasureColor = MeasureColor.ToArgb(),
                     FibonacciRetracementLevelsMask = FibonacciRetracementLevelsMask,
-                    FibonacciExtensionLevelsMask = FibonacciExtensionLevelsMask
+                    FibonacciExtensionLevelsMask = FibonacciExtensionLevelsMask,
+                    SdpFibonacciColor = SdpFibonacciColor.ToArgb(),
+                    SdpFibonacciLevelsMask = SdpFibonacciLevelsMask
                 };
                 File.WriteAllText(FilePath, JsonSerializer.Serialize(stored, new JsonSerializerOptions { WriteIndented = true }));
             }
@@ -231,6 +237,8 @@ namespace Trade.It
             MeasureColor = Color.FromArgb(stored.MeasureColor);
             FibonacciRetracementLevelsMask = stored.FibonacciRetracementLevelsMask & ((1 << 15) - 1);
             FibonacciExtensionLevelsMask = stored.FibonacciExtensionLevelsMask & ((1 << 10) - 1);
+            SdpFibonacciColor = Color.FromArgb(stored.SdpFibonacciColor);
+            SdpFibonacciLevelsMask = stored.SdpFibonacciLevelsMask & ((1 << 6) - 1);
             if (FibonacciRetracementLevelsMask == 0) FibonacciRetracementLevelsMask = (1 << 10) - 1;
             if (FibonacciExtensionLevelsMask == 0) FibonacciExtensionLevelsMask = (1 << 10) - 1;
         }
@@ -241,5 +249,12 @@ namespace Trade.It
         public static void SetInheritIndicators(bool value) => InheritIndicators = value;
         public static void SetFibonacciRetracementLevelsMask(int value) => FibonacciRetracementLevelsMask = value & ((1 << 15) - 1);
         public static void SetFibonacciExtensionLevelsMask(int value) => FibonacciExtensionLevelsMask = value & ((1 << 10) - 1);
+        public static void SetSdpFibonacciColor(Color value) => SdpFibonacciColor = value;
+        public static void SetSdpFibonacciLevelsMask(int value) => SdpFibonacciLevelsMask = value & ((1 << 6) - 1);
+        public static (float Value, string Text)[] GetEnabledSdpFibonacciLevels()
+        {
+            var levels = new (float Value, string Text)[] { (1f, "1"), (1.5f, "1.5"), (2f, "2"), (2.5f, "2.5"), (3.5f, "3.5"), (4f, "4") };
+            return levels.Where((_, index) => (SdpFibonacciLevelsMask & (1 << index)) != 0).ToArray();
+        }
     }
 }
