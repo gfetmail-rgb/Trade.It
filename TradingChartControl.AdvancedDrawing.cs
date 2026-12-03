@@ -336,7 +336,7 @@ namespace Trade.It
                 draggingDrawingIndex = -1;
                 draggingHandle = 0;
                 Capture = false;
-                Cursor = activeAdvancedDrawingTool == AdvancedDrawingTool.FibonacciRetracement
+                Cursor = activeAdvancedDrawingTool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci
                     ? Cursors.Cross
                     : Cursors.Default;
             }));
