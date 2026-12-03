@@ -537,15 +537,15 @@ namespace Trade.It
 
             // Point 1 is the 100% anchor and point 2 is the 0% anchor.
             // Values above 100% are Fibonacci extensions beyond point 1.
-            IEnumerable<(double Value, string Text)> levels = sdp
-                ? new (double Value, string Text)[]
+            IEnumerable<(float Value, string Text)> levels = sdp
+                ? new (float Value, string Text)[]
                 {
-                    (1.0, "1"),
-                    (1.5, "1.5"),
-                    (2.0, "2"),
-                    (2.5, "2.5"),
-                    (3.5, "3.5"),
-                    (4.0, "4")
+                    (1.0f, "1"),
+                    (1.5f, "1.5"),
+                    (2.0f, "2"),
+                    (2.5f, "2.5"),
+                    (3.5f, "3.5"),
+                    (4.0f, "4")
                 }
                 : ChartAppearanceSettings.GetEnabledFibonacciRetracementLevels();
 
