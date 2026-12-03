@@ -8,6 +8,7 @@ namespace Trade.It
         {
             None,
             FibonacciRetracement,
+            SdpFibonacci,
             TextLabel,
             QuestionMark,
             ExclamationMark
@@ -53,6 +54,20 @@ namespace Trade.It
             activeAdvancedDrawingTool = activeAdvancedDrawingTool == AdvancedDrawingTool.FibonacciRetracement
                 ? AdvancedDrawingTool.None
                 : AdvancedDrawingTool.FibonacciRetracement;
+            advancedDrawingInProgress = false;
+            Cursor = activeAdvancedDrawingTool == AdvancedDrawingTool.None ? Cursors.Default : Cursors.Cross;
+            Focus();
+            Invalidate();
+        }
+
+        public void ActivateSdpFibonacci()
+        {
+            EnsureAdvancedDrawingEvents();
+            CancelDrawing();
+            CancelExtraDrawing();
+            activeAdvancedDrawingTool = activeAdvancedDrawingTool == AdvancedDrawingTool.SdpFibonacci
+                ? AdvancedDrawingTool.None
+                : AdvancedDrawingTool.SdpFibonacci;
             advancedDrawingInProgress = false;
             Cursor = activeAdvancedDrawingTool == AdvancedDrawingTool.None ? Cursors.Default : Cursors.Cross;
             Focus();
@@ -184,7 +199,7 @@ namespace Trade.It
                 }
 
                 advancedDrawingCurrentPoint = e.Location;
-                AddAdvancedFibonacci(advancedDrawingStartPoint, advancedDrawingCurrentPoint);
+                AddAdvancedFibonacci(advancedDrawingStartPoint, advancedDrawingCurrentPoint, activeAdvancedDrawingTool);
                 CancelAdvancedDrawing();
                 DeferAdvancedMouseState();
                 return;
@@ -233,12 +248,12 @@ namespace Trade.It
                         var resizeDelta = e.Location.X - draggingAdvancedLastPoint.X;
                         d.FontSize = Math.Clamp(d.FontSize + resizeDelta * 0.45f, 12f, 80f);
                     }
-                    else if (d.Tool == AdvancedDrawingTool.FibonacciRetracement && draggingAdvancedHandle == 1)
+                    else if ((d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci) && draggingAdvancedHandle == 1)
                     {
                         d.X1 = currentX;
                         d.Y1 = currentY;
                     }
-                    else if (d.Tool == AdvancedDrawingTool.FibonacciRetracement && draggingAdvancedHandle == 2)
+                    else if ((d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci) && draggingAdvancedHandle == 2)
                     {
                         d.X2 = currentX;
                         d.Y2 = currentY;
@@ -247,7 +262,7 @@ namespace Trade.It
                     {
                         d.X1 += dx;
                         d.Y1 += dy;
-                        if (d.Tool == AdvancedDrawingTool.FibonacciRetracement)
+                        if (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci)
                         {
                             d.X2 += dx;
                             d.Y2 += dy;
@@ -255,7 +270,7 @@ namespace Trade.It
                     }
 
                     d.Date1 = DataXToDate(d.X1);
-                    if (d.Tool == AdvancedDrawingTool.FibonacciRetracement)
+                    if (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci)
                         d.Date2 = DataXToDate(d.X2);
 
                     draggingAdvancedLastPoint = e.Location;
@@ -272,7 +287,7 @@ namespace Trade.It
             horizontalAxisDrag = false;
             verticalAxisDrag = false;
 
-            if (advancedDrawingInProgress && activeAdvancedDrawingTool == AdvancedDrawingTool.FibonacciRetracement)
+            if (advancedDrawingInProgress && (activeAdvancedDrawingTool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci))
             {
                 advancedDrawingCurrentPoint = e.Location;
                 Invalidate();
@@ -327,7 +342,7 @@ namespace Trade.It
             }));
         }
 
-        private void AddAdvancedFibonacci(Point start, Point end)
+        private void AddAdvancedFibonacci(Point start, Point end, AdvancedDrawingTool tool)
         {
             if (!TryGetAdvancedContext(out var plot, out var visibleCountForDrawing, out var min, out var max))
                 return;
@@ -342,7 +357,7 @@ namespace Trade.It
 
             advancedDrawings.Add(new AdvancedDrawing
             {
-                Tool = AdvancedDrawingTool.FibonacciRetracement,
+                Tool = tool,
                 X1 = x1,
                 Y1 = y1,
                 X2 = x2,
@@ -426,14 +441,14 @@ namespace Trade.It
             {
                 var d = advancedDrawings[i];
                 var isSelected = IsDrawingSelected(DrawingSelectionKind.Advanced, i);
-                var color = d.StrokeColor ?? (d.Tool == AdvancedDrawingTool.FibonacciRetracement
+                var color = d.StrokeColor ?? (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci
                     ? ChartAppearanceSettings.FibonacciRetracementColor
                     : ChartAppearanceSettings.TextLabelColor);
                 var baseWidth = d.StrokeWidth ?? LineAppearanceSettings.DrawingLineWidth;
                 var width = isSelected ? baseWidth + 0.9f : baseWidth;
                 using var pen = new Pen(color, width) { DashStyle = GetDrawingDashStyle(d.StrokeStyle) };
 
-                if (d.Tool == AdvancedDrawingTool.FibonacciRetracement)
+                if (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci)
                     DrawAdvancedFibonacci(g, pen, labelBrush, d, plot, visibleCountForDrawing, min, max, isSelected);
                 else if (d.Tool is AdvancedDrawingTool.QuestionMark or AdvancedDrawingTool.ExclamationMark)
                     DrawAdvancedMarker(g, pen, labelBrush, d, plot, visibleCountForDrawing, min, max, isSelected);
@@ -441,10 +456,10 @@ namespace Trade.It
                     DrawAdvancedText(g, pen, labelBrush, labelBack, d, plot, visibleCountForDrawing, min, max);
             }
 
-            if (advancedDrawingInProgress && activeAdvancedDrawingTool == AdvancedDrawingTool.FibonacciRetracement && IsInsidePlot(advancedDrawingCurrentPoint))
+            if (advancedDrawingInProgress && (activeAdvancedDrawingTool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci) && IsInsidePlot(advancedDrawingCurrentPoint))
             {
                 using var previewPen = new Pen(ChartAppearanceSettings.FibonacciRetracementColor, LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
-                DrawFibonacciLevels(g, previewPen, labelBrush, advancedDrawingStartPoint, advancedDrawingCurrentPoint);
+                DrawFibonacciLevels(g, previewPen, labelBrush, advancedDrawingStartPoint, advancedDrawingCurrentPoint, activeAdvancedDrawingTool == AdvancedDrawingTool.SdpFibonacci);
             }
 
         }
@@ -476,7 +491,7 @@ namespace Trade.It
         {
             var start = DateToScreen(d.Date1, d.X1, d.Y1, plot, visibleCountForDrawing, min, max);
             var end = DateToScreen(d.Date2, d.X2, d.Y2, plot, visibleCountForDrawing, min, max);
-            DrawFibonacciLevels(g, pen, labelBrush, start, end);
+            DrawFibonacciLevels(g, pen, labelBrush, start, end, d.Tool == AdvancedDrawingTool.SdpFibonacci);
             if (selected)
             {
                 DrawAdvancedHandle(g, start);
@@ -514,7 +529,7 @@ namespace Trade.It
             }
         }
 
-        private static void DrawFibonacciLevels(Graphics g, Pen pen, Brush labelBrush, PointF start, PointF end)
+        private static void DrawFibonacciLevels(Graphics g, Pen pen, Brush labelBrush, PointF start, PointF end, bool sdp = false)
         {
             var left = Math.Min(start.X, end.X);
             var right = Math.Max(start.X, end.X);
@@ -522,7 +537,17 @@ namespace Trade.It
 
             // Point 1 is the 100% anchor and point 2 is the 0% anchor.
             // Values above 100% are Fibonacci extensions beyond point 1.
-            var levels = ChartAppearanceSettings.GetEnabledFibonacciRetracementLevels();
+            IEnumerable<(double Value, string Text)> levels = sdp
+                ? new (double Value, string Text)[]
+                {
+                    (1.0, "1"),
+                    (1.5, "1.5"),
+                    (2.0, "2"),
+                    (2.5, "2.5"),
+                    (3.5, "3.5"),
+                    (4.0, "4")
+                }
+                : ChartAppearanceSettings.GetEnabledFibonacciRetracementLevels();
 
             foreach (var level in levels)
             {
@@ -586,11 +611,11 @@ namespace Trade.It
 
                 if (DistanceToPoint(location, p1) <= 10f)
                 {
-                    handle = d.Tool == AdvancedDrawingTool.FibonacciRetracement ? 1 : 0;
+                    handle = (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci) ? 1 : 0;
                     return i;
                 }
 
-                if (d.Tool == AdvancedDrawingTool.FibonacciRetracement)
+                if (d.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci)
                 {
                     var p2 = DateToScreen(d.Date2, d.X2, d.Y2, plot, visibleCountForDrawing, min, max);
                     if (DistanceToPoint(location, p2) <= 10f)
