@@ -771,7 +771,7 @@ namespace Trade.It
                     FontSize = item.FontSize ?? 26f,
                     Date1 = item.Date1 ?? GetPointDate((int)ResolveDrawingIndex(item.Date1, item.X1, document.FirstIndex)),
                     Date2 = item.Date2 ?? GetPointDate((int)ResolveDrawingIndex(item.Date2, item.X2, document.FirstIndex)),
-                    StrokeColor = item.StrokeColorArgb.HasValue ? Color.FromArgb(item.StrokeColorArgb.Value) : (tool == AdvancedDrawingTool.FibonacciRetracement ? ChartAppearanceSettings.FibonacciRetracementColor : ChartAppearanceSettings.TextLabelColor),
+                    StrokeColor = item.StrokeColorArgb.HasValue ? Color.FromArgb(item.StrokeColorArgb.Value) : (tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci ? ChartAppearanceSettings.FibonacciRetracementColor : ChartAppearanceSettings.TextLabelColor),
                     StrokeWidth = item.StrokeWidth,
                     StrokeStyle = item.StrokeStyle
                 });
