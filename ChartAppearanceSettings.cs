@@ -180,6 +180,7 @@ namespace Trade.It
             PitchforkColor = Color.FromArgb(defaults.PitchforkColor);
             FibonacciExtensionColor = Color.FromArgb(defaults.FibonacciExtensionColor);
             MeasureColor = Color.FromArgb(defaults.MeasureColor);
+            SdpFibonacciColor = Color.FromArgb(defaults.SdpFibonacciColor);
         }
 
         public static void SetChartColors(Color rising, Color falling, Color line)
