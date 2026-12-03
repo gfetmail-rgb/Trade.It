@@ -53,16 +53,16 @@ namespace Trade.It
             using var labelBack = new SolidBrush(Color.FromArgb(245, 248, 252));
             foreach (var drawing in advancedDrawings)
             {
-                var color = drawing.StrokeColor ?? (drawing.Tool == AdvancedDrawingTool.FibonacciRetracement
+                var color = drawing.StrokeColor ?? (drawing.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci
                     ? ChartAppearanceSettings.FibonacciRetracementColor
                     : ChartAppearanceSettings.TextLabelColor);
                 var penWidth = drawing.StrokeWidth ?? LineAppearanceSettings.DrawingLineWidth;
                 using var pen = new Pen(color, penWidth) { DashStyle = GetDrawingDashStyle(drawing.StrokeStyle) };
-                if (drawing.Tool == AdvancedDrawingTool.FibonacciRetracement)
+                if (drawing.Tool is AdvancedDrawingTool.FibonacciRetracement or AdvancedDrawingTool.SdpFibonacci)
                 {
                     var start = DataToScreen(drawing.X1, drawing.Y1, plot, visibleCountForDrawing, min, max);
                     var end = DataToScreen(drawing.X2, drawing.Y2, plot, visibleCountForDrawing, min, max);
-                    DrawFibonacciLevels(g, pen, labelBrush, start, end);
+                    DrawFibonacciLevels(g, pen, labelBrush, start, end, drawing.Tool == AdvancedDrawingTool.SdpFibonacci);
                 }
                 else if (drawing.Tool == AdvancedDrawingTool.TextLabel)
                 {
