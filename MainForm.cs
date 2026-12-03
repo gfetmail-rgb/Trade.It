@@ -90,6 +90,8 @@ namespace Trade.It
             // Runtime-only icon state registration; keep InitializeComponent designer-safe.
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
                 RegisterChartToolbarIcons();
+            else
+                ChartToolbarIcons.FitImages(chartToolbarPanel);
 
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
                 chartTabControl.TabPages.Remove(navigationTabPage);
