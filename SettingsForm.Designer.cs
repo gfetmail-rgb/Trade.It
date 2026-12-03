@@ -219,6 +219,7 @@ namespace Trade.It
             crosshairGridGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)crosshairLineWidthNumeric).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridLineWidthNumeric).BeginInit();
+            sdpFibonacciGroupBox.SuspendLayout();
             fibonacciLevelsGroupBox.SuspendLayout();
             fibonacciRetracementGroupBox.SuspendLayout();
             fibonacciExtensionGroupBox.SuspendLayout();
@@ -257,7 +258,8 @@ namespace Trade.It
             singleTabRadioButton.TabIndex = 1;
             singleTabRadioButton.Text = "همه چارت‌ها در یک تب واحد";
             // 
-            inheritIndicatorsCheckBox.AutoSize = false;
+            // inheritIndicatorsCheckBox
+            // 
             inheritIndicatorsCheckBox.Location = new Point(12, 34);
             inheritIndicatorsCheckBox.Name = "inheritIndicatorsCheckBox";
             inheritIndicatorsCheckBox.RightToLeft = RightToLeft.Yes;
@@ -265,6 +267,7 @@ namespace Trade.It
             inheritIndicatorsCheckBox.TabIndex = 2;
             inheritIndicatorsCheckBox.Text = "ارث‌بری اندیکاتورها";
             inheritIndicatorsCheckBox.UseVisualStyleBackColor = true;
+            // 
             // chartMarginGroupBox
             // 
             chartMarginGroupBox.Controls.Add(initialVisibleCandleCountNumeric);
@@ -561,6 +564,42 @@ namespace Trade.It
             rectangleColorButton.Text = "مستطیل";
             rectangleColorButton.UseVisualStyleBackColor = false;
             // 
+            // triangleColorButton
+            // 
+            triangleColorButton.BackColor = Color.FromArgb(30, 90, 160);
+            triangleColorButton.ForeColor = Color.White;
+            triangleColorButton.Location = new Point(565, 168);
+            triangleColorButton.Name = "triangleColorButton";
+            triangleColorButton.RightToLeft = RightToLeft.Yes;
+            triangleColorButton.Size = new Size(175, 36);
+            triangleColorButton.TabIndex = 17;
+            triangleColorButton.Text = "مثلث";
+            triangleColorButton.UseVisualStyleBackColor = false;
+            // 
+            // bezierCurveColorButton
+            // 
+            bezierCurveColorButton.BackColor = Color.FromArgb(30, 90, 160);
+            bezierCurveColorButton.ForeColor = Color.White;
+            bezierCurveColorButton.Location = new Point(375, 168);
+            bezierCurveColorButton.Name = "bezierCurveColorButton";
+            bezierCurveColorButton.RightToLeft = RightToLeft.Yes;
+            bezierCurveColorButton.Size = new Size(175, 36);
+            bezierCurveColorButton.TabIndex = 18;
+            bezierCurveColorButton.Text = "منحنی بزیه";
+            bezierCurveColorButton.UseVisualStyleBackColor = false;
+            // 
+            // pathColorButton
+            // 
+            pathColorButton.BackColor = Color.FromArgb(30, 90, 160);
+            pathColorButton.ForeColor = Color.White;
+            pathColorButton.Location = new Point(185, 168);
+            pathColorButton.Name = "pathColorButton";
+            pathColorButton.RightToLeft = RightToLeft.Yes;
+            pathColorButton.Size = new Size(175, 36);
+            pathColorButton.TabIndex = 19;
+            pathColorButton.Text = "مسیر چندبخشی";
+            pathColorButton.UseVisualStyleBackColor = false;
+            // 
             // fibonacciRetracementColorButton
             // 
             fibonacciRetracementColorButton.BackColor = Color.FromArgb(45, 105, 170);
@@ -620,42 +659,6 @@ namespace Trade.It
             measureColorButton.TabIndex = 11;
             measureColorButton.Text = "اندازه‌گیری";
             measureColorButton.UseVisualStyleBackColor = false;
-            // 
-            // triangleColorButton
-            // 
-            triangleColorButton.BackColor = Color.FromArgb(30, 90, 160);
-            triangleColorButton.ForeColor = Color.White;
-            triangleColorButton.Location = new Point(565, 168);
-            triangleColorButton.Name = "triangleColorButton";
-            triangleColorButton.RightToLeft = RightToLeft.Yes;
-            triangleColorButton.Size = new Size(175, 36);
-            triangleColorButton.TabIndex = 17;
-            triangleColorButton.Text = "مثلث";
-            triangleColorButton.UseVisualStyleBackColor = false;
-            // 
-            // bezierCurveColorButton
-            // 
-            bezierCurveColorButton.BackColor = Color.FromArgb(30, 90, 160);
-            bezierCurveColorButton.ForeColor = Color.White;
-            bezierCurveColorButton.Location = new Point(375, 168);
-            bezierCurveColorButton.Name = "bezierCurveColorButton";
-            bezierCurveColorButton.RightToLeft = RightToLeft.Yes;
-            bezierCurveColorButton.Size = new Size(175, 36);
-            bezierCurveColorButton.TabIndex = 18;
-            bezierCurveColorButton.Text = "منحنی بزیه";
-            bezierCurveColorButton.UseVisualStyleBackColor = false;
-            // 
-            // pathColorButton
-            // 
-            pathColorButton.BackColor = Color.FromArgb(30, 90, 160);
-            pathColorButton.ForeColor = Color.White;
-            pathColorButton.Location = new Point(185, 168);
-            pathColorButton.Name = "pathColorButton";
-            pathColorButton.RightToLeft = RightToLeft.Yes;
-            pathColorButton.Size = new Size(175, 36);
-            pathColorButton.TabIndex = 19;
-            pathColorButton.Text = "مسیر چندبخشی";
-            pathColorButton.UseVisualStyleBackColor = false;
             // 
             // resetDrawingColorsButton
             // 
@@ -722,7 +725,7 @@ namespace Trade.It
             crosshairGridGroupBox.Location = new Point(12, 700);
             crosshairGridGroupBox.Name = "crosshairGridGroupBox";
             crosshairGridGroupBox.RightToLeft = RightToLeft.Yes;
-            crosshairGridGroupBox.Size = new Size(1302, 160);
+            crosshairGridGroupBox.Size = new Size(764, 160);
             crosshairGridGroupBox.TabIndex = 2;
             crosshairGridGroupBox.TabStop = false;
             crosshairGridGroupBox.Text = "رنگ، ضخامت و استایل کراس و گرید";
@@ -731,7 +734,7 @@ namespace Trade.It
             // 
             crosshairColorButton.BackColor = Color.FromArgb(120, 120, 120);
             crosshairColorButton.ForeColor = Color.White;
-            crosshairColorButton.Location = new Point(951, 47);
+            crosshairColorButton.Location = new Point(520, 45);
             crosshairColorButton.Name = "crosshairColorButton";
             crosshairColorButton.Size = new Size(175, 39);
             crosshairColorButton.TabIndex = 0;
@@ -741,7 +744,7 @@ namespace Trade.It
             // crosshairLineWidthLabel
             // 
             crosshairLineWidthLabel.AutoSize = true;
-            crosshairLineWidthLabel.Location = new Point(711, 53);
+            crosshairLineWidthLabel.Location = new Point(368, 49);
             crosshairLineWidthLabel.Name = "crosshairLineWidthLabel";
             crosshairLineWidthLabel.Size = new Size(127, 25);
             crosshairLineWidthLabel.TabIndex = 1;
@@ -751,7 +754,7 @@ namespace Trade.It
             // 
             crosshairLineWidthNumeric.DecimalPlaces = 1;
             crosshairLineWidthNumeric.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-            crosshairLineWidthNumeric.Location = new Point(631, 49);
+            crosshairLineWidthNumeric.Location = new Point(288, 45);
             crosshairLineWidthNumeric.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
             crosshairLineWidthNumeric.Minimum = new decimal(new int[] { 5, 0, 0, 65536 });
             crosshairLineWidthNumeric.Name = "crosshairLineWidthNumeric";
@@ -763,7 +766,7 @@ namespace Trade.It
             // crosshairLineStyleLabel
             // 
             crosshairLineStyleLabel.AutoSize = true;
-            crosshairLineStyleLabel.Location = new Point(429, 55);
+            crosshairLineStyleLabel.Location = new Point(151, 48);
             crosshairLineStyleLabel.Name = "crosshairLineStyleLabel";
             crosshairLineStyleLabel.Size = new Size(115, 25);
             crosshairLineStyleLabel.TabIndex = 3;
@@ -773,7 +776,7 @@ namespace Trade.It
             // 
             crosshairLineStyleCombo.DropDownStyle = ComboBoxStyle.DropDownList;
             crosshairLineStyleCombo.Items.AddRange(new object[] { "یکپارچه", "خط‌چین", "نقطه‌چین", "خط-نقطه", "خط-نقطه-نقطه" });
-            crosshairLineStyleCombo.Location = new Point(296, 51);
+            crosshairLineStyleCombo.Location = new Point(18, 44);
             crosshairLineStyleCombo.Name = "crosshairLineStyleCombo";
             crosshairLineStyleCombo.RightToLeft = RightToLeft.Yes;
             crosshairLineStyleCombo.Size = new Size(130, 33);
@@ -783,7 +786,7 @@ namespace Trade.It
             // 
             gridColorButton.BackColor = Color.FromArgb(225, 225, 225);
             gridColorButton.ForeColor = Color.Black;
-            gridColorButton.Location = new Point(951, 86);
+            gridColorButton.Location = new Point(520, 84);
             gridColorButton.Name = "gridColorButton";
             gridColorButton.Size = new Size(175, 39);
             gridColorButton.TabIndex = 5;
@@ -793,7 +796,7 @@ namespace Trade.It
             // gridLineWidthLabel
             // 
             gridLineWidthLabel.AutoSize = true;
-            gridLineWidthLabel.Location = new Point(718, 100);
+            gridLineWidthLabel.Location = new Point(375, 96);
             gridLineWidthLabel.Name = "gridLineWidthLabel";
             gridLineWidthLabel.Size = new Size(120, 25);
             gridLineWidthLabel.TabIndex = 6;
@@ -803,7 +806,7 @@ namespace Trade.It
             // 
             gridLineWidthNumeric.DecimalPlaces = 1;
             gridLineWidthNumeric.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-            gridLineWidthNumeric.Location = new Point(631, 97);
+            gridLineWidthNumeric.Location = new Point(288, 93);
             gridLineWidthNumeric.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
             gridLineWidthNumeric.Minimum = new decimal(new int[] { 5, 0, 0, 65536 });
             gridLineWidthNumeric.Name = "gridLineWidthNumeric";
@@ -815,7 +818,7 @@ namespace Trade.It
             // gridLineStyleLabel
             // 
             gridLineStyleLabel.AutoSize = true;
-            gridLineStyleLabel.Location = new Point(436, 105);
+            gridLineStyleLabel.Location = new Point(158, 98);
             gridLineStyleLabel.Name = "gridLineStyleLabel";
             gridLineStyleLabel.Size = new Size(108, 25);
             gridLineStyleLabel.TabIndex = 8;
@@ -825,7 +828,7 @@ namespace Trade.It
             // 
             gridLineStyleCombo.DropDownStyle = ComboBoxStyle.DropDownList;
             gridLineStyleCombo.Items.AddRange(new object[] { "یکپارچه", "خط‌چین", "نقطه‌چین", "خط-نقطه", "خط-نقطه-نقطه" });
-            gridLineStyleCombo.Location = new Point(294, 100);
+            gridLineStyleCombo.Location = new Point(16, 93);
             gridLineStyleCombo.Name = "gridLineStyleCombo";
             gridLineStyleCombo.RightToLeft = RightToLeft.Yes;
             gridLineStyleCombo.Size = new Size(130, 33);
@@ -849,7 +852,7 @@ namespace Trade.It
             cancelButton.Text = "انصراف";
             cancelButton.UseVisualStyleBackColor = true;
             // 
-            // fibonacciLevelsGroupBox
+            // sdpFibonacciGroupBox
             // 
             sdpFibonacciGroupBox.Controls.Add(sdpFibonacciColorButton);
             sdpFibonacciGroupBox.Controls.Add(sdpFibonacciLevel0CheckBox);
@@ -863,27 +866,23 @@ namespace Trade.It
             sdpFibonacciGroupBox.Location = new Point(9, 620);
             sdpFibonacciGroupBox.Name = "sdpFibonacciGroupBox";
             sdpFibonacciGroupBox.RightToLeft = RightToLeft.Yes;
-            sdpFibonacciGroupBox.Size = new Size(502, 170);
+            sdpFibonacciGroupBox.Size = new Size(502, 185);
             sdpFibonacciGroupBox.TabIndex = 2;
             sdpFibonacciGroupBox.TabStop = false;
             sdpFibonacciGroupBox.Text = "فیبوناچی SDP";
-            sdpFibonacciColorButton.Location = new Point(8, 24);
+            // 
+            // sdpFibonacciColorButton
+            // 
+            sdpFibonacciColorButton.Location = new Point(42, 136);
             sdpFibonacciColorButton.Name = "sdpFibonacciColorButton";
             sdpFibonacciColorButton.Size = new Size(132, 32);
             sdpFibonacciColorButton.TabIndex = 0;
             sdpFibonacciColorButton.Text = "رنگ خطوط SDP";
             sdpFibonacciColorButton.UseVisualStyleBackColor = false;
-            fibonacciLevelsGroupBox.Controls.Add(fibonacciRetracementGroupBox);
-            fibonacciLevelsGroupBox.Controls.Add(fibonacciExtensionGroupBox);
-            fibonacciLevelsGroupBox.Controls.Add(sdpFibonacciGroupBox);
-            fibonacciLevelsGroupBox.Location = new Point(794, 16);
-            fibonacciLevelsGroupBox.Name = "fibonacciLevelsGroupBox";
-            fibonacciLevelsGroupBox.RightToLeft = RightToLeft.Yes;
-            fibonacciLevelsGroupBox.Size = new Size(520, 810);
-            fibonacciLevelsGroupBox.TabIndex = 3;
-            fibonacciLevelsGroupBox.TabStop = false;
             // 
-            sdpFibonacciLevel0CheckBox.Location = new Point(160, 27);
+            // sdpFibonacciLevel0CheckBox
+            // 
+            sdpFibonacciLevel0CheckBox.Location = new Point(61, 47);
             sdpFibonacciLevel0CheckBox.Name = "sdpFibonacciLevel0CheckBox";
             sdpFibonacciLevel0CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel0CheckBox.Size = new Size(95, 27);
@@ -891,7 +890,10 @@ namespace Trade.It
             sdpFibonacciLevel0CheckBox.Text = "1";
             sdpFibonacciLevel0CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel0CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciLevel1CheckBox.Location = new Point(265, 27);
+            // 
+            // sdpFibonacciLevel1CheckBox
+            // 
+            sdpFibonacciLevel1CheckBox.Location = new Point(204, 47);
             sdpFibonacciLevel1CheckBox.Name = "sdpFibonacciLevel1CheckBox";
             sdpFibonacciLevel1CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel1CheckBox.Size = new Size(95, 27);
@@ -899,7 +901,10 @@ namespace Trade.It
             sdpFibonacciLevel1CheckBox.Text = "1.5";
             sdpFibonacciLevel1CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel1CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciLevel2CheckBox.Location = new Point(370, 27);
+            // 
+            // sdpFibonacciLevel2CheckBox
+            // 
+            sdpFibonacciLevel2CheckBox.Location = new Point(353, 47);
             sdpFibonacciLevel2CheckBox.Name = "sdpFibonacciLevel2CheckBox";
             sdpFibonacciLevel2CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel2CheckBox.Size = new Size(95, 27);
@@ -907,7 +912,10 @@ namespace Trade.It
             sdpFibonacciLevel2CheckBox.Text = "2";
             sdpFibonacciLevel2CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel2CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciLevel3CheckBox.Location = new Point(160, 61);
+            // 
+            // sdpFibonacciLevel3CheckBox
+            // 
+            sdpFibonacciLevel3CheckBox.Location = new Point(61, 81);
             sdpFibonacciLevel3CheckBox.Name = "sdpFibonacciLevel3CheckBox";
             sdpFibonacciLevel3CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel3CheckBox.Size = new Size(95, 27);
@@ -915,7 +923,10 @@ namespace Trade.It
             sdpFibonacciLevel3CheckBox.Text = "2.5";
             sdpFibonacciLevel3CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel3CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciLevel4CheckBox.Location = new Point(265, 61);
+            // 
+            // sdpFibonacciLevel4CheckBox
+            // 
+            sdpFibonacciLevel4CheckBox.Location = new Point(204, 81);
             sdpFibonacciLevel4CheckBox.Name = "sdpFibonacciLevel4CheckBox";
             sdpFibonacciLevel4CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel4CheckBox.Size = new Size(95, 27);
@@ -923,7 +934,10 @@ namespace Trade.It
             sdpFibonacciLevel4CheckBox.Text = "3.5";
             sdpFibonacciLevel4CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel4CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciLevel5CheckBox.Location = new Point(370, 61);
+            // 
+            // sdpFibonacciLevel5CheckBox
+            // 
+            sdpFibonacciLevel5CheckBox.Location = new Point(353, 81);
             sdpFibonacciLevel5CheckBox.Name = "sdpFibonacciLevel5CheckBox";
             sdpFibonacciLevel5CheckBox.RightToLeft = RightToLeft.Yes;
             sdpFibonacciLevel5CheckBox.Size = new Size(95, 27);
@@ -931,19 +945,37 @@ namespace Trade.It
             sdpFibonacciLevel5CheckBox.Text = "4";
             sdpFibonacciLevel5CheckBox.TextAlign = ContentAlignment.MiddleRight;
             sdpFibonacciLevel5CheckBox.UseVisualStyleBackColor = true;
-            sdpFibonacciSelectAllButton.Location = new Point(265, 105);
+            // 
+            // sdpFibonacciSelectAllButton
+            // 
+            sdpFibonacciSelectAllButton.Location = new Point(240, 127);
             sdpFibonacciSelectAllButton.Name = "sdpFibonacciSelectAllButton";
-            sdpFibonacciSelectAllButton.Size = new Size(105, 30);
+            sdpFibonacciSelectAllButton.Size = new Size(118, 43);
             sdpFibonacciSelectAllButton.TabIndex = 7;
             sdpFibonacciSelectAllButton.Text = "انتخاب همه";
             sdpFibonacciSelectAllButton.UseVisualStyleBackColor = true;
-            sdpFibonacciClearAllButton.Location = new Point(380, 105);
+            // 
+            // sdpFibonacciClearAllButton
+            // 
+            sdpFibonacciClearAllButton.Location = new Point(368, 127);
             sdpFibonacciClearAllButton.Name = "sdpFibonacciClearAllButton";
-            sdpFibonacciClearAllButton.Size = new Size(105, 30);
+            sdpFibonacciClearAllButton.Size = new Size(105, 43);
             sdpFibonacciClearAllButton.TabIndex = 8;
             sdpFibonacciClearAllButton.Text = "حذف همه";
             sdpFibonacciClearAllButton.UseVisualStyleBackColor = true;
-
+            // 
+            // fibonacciLevelsGroupBox
+            // 
+            fibonacciLevelsGroupBox.Controls.Add(fibonacciRetracementGroupBox);
+            fibonacciLevelsGroupBox.Controls.Add(fibonacciExtensionGroupBox);
+            fibonacciLevelsGroupBox.Controls.Add(sdpFibonacciGroupBox);
+            fibonacciLevelsGroupBox.Location = new Point(794, 16);
+            fibonacciLevelsGroupBox.Name = "fibonacciLevelsGroupBox";
+            fibonacciLevelsGroupBox.RightToLeft = RightToLeft.Yes;
+            fibonacciLevelsGroupBox.Size = new Size(520, 844);
+            fibonacciLevelsGroupBox.TabIndex = 3;
+            fibonacciLevelsGroupBox.TabStop = false;
+            // 
             // fibonacciRetracementGroupBox
             // 
             fibonacciRetracementGroupBox.Controls.Add(fibonacciRetracementSelectAllButton);
@@ -973,18 +1005,18 @@ namespace Trade.It
             // 
             // fibonacciRetracementSelectAllButton
             // 
-            fibonacciRetracementSelectAllButton.Location = new Point(127, 542);
+            fibonacciRetracementSelectAllButton.Location = new Point(132, 526);
             fibonacciRetracementSelectAllButton.Name = "fibonacciRetracementSelectAllButton";
-            fibonacciRetracementSelectAllButton.Size = new Size(117, 30);
+            fibonacciRetracementSelectAllButton.Size = new Size(117, 43);
             fibonacciRetracementSelectAllButton.TabIndex = 20;
             fibonacciRetracementSelectAllButton.Text = "انتخاب همه";
             fibonacciRetracementSelectAllButton.UseVisualStyleBackColor = true;
             // 
             // fibonacciRetracementClearAllButton
             // 
-            fibonacciRetracementClearAllButton.Location = new Point(6, 542);
+            fibonacciRetracementClearAllButton.Location = new Point(11, 526);
             fibonacciRetracementClearAllButton.Name = "fibonacciRetracementClearAllButton";
-            fibonacciRetracementClearAllButton.Size = new Size(119, 30);
+            fibonacciRetracementClearAllButton.Size = new Size(119, 43);
             fibonacciRetracementClearAllButton.TabIndex = 21;
             fibonacciRetracementClearAllButton.Text = "حذف همه";
             fibonacciRetracementClearAllButton.UseVisualStyleBackColor = true;
@@ -1178,18 +1210,18 @@ namespace Trade.It
             // 
             // fibonacciExtensionSelectAllButton
             // 
-            fibonacciExtensionSelectAllButton.Location = new Point(135, 539);
+            fibonacciExtensionSelectAllButton.Location = new Point(135, 529);
             fibonacciExtensionSelectAllButton.Name = "fibonacciExtensionSelectAllButton";
-            fibonacciExtensionSelectAllButton.Size = new Size(109, 30);
+            fibonacciExtensionSelectAllButton.Size = new Size(109, 40);
             fibonacciExtensionSelectAllButton.TabIndex = 20;
             fibonacciExtensionSelectAllButton.Text = "انتخاب همه";
             fibonacciExtensionSelectAllButton.UseVisualStyleBackColor = true;
             // 
             // fibonacciExtensionClearAllButton
             // 
-            fibonacciExtensionClearAllButton.Location = new Point(6, 539);
+            fibonacciExtensionClearAllButton.Location = new Point(6, 529);
             fibonacciExtensionClearAllButton.Name = "fibonacciExtensionClearAllButton";
-            fibonacciExtensionClearAllButton.Size = new Size(119, 30);
+            fibonacciExtensionClearAllButton.Size = new Size(119, 40);
             fibonacciExtensionClearAllButton.TabIndex = 21;
             fibonacciExtensionClearAllButton.Text = "حذف همه";
             fibonacciExtensionClearAllButton.UseVisualStyleBackColor = true;
@@ -1343,6 +1375,7 @@ namespace Trade.It
             crosshairGridGroupBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)crosshairLineWidthNumeric).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridLineWidthNumeric).EndInit();
+            sdpFibonacciGroupBox.ResumeLayout(false);
             fibonacciLevelsGroupBox.ResumeLayout(false);
             fibonacciRetracementGroupBox.ResumeLayout(false);
             fibonacciExtensionGroupBox.ResumeLayout(false);
