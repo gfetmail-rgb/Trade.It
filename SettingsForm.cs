@@ -12,7 +12,6 @@ namespace Trade.It
     {
         private readonly Dictionary<Button, string> drawingColorKeys = new();
         private readonly List<CheckBox> sdpFibonacciCheckBoxes = new();
-        private Button sdpFibonacciColorButton = null!;
 
         public bool InheritIndicators
         {
