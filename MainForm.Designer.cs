@@ -149,6 +149,7 @@ namespace Trade.It
         private System.Windows.Forms.Button drawTrendLineArrowButton;
         private System.Windows.Forms.Button drawRectangleButton;
         private System.Windows.Forms.Button drawFibonacciButton;
+        private System.Windows.Forms.Button drawSdpButton;
         private System.Windows.Forms.Button drawTextButton;
         private System.Windows.Forms.Button drawPitchforkButton;
         private System.Windows.Forms.Button drawFibonacciExtensionButton;
@@ -287,6 +288,7 @@ namespace Trade.It
             hollowArrowShapeMenuItem = new ToolStripMenuItem();
             pathShapeMenuItem = new ToolStripMenuItem();
             drawFibonacciButton = new Button();
+            drawSdpButton = new Button();
             drawTextButton = new Button();
             drawPitchforkButton = new Button();
             drawFibonacciExtensionButton = new Button();
@@ -769,10 +771,21 @@ namespace Trade.It
             chartToolsToolTip.SetToolTip(drawFibonacciButton, "رسم سطوح فیبوناچی اصلاحی");
             drawFibonacciButton.UseVisualStyleBackColor = true;
             // 
+            // drawSdpButton
+            //
+            drawSdpButton.Image = drawFibonacciButton.Image;
+            drawSdpButton.Location = new Point(801, 46);
+            drawSdpButton.Name = "drawSdpButton";
+            drawSdpButton.RightToLeft = RightToLeft.Yes;
+            drawSdpButton.Size = new Size(82, 34);
+            drawSdpButton.TabIndex = 20;
+            chartToolsToolTip.SetToolTip(drawSdpButton, "رسم فیبوناچی سبک ICT (SDP)");
+            drawSdpButton.UseVisualStyleBackColor = true;
+            //
             // drawTextButton
             // 
             drawTextButton.Image = (Image)resources.GetObject("drawTextButton.Image");
-            drawTextButton.Location = new Point(801, 46);
+            drawTextButton.Location = new Point(883, 46);
             drawTextButton.Name = "drawTextButton";
             drawTextButton.RightToLeft = RightToLeft.Yes;
             drawTextButton.Size = new Size(82, 34);
@@ -805,7 +818,7 @@ namespace Trade.It
             // drawMeasureButton
             // 
             drawMeasureButton.Image = (Image)resources.GetObject("drawMeasureButton.Image");
-            drawMeasureButton.Location = new Point(883, 46);
+            drawMeasureButton.Location = new Point(965, 46);
             drawMeasureButton.Name = "drawMeasureButton";
             drawMeasureButton.RightToLeft = RightToLeft.Yes;
             drawMeasureButton.Size = new Size(82, 34);
@@ -3289,6 +3302,7 @@ namespace Trade.It
             chartToolbarPanel.Controls.Add(drawTrendLineArrowButton);
             chartToolbarPanel.Controls.Add(drawRectangleButton);
             chartToolbarPanel.Controls.Add(drawFibonacciButton);
+            chartToolbarPanel.Controls.Add(drawSdpButton);
             chartToolbarPanel.Controls.Add(drawTextButton);
             chartToolbarPanel.Controls.Add(drawPitchforkButton);
             chartToolbarPanel.Controls.Add(drawFibonacciExtensionButton);
