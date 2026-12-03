@@ -133,25 +133,22 @@ namespace Trade.It
 
         private void InitializeSdpFibonacciControls()
         {
-            var group = new GroupBox
+            sdpFibonacciCheckBoxes.AddRange(new[]
             {
-                Name = "sdpFibonacciGroupBox",
-                Text = "فیبوناچی SDP",
-                Location = new Point(9, 620),
-                Size = new Size(502, 170),
-                RightToLeft = RightToLeft.Yes
-            };
+                sdpFibonacciLevel0CheckBox,
+                sdpFibonacciLevel1CheckBox,
+                sdpFibonacciLevel2CheckBox,
+                sdpFibonacciLevel3CheckBox,
+                sdpFibonacciLevel4CheckBox,
+                sdpFibonacciLevel5CheckBox
+            });
 
-            sdpFibonacciColorButton = new Button
-            {
-                Name = "sdpFibonacciColorButton",
-                Text = "رنگ خطوط SDP",
-                Location = new Point(8, 24),
-                Size = new Size(132, 32),
-                BackColor = ChartAppearanceSettings.SdpFibonacciColor,
-                ForeColor = ChartAppearanceSettings.SdpFibonacciColor.GetBrightness() < 0.5f ? Color.White : Color.Black,
-                UseVisualStyleBackColor = false
-            };
+            for (var i = 0; i < sdpFibonacciCheckBoxes.Count; i++)
+                sdpFibonacciCheckBoxes[i].Checked =
+                    (ChartAppearanceSettings.SdpFibonacciLevelsMask & (1 << i)) != 0;
+
+            SetColorButton(sdpFibonacciColorButton, ChartAppearanceSettings.SdpFibonacciColor);
+
             sdpFibonacciColorButton.Click += (_, _) =>
             {
                 using var dialog = new ColorDialog { Color = ChartAppearanceSettings.SdpFibonacciColor, FullOpen = true };
@@ -160,35 +157,9 @@ namespace Trade.It
                 SetColorButton(sdpFibonacciColorButton, dialog.Color);
                 RefreshOwnerCharts();
             };
-            group.Controls.Add(sdpFibonacciColorButton);
 
-            var levels = new[] { "1", "1.5", "2", "2.5", "3.5", "4" };
-            for (var i = 0; i < levels.Length; i++)
-            {
-                var checkBox = new CheckBox
-                {
-                    Name = $"sdpFibonacciLevel{i}CheckBox",
-                    Text = levels[i],
-                    Location = new Point(160 + (i % 3) * 105, 27 + (i / 3) * 34),
-                    Size = new Size(95, 27),
-                    RightToLeft = RightToLeft.Yes,
-                    TextAlign = ContentAlignment.MiddleRight,
-                    Checked = (ChartAppearanceSettings.SdpFibonacciLevelsMask & (1 << i)) != 0
-                };
-                sdpFibonacciCheckBoxes.Add(checkBox);
-                group.Controls.Add(checkBox);
-            }
-
-            var selectAll = new Button { Text = "انتخاب همه", Location = new Point(265, 105), Size = new Size(105, 30) };
-            selectAll.Click += (_, _) => sdpFibonacciCheckBoxes.ForEach(x => x.Checked = true);
-            var clearAll = new Button { Text = "حذف همه", Location = new Point(380, 105), Size = new Size(105, 30) };
-            clearAll.Click += (_, _) => sdpFibonacciCheckBoxes.ForEach(x => x.Checked = false);
-            group.Controls.Add(selectAll);
-            group.Controls.Add(clearAll);
-
-            fibonacciLevelsGroupBox.Size = new Size(520, 810);
-            fibonacciLevelsGroupBox.Controls.Add(group);
-            group.BringToFront();
+            sdpFibonacciSelectAllButton.Click += (_, _) => sdpFibonacciCheckBoxes.ForEach(x => x.Checked = true);
+            sdpFibonacciClearAllButton.Click += (_, _) => sdpFibonacciCheckBoxes.ForEach(x => x.Checked = false);
         }
 
         private static int GetSelectedSdpFibonacciLevelsMask(List<CheckBox> checkBoxes)
