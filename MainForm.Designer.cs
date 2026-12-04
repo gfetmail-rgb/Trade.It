@@ -773,7 +773,10 @@ namespace Trade.It
             // 
             // drawSdpButton
             //
-            drawSdpButton.Image = CreateSdpToolbarIcon();
+            drawSdpButton.Text = "S";
+            drawSdpButton.Font = new Font("Arial", 16F, FontStyle.Bold, GraphicsUnit.Point);
+            drawSdpButton.ForeColor = Color.FromArgb(155, 80, 45);
+            drawSdpButton.TextAlign = ContentAlignment.MiddleCenter;
             drawSdpButton.Location = new Point(801, 46);
             drawSdpButton.Name = "drawSdpButton";
             drawSdpButton.RightToLeft = RightToLeft.Yes;
@@ -818,7 +821,7 @@ namespace Trade.It
             // drawMeasureButton
             // 
             drawMeasureButton.Image = (Image)resources.GetObject("drawMeasureButton.Image");
-            drawMeasureButton.Location = new Point(965, 46);
+            drawMeasureButton.Location = new Point(1110, 46);
             drawMeasureButton.Name = "drawMeasureButton";
             drawMeasureButton.RightToLeft = RightToLeft.Yes;
             drawMeasureButton.Size = new Size(82, 34);
