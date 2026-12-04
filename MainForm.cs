@@ -3278,7 +3278,8 @@ namespace Trade.It
             using (var activeTrendLineArrowIcon = ChartToolbarIcons.CreateTrendLineArrowIcon(Color.FromArgb(0, 120, 215)))
                 ChartToolbarIcons.Register(drawTrendLineArrowButton, trendLineArrowIcon, activeTrendLineArrowIcon);
             ChartToolbarIcons.Register(drawFibonacciButton, drawFibonacciButton.Image!, (Image)resources.GetObject("drawFibonacciButton.ActiveImage")!);
-            ChartToolbarIcons.Register(drawSdpButton, drawSdpButton.Image!, (Image)resources.GetObject("drawFibonacciExtensionButton.ActiveImage")!);
+            drawSdpButton.Text = string.Empty;
+            ChartToolbarIcons.Register(drawSdpButton, CreateSdpToolbarIcon(), (Image)resources.GetObject("drawFibonacciExtensionButton.ActiveImage")!);
             ChartToolbarIcons.Register(drawTextButton, drawTextButton.Image!, (Image)resources.GetObject("drawTextButton.ActiveImage")!);
             ChartToolbarIcons.Register(drawPitchforkButton, drawPitchforkButton.Image!, (Image)resources.GetObject("drawPitchforkButton.ActiveImage")!);
             ChartToolbarIcons.Register(drawFibonacciExtensionButton, drawFibonacciExtensionButton.Image!, (Image)resources.GetObject("drawFibonacciExtensionButton.ActiveImage")!);
