@@ -821,10 +821,10 @@ namespace Trade.It
             // drawMeasureButton
             // 
             drawMeasureButton.Image = (Image)resources.GetObject("drawMeasureButton.Image");
-            drawMeasureButton.Location = new Point(1110, 46);
+            drawMeasureButton.Location = new Point(1183, 7);
             drawMeasureButton.Name = "drawMeasureButton";
             drawMeasureButton.RightToLeft = RightToLeft.Yes;
-            drawMeasureButton.Size = new Size(82, 34);
+            drawMeasureButton.Size = new Size(40, 34);
             drawMeasureButton.TabIndex = 20;
             chartToolsToolTip.SetToolTip(drawMeasureButton, "اندازه‌گیری تغییرات قیمت و زمان");
             drawMeasureButton.UseVisualStyleBackColor = true;
