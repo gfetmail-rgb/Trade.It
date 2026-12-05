@@ -17,6 +17,7 @@ namespace Trade.It
             reloadButton.Click += ReloadButton_Click;
             deletePortfoliosButton.Click += DeletePortfoliosButton_Click;
             mergePortfoliosButton.Click += MergePortfoliosButton_Click;
+            renamePortfolioButton.Click += RenamePortfolioButton_Click;
             deleteSymbolsButton.Click += DeleteSymbolsButton_Click;
             closeButton.Click += CloseButton_Click;
 
@@ -411,17 +412,23 @@ namespace Trade.It
                     return;
                 }
 
-                var newName = ShowPortfolioNameDialog();
-                if (string.IsNullOrWhiteSpace(newName))
-                    return;
+                var portfoliosFolder = Path.Combine(AppContext.BaseDirectory, "Portfolios");
+                Directory.CreateDirectory(portfoliosFolder);
 
-                newName = newName.Trim();
-                if (portfolioFiles.ContainsKey(newName))
+                var fileNameTimestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                var newName = "سبد ادغامی " + fileNameTimestamp;
+                var outputFileName = string.Concat(newName.Select(c =>
+                    Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)) + ".json";
+                var outputFile = Path.Combine(portfoliosFolder, outputFileName);
+                var duplicateIndex = 1;
+
+                while (portfolioFiles.ContainsKey(newName) || File.Exists(outputFile))
                 {
-                    MessageBox.Show(this, "سبدی با نام «" + newName +
-                        "» از قبل وجود دارد. نام دیگری انتخاب کنید.",
-                        "نام تکراری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    newName = "سبد ادغامی " + fileNameTimestamp + "_" + duplicateIndex;
+                    outputFileName = string.Concat(newName.Select(c =>
+                        Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)) + ".json";
+                    outputFile = Path.Combine(portfoliosFolder, outputFileName);
+                    duplicateIndex++;
                 }
 
                 var symbols = new List<string>();
@@ -454,29 +461,13 @@ namespace Trade.It
                     Symbols = symbols
                 };
 
-                var portfoliosFolder = Path.Combine(AppContext.BaseDirectory, "Portfolios");
-                Directory.CreateDirectory(portfoliosFolder);
-
-                var fileNameTimestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-                var outputFileName = "سبد ادغامی " + fileNameTimestamp + ".json";
-                var outputFile = Path.Combine(portfoliosFolder, outputFileName);
-                var duplicateIndex = 1;
-
-                while (File.Exists(outputFile))
-                {
-                    outputFileName = "سبد ادغامی " + fileNameTimestamp + "_" +
-                        duplicateIndex.ToString() + ".json";
-                    outputFile = Path.Combine(portfoliosFolder, outputFileName);
-                    duplicateIndex++;
-                }
-
-                var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
+remove previous filename logic                var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
                 {
                     WriteIndented = true
                 });
 
                 using (var stream = new FileStream(outputFile, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
+                using (var writer = new StreamWriter(stream, new UTF8Encoding(true)))
                     writer.Write(json);
 
                 LoadPortfolios();
@@ -559,11 +550,11 @@ namespace Trade.It
             return differences;
         }
 
-        private string? ShowPortfolioNameDialog()
+        private string? ShowPortfolioNameDialog(string currentName, string dialogTitle, string prompt)
         {
             using var dialog = new Form
             {
-                Text = "نام سبد جدید",
+                Text = dialogTitle,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterParent,
                 MinimizeBox = false,
@@ -577,7 +568,7 @@ namespace Trade.It
 
             var promptLabel = new Label
             {
-                Text = "نامی برای سبد حاصل از ادغام وارد کنید:",
+                Text = prompt,
                 AutoSize = false,
                 Location = new Point(15, 12),
                 Size = new Size(360, 28),
@@ -587,7 +578,8 @@ namespace Trade.It
             {
                 Location = new Point(15, 44),
                 Size = new Size(360, 28),
-                RightToLeft = RightToLeft.Yes
+                RightToLeft = RightToLeft.Yes,
+                Text = currentName
             };
             var okButton = new Button
             {
@@ -613,6 +605,114 @@ namespace Trade.It
             dialog.Shown += (_, _) => nameTextBox.Focus();
 
             return dialog.ShowDialog(this) == DialogResult.OK ? nameTextBox.Text : null;
+        }
+
+        private void RenamePortfolioButton_Click(object? sender, EventArgs e)
+        {
+            var selectedNames = portfoliosListBox.SelectedItems.Cast<object>()
+                .Select(item => Convert.ToString(item) ?? string.Empty)
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (selectedNames.Count != 1)
+            {
+                MessageBox.Show(this, "برای تغییر نام، فقط یک سبد را انتخاب کنید.",
+                    "تغییر نام سبد", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var currentName = selectedNames[0];
+            if (!portfolioFiles.TryGetValue(currentName, out var sourceFile) || !File.Exists(sourceFile))
+            {
+                MessageBox.Show(this, "فایل سبد انتخاب‌شده پیدا نشد.",
+                    "تغییر نام سبد", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                var definition = JsonSerializer.Deserialize<PortfolioDefinition>(File.ReadAllText(sourceFile));
+                if (definition == null)
+                    throw new InvalidOperationException("اطلاعات سبد معتبر نیست.");
+
+                var newName = ShowPortfolioNameDialog(
+                    definition.Name,
+                    "تغییر نام سبد",
+                    "نام جدید سبد را وارد کنید:");
+
+                if (newName == null)
+                    return;
+
+                newName = newName.Trim();
+                if (newName.Length == 0)
+                {
+                    MessageBox.Show(this, "نام سبد نمی‌تواند خالی باشد.",
+                        "نام نامعتبر", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (portfolioFiles.Any(item =>
+                    !string.Equals(item.Key, currentName, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(item.Key, newName, StringComparison.OrdinalIgnoreCase)))
+                {
+                    MessageBox.Show(this, "سبدی با نام «" + newName + "» از قبل وجود دارد.",
+                        "نام تکراری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var folder = Path.GetDirectoryName(sourceFile)
+                    ?? throw new InvalidOperationException("مسیر فایل سبد معتبر نیست.");
+                var safeFileName = string.Concat(newName.Select(c =>
+                    Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
+                var targetFile = Path.Combine(folder, safeFileName + ".json");
+                var sameFile = string.Equals(
+                    Path.GetFullPath(sourceFile),
+                    Path.GetFullPath(targetFile),
+                    StringComparison.OrdinalIgnoreCase);
+
+                if (!sameFile && File.Exists(targetFile))
+                {
+                    MessageBox.Show(this, "فایلی با نام مقصد از قبل وجود دارد.",
+                        "نام فایل تکراری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                definition.Name = newName;
+                var json = JsonSerializer.Serialize(definition, new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+                var temporaryFile = targetFile + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                try
+                {
+                    File.WriteAllText(temporaryFile, json, new UTF8Encoding(true));
+                    File.Move(temporaryFile, targetFile, true);
+                    if (!sameFile)
+                        File.Delete(sourceFile);
+                }
+                finally
+                {
+                    if (File.Exists(temporaryFile))
+                        File.Delete(temporaryFile);
+                }
+
+                LoadPortfolios();
+                var newIndex = portfoliosListBox.Items.IndexOf(newName);
+                if (newIndex >= 0)
+                {
+                    portfoliosListBox.SelectedItem = newName;
+                    LoadPortfolio(targetFile);
+                }
+
+                statusLabel.Text = "نام سبد به «" + newName + "» تغییر کرد.";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "تغییر نام سبد انجام نشد:\n" + ex.Message,
+                    "تغییر نام سبد", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void DeletePortfoliosButton_Click(object? sender, EventArgs e)
