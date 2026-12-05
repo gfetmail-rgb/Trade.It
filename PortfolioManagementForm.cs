@@ -456,16 +456,19 @@ namespace Trade.It
 
                 var portfoliosFolder = Path.Combine(AppContext.BaseDirectory, "Portfolios");
                 Directory.CreateDirectory(portfoliosFolder);
-                var safeFileName = string.Concat(newName.Select(ch =>
-                    Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch)).Trim();
 
-                if (string.IsNullOrWhiteSpace(safeFileName))
-                    throw new InvalidOperationException("نام واردشده برای ساخت فایل سبد معتبر نیست.");
+                var fileNameTimestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                var outputFileName = "سبد ادغامی " + fileNameTimestamp + ".json";
+                var outputFile = Path.Combine(portfoliosFolder, outputFileName);
+                var duplicateIndex = 1;
 
-                var outputFile = Path.Combine(portfoliosFolder, safeFileName + ".json");
-                if (File.Exists(outputFile))
-                    throw new InvalidOperationException(
-                        "فایلی با نام مشابه در پوشه سبدها وجود دارد. نام دیگری برای سبد جدید انتخاب کنید.");
+                while (File.Exists(outputFile))
+                {
+                    outputFileName = "سبد ادغامی " + fileNameTimestamp + "_" +
+                        duplicateIndex.ToString() + ".json";
+                    outputFile = Path.Combine(portfoliosFolder, outputFileName);
+                    duplicateIndex++;
+                }
 
                 var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
                 {
