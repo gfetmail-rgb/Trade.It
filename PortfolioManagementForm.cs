@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace Trade.It
@@ -463,6 +464,7 @@ namespace Trade.It
 
                 var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
                 {
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
                     WriteIndented = true
                 });
 
@@ -681,6 +683,7 @@ namespace Trade.It
                 definition.Name = newName;
                 var json = JsonSerializer.Serialize(definition, new JsonSerializerOptions
                 {
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
                     WriteIndented = true
                 });
 
@@ -872,6 +875,7 @@ namespace Trade.It
 
                 var updatedJson = JsonSerializer.Serialize(definition, new JsonSerializerOptions
                 {
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
                     WriteIndented = true
                 });
                 File.WriteAllText(file, updatedJson, new System.Text.UTF8Encoding(true));
