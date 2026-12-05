@@ -1,4 +1,5 @@
 using System.Drawing.Drawing2D;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace Trade.It
@@ -82,7 +83,7 @@ namespace Trade.It
                     GridLineWidth = GridLineWidth,
                     GridLineStyle = (int)GridLineStyle
                 };
-                File.WriteAllText(FilePath, JsonSerializer.Serialize(stored, new JsonSerializerOptions { WriteIndented = true }));
+                File.WriteAllText(FilePath, JsonSerializer.Serialize(stored, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
             }
             catch
             {
