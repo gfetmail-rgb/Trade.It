@@ -461,7 +461,7 @@ namespace Trade.It
                     Symbols = symbols
                 };
 
-remove previous filename logic                var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
+                var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
                 {
                     WriteIndented = true
                 });
@@ -874,7 +874,7 @@ remove previous filename logic                var json = JsonSerializer.Serializ
                 {
                     WriteIndented = true
                 });
-                File.WriteAllText(file, updatedJson, new System.Text.UTF8Encoding(false));
+                File.WriteAllText(file, updatedJson, new System.Text.UTF8Encoding(true));
 
                 LoadPortfolio(file);
                 statusLabel.Text = selectedSymbols.Count == 1
