@@ -27,6 +27,7 @@ namespace Trade.It
         private Label existingTitleLabel;
         private ListBox portfoliosListBox;
         private Button deletePortfoliosButton;
+        private Button mergePortfoliosButton;
         private Label symbolsTitleLabel;
         private DataGridView symbolsGrid;
         private DataGridViewTextBoxColumn symbolRowColumn;
@@ -88,6 +89,7 @@ namespace Trade.It
             existingTitleLabel = new Label();
             portfoliosListBox = new ListBox();
             deletePortfoliosButton = new Button();
+            mergePortfoliosButton = new Button();
             symbolsTitleLabel = new Label();
             symbolsGrid = new DataGridView();
             symbolRowColumn = new DataGridViewTextBoxColumn();
@@ -352,6 +354,15 @@ namespace Trade.It
             deletePortfoliosButton.Size = new Size(112, 44);
             deletePortfoliosButton.TabIndex = 27;
             deletePortfoliosButton.Text = "حذف سبد";
+            // 
+            // mergePortfoliosButton
+            // 
+            mergePortfoliosButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            mergePortfoliosButton.Location = new Point(1128, 271);
+            mergePortfoliosButton.Name = "mergePortfoliosButton";
+            mergePortfoliosButton.Size = new Size(112, 44);
+            mergePortfoliosButton.TabIndex = 35;
+            mergePortfoliosButton.Text = "ادغام";
             // 
             // symbolsTitleLabel
             // 
@@ -656,6 +667,7 @@ namespace Trade.It
             Controls.Add(portfoliosListBox);
             Controls.Add(existingTitleLabel);
             Controls.Add(deletePortfoliosButton);
+            Controls.Add(mergePortfoliosButton);
             Controls.Add(symbolsTitleLabel);
             Controls.Add(symbolsGrid);
             Controls.Add(previewGroup);
