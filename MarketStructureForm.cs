@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace Trade.It;
@@ -348,7 +349,12 @@ public sealed partial class MarketStructureForm : Form
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
 
-        var options = new JsonSerializerOptions { WriteIndented = true };
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        };
+
         File.WriteAllText(
             dialog.FileName,
             JsonSerializer.Serialize(data.Nodes, options),
