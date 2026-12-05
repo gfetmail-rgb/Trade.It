@@ -512,7 +512,7 @@ namespace Trade.It
                 var safeName = string.Concat(definition.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
                 var file = Path.Combine(folder, safeName + ".json");
                 var json = JsonSerializer.Serialize(definition, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(file, json, new UTF8Encoding(false));
+                File.WriteAllText(file, json, new UTF8Encoding(true));
                 MessageBox.Show(this, "سبد با موفقیت ذخیره شد.", "ذخیره سبد", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex) { MessageBox.Show(this, $"ذخیره سبد انجام نشد:\n{ex.Message}", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Error); }
