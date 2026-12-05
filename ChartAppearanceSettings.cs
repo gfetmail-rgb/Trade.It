@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace Trade.It
@@ -149,7 +150,7 @@ namespace Trade.It
                     SdpFibonacciColor = SdpFibonacciColor.ToArgb(),
                     SdpFibonacciLevelsMask = SdpFibonacciLevelsMask
                 };
-                File.WriteAllText(FilePath, JsonSerializer.Serialize(stored, new JsonSerializerOptions { WriteIndented = true }));
+                File.WriteAllText(FilePath, JsonSerializer.Serialize(stored, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
             }
             catch { }
         }
