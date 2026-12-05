@@ -16,6 +16,7 @@ namespace Trade.It
             portfoliosListBox.MouseClick += PortfoliosListBox_MouseClick;
             reloadButton.Click += ReloadButton_Click;
             deletePortfoliosButton.Click += DeletePortfoliosButton_Click;
+            mergePortfoliosButton.Click += MergePortfoliosButton_Click;
             deleteSymbolsButton.Click += DeleteSymbolsButton_Click;
             closeButton.Click += CloseButton_Click;
 
@@ -350,6 +351,265 @@ namespace Trade.It
                 previewGrid.Columns[i].HeaderText = $"ستون {i + 1}";
             }
             previewGroup.Text = "پیش نمایش";
+        }
+
+
+        private void MergePortfoliosButton_Click(object? sender, EventArgs e)
+        {
+            var selectedNames = portfoliosListBox.SelectedItems.Cast<object>()
+                .Select(item => Convert.ToString(item) ?? string.Empty)
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (selectedNames.Count < 2)
+            {
+                MessageBox.Show(this, "برای ادغام، حداقل دو سبد را انتخاب کنید.",
+                    "ادغام سبدها", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                var selectedDefinitions = new List<(string Name, PortfolioDefinition Definition)>();
+                foreach (var name in selectedNames)
+                {
+                    if (!portfolioFiles.TryGetValue(name, out var file) || !File.Exists(file))
+                        throw new InvalidOperationException("فایل سبد «" + name + "» پیدا نشد.");
+
+                    var definition = JsonSerializer.Deserialize<PortfolioDefinition>(File.ReadAllText(file));
+                    if (definition == null)
+                        throw new InvalidOperationException("اطلاعات سبد «" + name + "» معتبر نیست.");
+
+                    selectedDefinitions.Add((name, definition));
+                }
+
+                var reference = selectedDefinitions[0];
+                var referencePath = NormalizePortfolioDataPath(reference.Definition.DataPath);
+                if (!Directory.Exists(referencePath))
+                    throw new InvalidOperationException(
+                        "پوشه داده سبد «" + reference.Name + "» وجود ندارد یا قابل دسترسی نیست:\n" + referencePath);
+
+                var differences = new List<string>();
+                foreach (var candidate in selectedDefinitions.Skip(1))
+                {
+                    var fields = GetPortfolioDefinitionDifferences(
+                        reference.Definition, candidate.Definition, referencePath);
+                    if (fields.Count > 0)
+                    {
+                        differences.Add("سبد «" + candidate.Name + "» با سبد «" + reference.Name +
+                            "» در این مشخصات تفاوت دارد: " + string.Join("، ", fields));
+                    }
+                }
+
+                if (differences.Count > 0)
+                {
+                    MessageBox.Show(this,
+                        "امکان ادغام سبدها وجود ندارد؛ مشخصات انتخاب‌شده یکسان نیستند.\n\n" +
+                        string.Join("\n", differences),
+                        "عدم تطابق مشخصات سبدها", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                var newName = ShowPortfolioNameDialog();
+                if (string.IsNullOrWhiteSpace(newName))
+                    return;
+
+                newName = newName.Trim();
+                if (portfolioFiles.ContainsKey(newName))
+                {
+                    MessageBox.Show(this, "سبدی با نام «" + newName +
+                        "» از قبل وجود دارد. نام دیگری انتخاب کنید.",
+                        "نام تکراری", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var symbols = new List<string>();
+                var seenSymbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var item in selectedDefinitions)
+                {
+                    foreach (var symbol in item.Definition.Symbols ?? new List<string>())
+                    {
+                        var normalizedSymbol = symbol?.Trim();
+                        if (!string.IsNullOrWhiteSpace(normalizedSymbol) && seenSymbols.Add(normalizedSymbol))
+                            symbols.Add(normalizedSymbol);
+                    }
+                }
+
+                var mergedDefinition = new PortfolioDefinition
+                {
+                    Name = newName,
+                    SymbolSource = reference.Definition.SymbolSource,
+                    DataPath = reference.Definition.DataPath,
+                    FileType = reference.Definition.FileType,
+                    Separator = reference.Definition.Separator,
+                    HasHeader = reference.Definition.HasHeader,
+                    NoDateTime = reference.Definition.NoDateTime,
+                    Calendar = reference.Definition.Calendar,
+                    DateFormat = reference.Definition.DateFormat,
+                    TimeFormat = reference.Definition.TimeFormat,
+                    Mappings = reference.Definition.Mappings == null
+                        ? new List<PortfolioMapping>()
+                        : new List<PortfolioMapping>(reference.Definition.Mappings),
+                    Symbols = symbols
+                };
+
+                var portfoliosFolder = Path.Combine(AppContext.BaseDirectory, "Portfolios");
+                Directory.CreateDirectory(portfoliosFolder);
+                var safeFileName = string.Concat(newName.Select(ch =>
+                    Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch)).Trim();
+
+                if (string.IsNullOrWhiteSpace(safeFileName))
+                    throw new InvalidOperationException("نام واردشده برای ساخت فایل سبد معتبر نیست.");
+
+                var outputFile = Path.Combine(portfoliosFolder, safeFileName + ".json");
+                if (File.Exists(outputFile))
+                    throw new InvalidOperationException(
+                        "فایلی با نام مشابه در پوشه سبدها وجود دارد. نام دیگری برای سبد جدید انتخاب کنید.");
+
+                var json = JsonSerializer.Serialize(mergedDefinition, new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+                using (var stream = new FileStream(outputFile, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
+                    writer.Write(json);
+
+                LoadPortfolios();
+                var createdIndex = portfoliosListBox.Items.IndexOf(newName);
+                if (createdIndex >= 0)
+                {
+                    portfoliosListBox.SelectedItem = newName;
+                    LoadPortfolio(outputFile);
+                }
+
+                statusLabel.Text = "سبد «" + newName + "» با " +
+                    ToPersianDigits(symbols.Count.ToString()) + " نماد ایجاد شد.";
+                MessageBox.Show(this,
+                    "سبد «" + newName + "» با موفقیت ایجاد شد.\nتعداد نمادهای یکتا: " +
+                    ToPersianDigits(symbols.Count.ToString()),
+                    "ادغام سبدها", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "ادغام سبدها انجام نشد:\n" + ex.Message,
+                    "ادغام سبدها", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string NormalizePortfolioDataPath(string? dataPath)
+        {
+            if (string.IsNullOrWhiteSpace(dataPath))
+                throw new InvalidOperationException("مسیر پوشه داده خالی است.");
+
+            return Path.TrimEndingDirectorySeparator(Path.GetFullPath(dataPath.Trim()));
+        }
+
+        private static List<string> GetPortfolioDefinitionDifferences(
+            PortfolioDefinition first, PortfolioDefinition other, string normalizedFirstPath)
+        {
+            var differences = new List<string>();
+            string normalizedOtherPath;
+            try
+            {
+                normalizedOtherPath = NormalizePortfolioDataPath(other.DataPath);
+            }
+            catch
+            {
+                normalizedOtherPath = string.Empty;
+            }
+
+            if (!string.Equals(normalizedFirstPath, normalizedOtherPath, StringComparison.OrdinalIgnoreCase))
+                differences.Add("مسیر پوشه داده");
+            if (first.SymbolSource != other.SymbolSource) differences.Add("منبع تشخیص نماد");
+            if (!string.Equals(first.FileType, other.FileType, StringComparison.Ordinal)) differences.Add("نوع فایل");
+            if (!string.Equals(first.Separator, other.Separator, StringComparison.Ordinal)) differences.Add("جداکننده ستون‌ها");
+            if (first.HasHeader != other.HasHeader) differences.Add("وجود سرستون");
+            if (first.NoDateTime != other.NoDateTime) differences.Add("وضعیت فاقد تاریخ و زمان");
+            if (first.Calendar != other.Calendar) differences.Add("نوع تقویم");
+            if (!string.Equals(first.DateFormat, other.DateFormat, StringComparison.Ordinal)) differences.Add("قالب تاریخ");
+            if (!string.Equals(first.TimeFormat, other.TimeFormat, StringComparison.Ordinal)) differences.Add("قالب زمان");
+
+            var firstMappings = first.Mappings ?? new List<PortfolioMapping>();
+            var otherMappings = other.Mappings ?? new List<PortfolioMapping>();
+            var mappingsEqual = firstMappings.Count == otherMappings.Count;
+            if (mappingsEqual)
+            {
+                for (var i = 0; i < firstMappings.Count; i++)
+                {
+                    var left = firstMappings[i];
+                    var right = otherMappings[i];
+                    if (left == null || right == null)
+                    {
+                        if (left != right) mappingsEqual = false;
+                    }
+                    else if (!string.Equals(left.Field, right.Field, StringComparison.Ordinal) ||
+                             left.Column != right.Column)
+                    {
+                        mappingsEqual = false;
+                    }
+                    if (!mappingsEqual) break;
+                }
+            }
+            if (!mappingsEqual) differences.Add("نگاشت ستون‌ها");
+            return differences;
+        }
+
+        private string? ShowPortfolioNameDialog()
+        {
+            using var dialog = new Form
+            {
+                Text = "نام سبد جدید",
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                StartPosition = FormStartPosition.CenterParent,
+                MinimizeBox = false,
+                MaximizeBox = false,
+                ShowInTaskbar = false,
+                RightToLeft = RightToLeft.Yes,
+                RightToLeftLayout = true,
+                ClientSize = new Size(390, 142),
+                Font = Font
+            };
+
+            var promptLabel = new Label
+            {
+                Text = "نامی برای سبد حاصل از ادغام وارد کنید:",
+                AutoSize = false,
+                Location = new Point(15, 12),
+                Size = new Size(360, 28),
+                TextAlign = ContentAlignment.MiddleRight
+            };
+            var nameTextBox = new TextBox
+            {
+                Location = new Point(15, 44),
+                Size = new Size(360, 28),
+                RightToLeft = RightToLeft.Yes
+            };
+            var okButton = new Button
+            {
+                Text = "تأیید",
+                DialogResult = DialogResult.OK,
+                Location = new Point(275, 91),
+                Size = new Size(100, 36)
+            };
+            var cancelButton = new Button
+            {
+                Text = "انصراف",
+                DialogResult = DialogResult.Cancel,
+                Location = new Point(165, 91),
+                Size = new Size(100, 36)
+            };
+
+            dialog.Controls.Add(promptLabel);
+            dialog.Controls.Add(nameTextBox);
+            dialog.Controls.Add(okButton);
+            dialog.Controls.Add(cancelButton);
+            dialog.AcceptButton = okButton;
+            dialog.CancelButton = cancelButton;
+            dialog.Shown += (_, _) => nameTextBox.Focus();
+
+            return dialog.ShowDialog(this) == DialogResult.OK ? nameTextBox.Text : null;
         }
 
         private void DeletePortfoliosButton_Click(object? sender, EventArgs e)
