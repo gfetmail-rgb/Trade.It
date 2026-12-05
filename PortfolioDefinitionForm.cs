@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace Trade.It
@@ -511,7 +512,8 @@ namespace Trade.It
                 Directory.CreateDirectory(folder);
                 var safeName = string.Concat(definition.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
                 var file = Path.Combine(folder, safeName + ".json");
-                var json = JsonSerializer.Serialize(definition, new JsonSerializerOptions { WriteIndented = true });
+                var json = JsonSerializer.Serialize(definition, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                    WriteIndented = true });
                 File.WriteAllText(file, json, new UTF8Encoding(true));
                 MessageBox.Show(this, "سبد با موفقیت ذخیره شد.", "ذخیره سبد", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
