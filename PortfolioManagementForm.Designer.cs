@@ -420,9 +420,9 @@ namespace Trade.It
             // 
             statusLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             statusLabel.Font = new Font("Segoe UI", 9F);
-            statusLabel.Location = new Point(920, 278);
+            statusLabel.Location = new Point(920, 318);
             statusLabel.Name = "statusLabel";
-            statusLabel.Size = new Size(267, 34);
+            statusLabel.Size = new Size(442, 28);
             statusLabel.TabIndex = 31;
             statusLabel.Text = "هیچ سبدی انتخاب نشده است.";
             statusLabel.TextAlign = ContentAlignment.MiddleCenter;
