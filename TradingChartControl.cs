@@ -48,6 +48,7 @@ namespace Trade.It
         private bool showGrid;
         private bool showCrosshair = true;
         private Point crosshairPoint;
+        private Point crosshairMousePoint;
         private int crosshairIndex = -1;
         private double crosshairPosition = -1.0;
         private DateTime? syncedCrosshairDate;
@@ -328,6 +329,7 @@ namespace Trade.It
             crosshairPoint = new Point(
                 (int)Math.Round(plot.Left + step * (crosshairPosition + 0.5) + initialOffset + horizontalPanOffset),
                 plot.Top + plot.Height / 2);
+            crosshairMousePoint = crosshairPoint;
             Invalidate();
         }
 
@@ -2148,6 +2150,7 @@ namespace Trade.It
                 crosshairPosition = Math.Clamp(nearest, 0, Math.Max(0, visibleCount - 1));
                 crosshairIndex = (int)Math.Round(crosshairPosition);
                 crosshairPoint = new Point((int)Math.Round(plotLeft + step * (crosshairIndex + 0.5) + initialOffset + horizontalPanOffset), Math.Clamp(e.Y, plotTop, plotBottom));
+                crosshairMousePoint = e.Location;
                 Invalidate();
                 if (CrosshairDate.HasValue && CrosshairDate != oldCrosshairDate)
                     CrosshairDateChanged?.Invoke(this, EventArgs.Empty);
