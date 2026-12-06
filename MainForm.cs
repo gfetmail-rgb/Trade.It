@@ -79,6 +79,7 @@ namespace Trade.It
 
         private readonly HashSet<string> appliedMarketNodeIds = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> marketFilterExplicitNodeIds = new(StringComparer.OrdinalIgnoreCase);
+        private List<MarketStructureNode> marketFilterStructureNodes = new();
         private bool updatingMarketFilterTree;
         private bool handlingMarketFilterMouseCheck;
         private bool marketFiltersEnabled;
@@ -102,6 +103,7 @@ namespace Trade.It
             marketFilterTreeView.BeforeCheck += MarketFilterTreeView_BeforeCheck;
             marketFilterTreeView.NodeMouseClick += MarketFilterTreeView_NodeMouseClick;
             marketFilterTreeView.AfterCheck += MarketFilterTreeView_AfterCheck;
+            marketSearchTextBox.TextChanged += (_, _) => RebuildMarketFilterTreeForSearch();
 
             marketApplyButton.Click += (_, _) =>
             {
@@ -328,7 +330,18 @@ namespace Trade.It
 
         private void RebuildMarketFilterExplicitNodeIdsFromTree()
         {
+            // Keep selections belonging to nodes hidden by the current search.
+            var visibleNodeIds = GetAllTreeNodes(marketFilterTreeView)
+                .Select(node => node.Tag as string)
+                .Where(id => !string.IsNullOrWhiteSpace(id))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var hiddenSelections = marketFilterExplicitNodeIds
+                .Where(id => !visibleNodeIds.Contains(id))
+                .ToList();
+
             marketFilterExplicitNodeIds.Clear();
+            foreach (var nodeId in hiddenSelections)
+                marketFilterExplicitNodeIds.Add(nodeId);
 
             foreach (TreeNode root in marketFilterTreeView.Nodes)
                 CollectMarketFilterExplicitSelections(root);
@@ -388,24 +401,8 @@ namespace Trade.It
         private void LoadMarketFilterItemsFromSymbolDefinition()
         {
             var data = MarketStructureStore.Load();
-
-            marketFilterTreeView.BeginUpdate();
-            try
-            {
-                marketFilterTreeView.Nodes.Clear();
-
-                var roots = data.Nodes
-                    .Where(x => string.IsNullOrWhiteSpace(x.ParentId))
-                    .OrderBy(x => x.SortOrder)
-                    .ToList();
-
-                foreach (var root in roots)
-                    marketFilterTreeView.Nodes.Add(CreateMarketFilterTreeNode(root, data.Nodes));
-            }
-            finally
-            {
-                marketFilterTreeView.EndUpdate();
-            }
+            marketFilterStructureNodes = data.Nodes.ToList();
+            RebuildMarketFilterTreeForSearch();
 
             var validMarketNodeIds = data.Nodes
                 .Select(x => x.Id)
@@ -419,6 +416,80 @@ namespace Trade.It
                 marketFilterExplicitNodeIds.Add(nodeId);
 
             RefreshMarketFilterTreeChecks();
+        }
+
+        private void RebuildMarketFilterTreeForSearch()
+        {
+            var query = NormalizeMarketSearchText(marketSearchTextBox.Text);
+            marketFilterTreeView.BeginUpdate();
+            try
+            {
+                marketFilterTreeView.Nodes.Clear();
+
+                var roots = marketFilterStructureNodes
+                    .Where(x => string.IsNullOrWhiteSpace(x.ParentId))
+                    .OrderBy(x => x.SortOrder);
+
+                foreach (var root in roots)
+                {
+                    var filteredNode = CreateFilteredMarketFilterTreeNode(
+                        root, marketFilterStructureNodes, query);
+                    if (filteredNode != null)
+                        marketFilterTreeView.Nodes.Add(filteredNode);
+                }
+
+                if (!string.IsNullOrEmpty(query))
+                    marketFilterTreeView.ExpandAll();
+            }
+            finally
+            {
+                marketFilterTreeView.EndUpdate();
+            }
+
+            // Explicit selections are stored by stable node ID, not by the
+            // currently visible TreeNode instances, so filtering cannot erase them.
+            RefreshMarketFilterTreeChecks();
+        }
+
+        private static TreeNode? CreateFilteredMarketFilterTreeNode(
+            MarketStructureNode item,
+            IReadOnlyList<MarketStructureNode> allNodes,
+            string query)
+        {
+            if (string.IsNullOrEmpty(query) ||
+                NormalizeMarketSearchText(item.Title).Contains(query, StringComparison.Ordinal))
+            {
+                return CreateMarketFilterTreeNode(item, allNodes);
+            }
+
+            var matchingChildren = allNodes
+                .Where(x => string.Equals(x.ParentId, item.Id, StringComparison.Ordinal))
+                .OrderBy(x => x.SortOrder)
+                .Select(child => CreateFilteredMarketFilterTreeNode(child, allNodes, query))
+                .Where(child => child != null)
+                .ToList();
+
+            if (matchingChildren.Count == 0)
+                return null;
+
+            var node = new TreeNode(item.Title)
+            {
+                Name = item.Id,
+                Tag = item.Id
+            };
+            foreach (var child in matchingChildren)
+                node.Nodes.Add(child!);
+
+            return node;
+        }
+
+        private static string NormalizeMarketSearchText(string? value)
+        {
+            return (value ?? string.Empty)
+                .Trim()
+                .Replace('ي', 'ی')
+                .Replace('ك', 'ک')
+                .ToLowerInvariant();
         }
 
         private static TreeNode CreateMarketFilterTreeNode(
