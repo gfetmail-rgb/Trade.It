@@ -3134,6 +3134,7 @@ namespace Trade.It
             marketsTabPage.Controls.Add(marketCountLabel);
             marketsTabPage.Controls.Add(marketClearButton);
             marketsTabPage.Controls.Add(marketApplyButton);
+            marketsTabPage.Controls.Add(marketSearchTextBox);
             marketsTabPage.Controls.Add(marketFilterTreeView);
             marketsTabPage.Controls.Add(label13);
             marketsTabPage.Location = new Point(4, 34);
@@ -3175,11 +3176,21 @@ namespace Trade.It
             marketApplyButton.Text = "تایید";
             marketApplyButton.UseVisualStyleBackColor = true;
             // 
+            // marketSearchTextBox
+            // 
+            marketSearchTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            marketSearchTextBox.Location = new Point(8, 8);
+            marketSearchTextBox.Name = "marketSearchTextBox";
+            marketSearchTextBox.PlaceholderText = "جست‌وجوی نام صنعت...";
+            marketSearchTextBox.RightToLeft = RightToLeft.Yes;
+            marketSearchTextBox.Size = new Size(266, 27);
+            marketSearchTextBox.TabIndex = 5;
+            // 
             // marketFilterTreeView
             // 
             marketFilterTreeView.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             marketFilterTreeView.CheckBoxes = true;
-            marketFilterTreeView.Location = new Point(8, 39);
+            marketFilterTreeView.Location = new Point(8, 43);
             marketFilterTreeView.Name = "marketFilterTreeView";
             marketFilterTreeView.RightToLeft = RightToLeft.Yes;
             marketFilterTreeView.RightToLeftLayout = true;
@@ -3717,6 +3728,7 @@ namespace Trade.It
         private ComboBox marketFundTypeComboBox;
         private ComboBox marketIndustryGroupComboBox;
         private ComboBox marketExchangeComboBox;
+        private TextBox marketSearchTextBox;
         private TreeView marketFilterTreeView;
         private Button marketClearButton;
         private Button marketApplyButton;
