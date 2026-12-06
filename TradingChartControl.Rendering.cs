@@ -544,14 +544,16 @@ namespace Trade.It
                 !double.IsFinite(targetPrice) || !double.IsFinite(stopPrice))
                 return;
 
-            var profitPercent = Math.Abs(targetPrice - entryPrice) / entryPrice * 100.0;
-            var lossPercent = Math.Abs(stopPrice - entryPrice) / entryPrice * 100.0;
+            var profitDistance = Math.Abs(targetPrice - entryPrice);
+            var lossDistance = Math.Abs(stopPrice - entryPrice);
+            var profitPercent = profitDistance / entryPrice * 100.0;
+            var lossPercent = lossDistance / entryPrice * 100.0;
             var riskReward = lossPercent > 0 ? profitPercent / lossPercent : double.NaN;
             var decimals = GetPriceDecimalPlaces(points);
 
             var entryText = $"قیمت ورود: {FormatPrice(entryPrice, decimals)}";
-            var targetText = $"Target: {FormatPrice(targetPrice, decimals)} ({profitPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
-            var stopText = $"Stop: {FormatPrice(stopPrice, decimals)} ({lossPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
+            var targetText = $"حد سود: {FormatPrice(targetPrice, decimals)}\\nسود احتمالی: {FormatPrice(profitDistance, decimals)} ({profitPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
+            var stopText = $"حد ضرر: {FormatPrice(stopPrice, decimals)}\\nزیان احتمالی: {FormatPrice(lossDistance, decimals)} ({lossPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
             var ratioText = double.IsFinite(riskReward)
                 ? $"نسبت ریسک به سود: {riskReward.ToString("F2", CultureInfo.InvariantCulture)}"
                 : "نسبت ریسک به سود: —";
