@@ -295,7 +295,8 @@ namespace Trade.It
                     var parent = e.Node.Parent;
                     while (parent != null)
                     {
-                        parent.Checked = parent.Nodes.Cast<TreeNode>().All(child => child.Checked);
+                        parent.Checked = parent.Nodes.Cast<TreeNode>().All(child => child.Checked) &&
+                            (string.IsNullOrWhiteSpace(marketSearchTextBox.Text) || IsMarketFilterNodeFullyVisible(parent));
                         parent = parent.Parent;
                     }
                 }
@@ -349,13 +350,18 @@ namespace Trade.It
 
         private bool CollectMarketFilterExplicitSelections(TreeNode node)
         {
-            if (node.Nodes.Count == 0)
+            if (node.Nodes.Count == 0 && !HasMarketFilterChildren(node))
             {
                 if (node.Checked)
                     AddMarketFilterExplicitNode(node);
 
                 return node.Checked;
             }
+
+            // A filtered ancestor can have no visible children while its real
+            // children are hidden. Never treat that partial node as a leaf.
+            if (node.Nodes.Count == 0)
+                return false;
 
             var allChildrenFullySelected = true;
 
@@ -367,7 +373,7 @@ namespace Trade.It
                     allChildrenFullySelected = false;
             }
 
-            if (node.Checked && allChildrenFullySelected)
+            if (node.Checked && allChildrenFullySelected && IsMarketFilterNodeFullyVisible(node))
             {
                 // The parent represents the complete selected branch.
                 // Remove its descendants from the explicit set so that a
@@ -549,13 +555,42 @@ namespace Trade.It
 
                 // Keep parent checkmarks consistent with their children.
                 // A parent is checked only when all of its direct children are checked.
-                foreach (TreeNode root in marketFilterTreeView.Nodes)
-                    SyncMarketFilterParentChecks(root);
+                if (string.IsNullOrWhiteSpace(marketSearchTextBox.Text))
+                {
+                    foreach (TreeNode root in marketFilterTreeView.Nodes)
+                        SyncMarketFilterParentChecks(root);
+                }
             }
             finally
             {
                 updatingMarketFilterTree = false;
             }
+        }
+
+        private bool HasMarketFilterChildren(TreeNode node)
+        {
+            var nodeId = node.Tag as string ?? node.Name;
+            return marketFilterStructureNodes.Any(x =>
+                string.Equals(x.ParentId, nodeId, StringComparison.Ordinal));
+        }
+
+        private bool IsMarketFilterNodeFullyVisible(TreeNode node)
+        {
+            var nodeId = node.Tag as string ?? node.Name;
+            var actualChildren = marketFilterStructureNodes
+                .Where(x => string.Equals(x.ParentId, nodeId, StringComparison.Ordinal))
+                .ToList();
+
+            if (actualChildren.Count != node.Nodes.Count)
+                return false;
+
+            foreach (TreeNode child in node.Nodes)
+            {
+                if (!IsMarketFilterNodeFullyVisible(child))
+                    return false;
+            }
+
+            return true;
         }
 
         private static bool SyncMarketFilterParentChecks(TreeNode node)
