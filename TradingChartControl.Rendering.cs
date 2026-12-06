@@ -149,7 +149,8 @@ namespace Trade.It
                 DrawDrawingPreview(e.Graphics, previewPen, plot, layoutCount, min, max);
             }
 
-            if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < displayedCount)
+            if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < displayedCount &&
+                plot.Contains(crosshairMousePoint))
             {
                 var x = (float)(plot.Left + step * ((crosshairPosition >= 0 ? crosshairPosition : crosshairIndex) + 0.5) + initialOffset + horizontalPanOffset);
                 using var crosshairPen = new Pen(LineAppearanceSettings.CrosshairColor, LineAppearanceSettings.CrosshairLineWidth) { DashStyle = LineAppearanceSettings.CrosshairLineStyle };
@@ -195,6 +196,29 @@ namespace Trade.It
             var volumePlot = GetVolumePlotRectangle();
             if (volumePlot != Rectangle.Empty)
                 RenderClippedPanel(e.Graphics, volumePlot, g => RenderVolumePanel(g, volumePlot, panelVisible, step, initialOffset));
+
+            // خط افقی کراس فقط در پنل پایین‌دستی‌ای رسم می‌شود که نشانگر ماوس داخل آن است.
+            // این خط مستقل از مختصات کراس‌هِیر عمودی است و هیچ برچسب مقداری ندارد.
+            if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < visible.Count)
+            {
+                var activePanel = new[]
+                {
+                    rsiPlot, macdPlot, awesomeOscillatorPlot, stochasticPlot,
+                    atrPlot, adxPlot, stochasticRsiPlot, obvPlot, volumePlot
+                }.FirstOrDefault(panel => panel != Rectangle.Empty && panel.Contains(crosshairMousePoint));
+
+                if (activePanel != Rectangle.Empty)
+                {
+                    var panelState = e.Graphics.Save();
+                    e.Graphics.SetClip(activePanel);
+                    using var panelCrosshairPen = new Pen(LineAppearanceSettings.CrosshairColor, LineAppearanceSettings.CrosshairLineWidth)
+                    {
+                        DashStyle = LineAppearanceSettings.CrosshairLineStyle
+                    };
+                    e.Graphics.DrawLine(panelCrosshairPen, plot.Left, crosshairMousePoint.Y, plot.Right, crosshairMousePoint.Y);
+                    e.Graphics.Restore(panelState);
+                }
+            }
 
             // خطوط جداکننده پنل‌ها نقش Splitter را نیز به‌صورت بصری مشخص می‌کنند.
             using (var splitterPen = new Pen(Color.FromArgb(145, 145, 145), 1f))
@@ -280,7 +304,8 @@ namespace Trade.It
                     axisLabelFormat);
             }
 
-            if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < visible.Count)
+            if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < visible.Count &&
+                plot.Contains(crosshairMousePoint))
             {
                 var crosshairX = (float)(plot.Left + step * ((crosshairPosition >= 0 ? crosshairPosition : crosshairIndex) + 0.5) + initialOffset + horizontalPanOffset);
                 var crosshairY = Math.Clamp(crosshairPoint.Y, plot.Top, plot.Bottom);
