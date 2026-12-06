@@ -552,8 +552,8 @@ namespace Trade.It
             var decimals = GetPriceDecimalPlaces(points);
 
             var entryText = $"قیمت ورود: {FormatPrice(entryPrice, decimals)}";
-            var targetText = $"حد سود: {FormatPrice(targetPrice, decimals)}\\nسود احتمالی: {FormatPrice(profitDistance, decimals)} ({profitPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
-            var stopText = $"حد ضرر: {FormatPrice(stopPrice, decimals)}\\nزیان احتمالی: {FormatPrice(lossDistance, decimals)} ({lossPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
+            var targetText = $"حد سود: {FormatPrice(targetPrice, decimals)}\nسود احتمالی: {FormatPrice(profitDistance, decimals)} ({profitPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
+            var stopText = $"حد ضرر: {FormatPrice(stopPrice, decimals)}\nزیان احتمالی: {FormatPrice(lossDistance, decimals)} ({lossPercent.ToString("F2", CultureInfo.InvariantCulture)}%)";
             var ratioText = double.IsFinite(riskReward)
                 ? $"نسبت ریسک به سود: {riskReward.ToString("F2", CultureInfo.InvariantCulture)}"
                 : "نسبت ریسک به سود: —";
