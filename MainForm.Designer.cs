@@ -530,6 +530,7 @@ namespace Trade.It
             marketCountLabel = new Label();
             marketClearButton = new Button();
             marketApplyButton = new Button();
+            marketSearchTextBox = new TextBox();
             marketFilterTreeView = new TreeView();
             label13 = new Label();
             chartPanel = new Panel();
