@@ -27,6 +27,8 @@ namespace Trade.It
             public int PathColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int FibonacciRetracementColor { get; set; } = Color.FromArgb(45, 105, 170).ToArgb();
             public int TextLabelColor { get; set; } = Color.FromArgb(45, 105, 170).ToArgb();
+            public int QuestionMarkColor { get; set; } = Color.FromArgb(45, 105, 170).ToArgb();
+            public int ExclamationMarkColor { get; set; } = Color.FromArgb(45, 105, 170).ToArgb();
             public int PitchforkColor { get; set; } = Color.FromArgb(155, 80, 45).ToArgb();
             public int FibonacciExtensionColor { get; set; } = Color.FromArgb(155, 80, 45).ToArgb();
             public int MeasureColor { get; set; } = Color.FromArgb(155, 80, 45).ToArgb();
@@ -61,6 +63,8 @@ namespace Trade.It
         public static Color PathColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color FibonacciRetracementColor { get; private set; } = Color.FromArgb(45, 105, 170);
         public static Color TextLabelColor { get; private set; } = Color.FromArgb(45, 105, 170);
+        public static Color QuestionMarkColor { get; private set; } = Color.FromArgb(45, 105, 170);
+        public static Color ExclamationMarkColor { get; private set; } = Color.FromArgb(45, 105, 170);
         public static Color PitchforkColor { get; private set; } = Color.FromArgb(155, 80, 45);
         public static Color FibonacciExtensionColor { get; private set; } = Color.FromArgb(155, 80, 45);
         public static Color MeasureColor { get; private set; } = Color.FromArgb(155, 80, 45);
@@ -145,6 +149,8 @@ namespace Trade.It
                     PathColor = PathColor.ToArgb(),
                     FibonacciRetracementColor = FibonacciRetracementColor.ToArgb(),
                     TextLabelColor = TextLabelColor.ToArgb(),
+                    QuestionMarkColor = QuestionMarkColor.ToArgb(),
+                    ExclamationMarkColor = ExclamationMarkColor.ToArgb(),
                     PitchforkColor = PitchforkColor.ToArgb(),
                     FibonacciExtensionColor = FibonacciExtensionColor.ToArgb(),
                     MeasureColor = MeasureColor.ToArgb(),
@@ -182,6 +188,8 @@ namespace Trade.It
             PathColor = Color.FromArgb(defaults.PathColor);
             FibonacciRetracementColor = Color.FromArgb(defaults.FibonacciRetracementColor);
             TextLabelColor = Color.FromArgb(defaults.TextLabelColor);
+            QuestionMarkColor = Color.FromArgb(defaults.QuestionMarkColor);
+            ExclamationMarkColor = Color.FromArgb(defaults.ExclamationMarkColor);
             PitchforkColor = Color.FromArgb(defaults.PitchforkColor);
             FibonacciExtensionColor = Color.FromArgb(defaults.FibonacciExtensionColor);
             MeasureColor = Color.FromArgb(defaults.MeasureColor);
@@ -212,6 +220,8 @@ namespace Trade.It
                 case nameof(PathColor): PathColor = color; break;
                 case nameof(FibonacciRetracementColor): FibonacciRetracementColor = color; break;
                 case nameof(TextLabelColor): TextLabelColor = color; break;
+                case nameof(QuestionMarkColor): QuestionMarkColor = color; break;
+                case nameof(ExclamationMarkColor): ExclamationMarkColor = color; break;
                 case nameof(PitchforkColor): PitchforkColor = color; break;
                 case nameof(FibonacciExtensionColor): FibonacciExtensionColor = color; break;
                 case nameof(MeasureColor): MeasureColor = color; break;
@@ -240,6 +250,8 @@ namespace Trade.It
             PathColor = Color.FromArgb(stored.PathColor);
             FibonacciRetracementColor = Color.FromArgb(stored.FibonacciRetracementColor);
             TextLabelColor = Color.FromArgb(stored.TextLabelColor);
+            QuestionMarkColor = Color.FromArgb(stored.QuestionMarkColor);
+            ExclamationMarkColor = Color.FromArgb(stored.ExclamationMarkColor);
             PitchforkColor = Color.FromArgb(stored.PitchforkColor);
             FibonacciExtensionColor = Color.FromArgb(stored.FibonacciExtensionColor);
             MeasureColor = Color.FromArgb(stored.MeasureColor);
