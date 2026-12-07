@@ -2683,7 +2683,7 @@ namespace Trade.It
             maFilterPeriod1_3.Name = "maFilterPeriod1_3";
             maFilterPeriod1_3.Size = new Size(82, 31);
             maFilterPeriod1_3.TabIndex = 0;
-            maFilterPeriod1_3.Text = "20";
+            maFilterPeriod1_3.Text = "";
             maFilterPeriod1_3.TextAlign = HorizontalAlignment.Center;
             // 
             // maFilterPeriod2_3
@@ -2693,7 +2693,7 @@ namespace Trade.It
             maFilterPeriod2_3.Name = "maFilterPeriod2_3";
             maFilterPeriod2_3.Size = new Size(82, 31);
             maFilterPeriod2_3.TabIndex = 0;
-            maFilterPeriod2_3.Text = "50";
+            maFilterPeriod2_3.Text = "";
             maFilterPeriod2_3.TextAlign = HorizontalAlignment.Center;
             // 
             // maFilterMode3
