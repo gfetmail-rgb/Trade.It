@@ -273,7 +273,9 @@ namespace Trade.It
         public static void SetSdpFibonacciLevelsMask(int value) => SdpFibonacciLevelsMask = value & ((1 << 6) - 1);
         public static (float Value, string Text)[] GetEnabledSdpFibonacciLevels()
         {
-            var levels = new (float Value, string Text)[] { (1f, "1"), (1.5f, "1.5"), (2f, "2"), (2.5f, "2.5"), (3.5f, "3.5"), (4f, "4") };
+            // SDP labels are offset by +1 from their actual Fibonacci ratios:
+            // 1 => 2.0 (200%), 1.5 => 2.5 (250%), ..., 4 => 5.0 (500%).
+            var levels = new (float Value, string Text)[] { (2f, "1"), (2.5f, "1.5"), (3f, "2"), (3.5f, "2.5"), (4.5f, "3.5"), (5f, "4") };
             return levels.Where((_, index) => (SdpFibonacciLevelsMask & (1 << index)) != 0).ToArray();
         }
     }
