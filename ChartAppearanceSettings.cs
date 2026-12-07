@@ -11,6 +11,7 @@ namespace Trade.It
             public double ChartTopEmptyPercent { get; set; } = 10.0;
             public int InitialVisibleCandleCount { get; set; } = 200;
             public bool InheritIndicators { get; set; } = true;
+            public bool DrawingsBehindChart { get; set; } = false;
             public int RisingCandleColor { get; set; } = Color.FromArgb(35, 150, 80).ToArgb();
             public int FallingCandleColor { get; set; } = Color.FromArgb(205, 70, 70).ToArgb();
             public int LineChartColor { get; set; } = Color.FromArgb(35, 90, 160).ToArgb();
@@ -47,6 +48,7 @@ namespace Trade.It
         public static double ChartTopEmptyPercent { get; private set; } = 10.0;
         public static int InitialVisibleCandleCount { get; private set; } = 200;
         public static bool InheritIndicators { get; private set; } = true;
+        public static bool DrawingsBehindChart { get; private set; } = false;
         public static Color RisingCandleColor { get; private set; } = Color.FromArgb(35, 150, 80);
         public static Color FallingCandleColor { get; private set; } = Color.FromArgb(205, 70, 70);
         public static Color LineChartColor { get; private set; } = Color.FromArgb(35, 90, 160);
@@ -133,6 +135,7 @@ namespace Trade.It
                     ChartTopEmptyPercent = ChartTopEmptyPercent,
                     InitialVisibleCandleCount = InitialVisibleCandleCount,
                     InheritIndicators = InheritIndicators,
+                    DrawingsBehindChart = DrawingsBehindChart,
                     RisingCandleColor = RisingCandleColor.ToArgb(),
                     FallingCandleColor = FallingCandleColor.ToArgb(),
                     LineChartColor = LineChartColor.ToArgb(),
@@ -234,6 +237,7 @@ namespace Trade.It
             ChartTopEmptyPercent = Math.Clamp(stored.ChartTopEmptyPercent, 0, 50);
             InitialVisibleCandleCount = Math.Clamp(stored.InitialVisibleCandleCount, 10, 5000);
             InheritIndicators = stored.InheritIndicators;
+            DrawingsBehindChart = stored.DrawingsBehindChart;
             RisingCandleColor = Color.FromArgb(stored.RisingCandleColor);
             FallingCandleColor = Color.FromArgb(stored.FallingCandleColor);
             LineChartColor = Color.FromArgb(stored.LineChartColor);
@@ -267,6 +271,7 @@ namespace Trade.It
         public static void SetChartTopEmptyPercent(double value) => ChartTopEmptyPercent = Math.Clamp(value, 0, 50);
         public static void SetInitialVisibleCandleCount(int value) => InitialVisibleCandleCount = Math.Clamp(value, 10, 5000);
         public static void SetInheritIndicators(bool value) => InheritIndicators = value;
+        public static void SetDrawingsBehindChart(bool value) => DrawingsBehindChart = value;
         public static void SetFibonacciRetracementLevelsMask(int value) => FibonacciRetracementLevelsMask = value & ((1 << 15) - 1);
         public static void SetFibonacciExtensionLevelsMask(int value) => FibonacciExtensionLevelsMask = value & ((1 << 10) - 1);
         public static void SetSdpFibonacciColor(Color value) => SdpFibonacciColor = value;
