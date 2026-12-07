@@ -108,7 +108,7 @@ namespace Trade.It
 
                 if (maFilterEnabled3.Checked)
                 {
-                    var maLookback = Math.Max(ReadInt(maFilterPeriod1_3), ReadInt(maFilterPeriod2_3));
+                    var maLookback = Math.Max(ReadInt(maFilterPeriod1_3), ReadInt(maFilterPeriod2_3)) * 5;
                     if (closeColumn <= 0 ||
                         !TryReadSeries(rows, closeColumn, maLookback, out var closes) ||
                         !PassMovingAverageFilter(closes))
@@ -184,8 +184,8 @@ namespace Trade.It
         {
             var shortPeriod = ReadInt(maFilterPeriod1_3);
             var longPeriod = ReadInt(maFilterPeriod2_3);
-            if (!TryAverage(closes, shortPeriod, out var shortAverage) ||
-                !TryAverage(closes, longPeriod, out var longAverage))
+            if (!TryExponentialAverage(closes, shortPeriod, out var shortAverage) ||
+                !TryExponentialAverage(closes, longPeriod, out var longAverage))
                 return false;
 
             var averagesPass = maFilterMode3.SelectedIndex switch
@@ -254,15 +254,24 @@ namespace Trade.It
             return true;
         }
 
-        private static bool TryAverage(IReadOnlyList<double> values, int period, out double average)
+        private static bool TryExponentialAverage(IReadOnlyList<double> values, int period, out double average)
         {
             average = 0;
             if (period <= 0 || values.Count < period)
                 return false;
+
+            // Seed EMA with the SMA of the first period, then apply the standard
+            // EMA smoothing factor across the remaining historical observations.
             var sum = 0.0;
-            for (var i = values.Count - period; i < values.Count; i++)
+            for (var i = 0; i < period; i++)
                 sum += values[i];
+
             average = sum / period;
+            var multiplier = 2.0 / (period + 1.0);
+
+            for (var i = period; i < values.Count; i++)
+                average = (values[i] - average) * multiplier + average;
+
             return double.IsFinite(average);
         }
 
