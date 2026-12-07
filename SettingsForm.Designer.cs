@@ -8,6 +8,7 @@ namespace Trade.It
         private System.Windows.Forms.RadioButton separateTabsRadioButton;
         private System.Windows.Forms.RadioButton singleTabRadioButton;
         private System.Windows.Forms.CheckBox inheritIndicatorsCheckBox;
+        private System.Windows.Forms.CheckBox drawingsBehindChartCheckBox;
         private System.Windows.Forms.GroupBox chartMarginGroupBox;
         private System.Windows.Forms.Label chartRightEmptyPercentLabel;
         private System.Windows.Forms.TextBox chartRightEmptyPercentTextBox;
@@ -119,6 +120,7 @@ namespace Trade.It
             separateTabsRadioButton = new RadioButton();
             singleTabRadioButton = new RadioButton();
             inheritIndicatorsCheckBox = new CheckBox();
+            drawingsBehindChartCheckBox = new CheckBox();
             chartMarginGroupBox = new GroupBox();
             initialVisibleCandleCountNumeric = new NumericUpDown();
             initialVisibleCandleCountLabel = new Label();
@@ -276,6 +278,7 @@ namespace Trade.It
             // 
             // chartMarginGroupBox
             // 
+            chartMarginGroupBox.Controls.Add(drawingsBehindChartCheckBox);
             chartMarginGroupBox.Controls.Add(initialVisibleCandleCountNumeric);
             chartMarginGroupBox.Controls.Add(initialVisibleCandleCountLabel);
             chartMarginGroupBox.Controls.Add(chartTopEmptyPercentTextBox);
@@ -355,6 +358,17 @@ namespace Trade.It
             chartRightEmptyPercentHintLabel.TabIndex = 2;
             chartRightEmptyPercentHintLabel.Text = "۰ تا ۹۰ درصد";
             chartRightEmptyPercentHintLabel.Visible = false;
+            // 
+            // drawingsBehindChartCheckBox
+            // 
+            drawingsBehindChartCheckBox.AutoSize = true;
+            drawingsBehindChartCheckBox.Location = new Point(18, 123);
+            drawingsBehindChartCheckBox.Name = "drawingsBehindChartCheckBox";
+            drawingsBehindChartCheckBox.RightToLeft = RightToLeft.Yes;
+            drawingsBehindChartCheckBox.Size = new Size(310, 29);
+            drawingsBehindChartCheckBox.TabIndex = 7;
+            drawingsBehindChartCheckBox.Text = "نمایش ابزارهای رسم در پشت نمودار";
+            drawingsBehindChartCheckBox.UseVisualStyleBackColor = true;
             // 
             // chartColorsGroupBox
             // 
