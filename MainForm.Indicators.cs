@@ -47,7 +47,8 @@ namespace Trade.It
                 System.Diagnostics.Debug.WriteLine($"[OnFuMoradiTrace] MENU_CLICK Seq={sequence}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
                 AddOnFuMoradiToActiveChart();
             };
-            indicatorClearMenuItem.Click += (_, _) => ClearIndicatorsFromActiveChart();
+            indicatorClearMenuItem.Click += (_, _) => ClearOverlayIndicatorsFromActiveChart();
+            indicatorClearLowerMenuItem.Click += (_, _) => ClearLowerPanelIndicatorsFromActiveChart();
 
             indicatorContextMenuStrip.Opening += IndicatorContextMenuStrip_Opening;
             indicatorDeleteMenuItem.Click += (_, _) => DeleteContextIndicator();
@@ -431,26 +432,59 @@ namespace Trade.It
             indicatorContextChart = null;
         }
 
-        private void ClearIndicatorsFromActiveChart()
+        private void ClearOverlayIndicatorsFromActiveChart()
+        {
+            ConfirmAndClearIndicators(
+                chart => chart.RemoveOverlayIndicators(),
+                "اندیکاتورهای روی چارت حذف شوند؟",
+                "حذف اندیکاتورهای روی چارت",
+                chart => chart.Indicators.Any(x =>
+                    x.Type == ChartIndicatorType.MovingAverage ||
+                    x.Type == ChartIndicatorType.ExponentialMovingAverage ||
+                    x.Type == ChartIndicatorType.Ichimoku ||
+                    x.Type == ChartIndicatorType.BollingerBands ||
+                    x.Type == ChartIndicatorType.VolumeWeightedAveragePrice ||
+                    x.Type == ChartIndicatorType.DonchianChannel ||
+                    x.Type == ChartIndicatorType.OnFuMoradi));
+        }
+
+        private void ClearLowerPanelIndicatorsFromActiveChart()
+        {
+            ConfirmAndClearIndicators(
+                chart => chart.RemoveLowerPanelIndicators(),
+                "اندیکاتورهای زیر چارت حذف شوند؟",
+                "حذف اندیکاتورهای زیر چارت",
+                chart => chart.Indicators.Any(x =>
+                    x.Type == ChartIndicatorType.RelativeStrengthIndex ||
+                    x.Type == ChartIndicatorType.MovingAverageConvergenceDivergence ||
+                    x.Type == ChartIndicatorType.Stochastic ||
+                    x.Type == ChartIndicatorType.StochasticRelativeStrengthIndex ||
+                    x.Type == ChartIndicatorType.AverageTrueRange ||
+                    x.Type == ChartIndicatorType.AverageDirectionalIndex ||
+                    x.Type == ChartIndicatorType.OnBalanceVolume ||
+                    x.Type == ChartIndicatorType.AwesomeOscillator));
+        }
+
+        private void ConfirmAndClearIndicators(
+            Action<TradingChartControl> clearAction,
+            string confirmationText,
+            string title,
+            Func<TradingChartControl, bool> hasIndicators)
         {
             var chart = GetActiveChart();
-            if (chart == null || chart.Indicators.Count == 0)
+            if (chart == null || !hasIndicators(chart))
                 return;
 
-            // قبل از نمایش دیالوگ، TopMost را موقتاً خاموش می‌کنیم؛
-            // ممکن است وضعیت پنجره با حالت تمام‌صفحه همگام نباشد.
-            // پس از بسته‌شدن دیالوگ، وضعیت قبلی دقیقاً بازگردانده می‌شود.
             var wasTopMost = TopMost;
             DialogResult result;
 
             try
             {
                 TopMost = false;
-
                 result = MessageBox.Show(
                     this,
-                    "همه اندیکاتورهای چارت فعال حذف شوند؟",
-                    "حذف همه اندیکاتورها",
+                    confirmationText,
+                    title,
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning,
                     MessageBoxDefaultButton.Button2);
@@ -461,7 +495,7 @@ namespace Trade.It
             }
 
             if (result == DialogResult.Yes)
-                chart.RemoveAllIndicators();
+                clearAction(chart);
         }
     }
 }
