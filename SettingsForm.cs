@@ -210,6 +210,8 @@ namespace Trade.It
             drawingColorKeys[pathColorButton] = nameof(ChartAppearanceSettings.PathColor);
             drawingColorKeys[fibonacciRetracementColorButton] = nameof(ChartAppearanceSettings.FibonacciRetracementColor);
             drawingColorKeys[textLabelColorButton] = nameof(ChartAppearanceSettings.TextLabelColor);
+            drawingColorKeys[questionMarkColorButton] = nameof(ChartAppearanceSettings.QuestionMarkColor);
+            drawingColorKeys[exclamationMarkColorButton] = nameof(ChartAppearanceSettings.ExclamationMarkColor);
             drawingColorKeys[pitchforkColorButton] = nameof(ChartAppearanceSettings.PitchforkColor);
             drawingColorKeys[fibonacciExtensionColorButton] = nameof(ChartAppearanceSettings.FibonacciExtensionColor);
             drawingColorKeys[measureColorButton] = nameof(ChartAppearanceSettings.MeasureColor);
@@ -309,6 +311,8 @@ namespace Trade.It
             nameof(ChartAppearanceSettings.PathColor) => ChartAppearanceSettings.PathColor,
             nameof(ChartAppearanceSettings.FibonacciRetracementColor) => ChartAppearanceSettings.FibonacciRetracementColor,
             nameof(ChartAppearanceSettings.TextLabelColor) => ChartAppearanceSettings.TextLabelColor,
+            nameof(ChartAppearanceSettings.QuestionMarkColor) => ChartAppearanceSettings.QuestionMarkColor,
+            nameof(ChartAppearanceSettings.ExclamationMarkColor) => ChartAppearanceSettings.ExclamationMarkColor,
             nameof(ChartAppearanceSettings.PitchforkColor) => ChartAppearanceSettings.PitchforkColor,
             nameof(ChartAppearanceSettings.FibonacciExtensionColor) => ChartAppearanceSettings.FibonacciExtensionColor,
             nameof(ChartAppearanceSettings.MeasureColor) => ChartAppearanceSettings.MeasureColor,
