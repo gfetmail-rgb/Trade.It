@@ -27,7 +27,7 @@ namespace Trade.It
             using var graphics = Graphics.FromImage(bitmap);
             graphics.Clear(Color.Transparent);
             graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using var font = new Font("Arial", 19f, FontStyle.Bold, GraphicsUnit.Pixel);
+            using var font = new Font("Arial", 21f, FontStyle.Bold, GraphicsUnit.Pixel);
             using var brush = new SolidBrush(Color.FromArgb(155, 80, 45));
             using var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             graphics.DrawString("SDP", font, brush, new RectangleF(0, -1, 48, 48), format);
