@@ -772,12 +772,44 @@ namespace Trade.It
 
         public void RemoveAllIndicators()
         {
-            if (indicators.Count == 0)
+            RemoveIndicatorsWhere(_ => true, "RemoveAllIndicators");
+        }
+
+        public void RemoveOverlayIndicators()
+        {
+            RemoveIndicatorsWhere(indicator =>
+                indicator.Type == ChartIndicatorType.MovingAverage ||
+                indicator.Type == ChartIndicatorType.ExponentialMovingAverage ||
+                indicator.Type == ChartIndicatorType.Ichimoku ||
+                indicator.Type == ChartIndicatorType.BollingerBands ||
+                indicator.Type == ChartIndicatorType.VolumeWeightedAveragePrice ||
+                indicator.Type == ChartIndicatorType.DonchianChannel ||
+                indicator.Type == ChartIndicatorType.OnFuMoradi,
+                "RemoveOverlayIndicators");
+        }
+
+        public void RemoveLowerPanelIndicators()
+        {
+            RemoveIndicatorsWhere(indicator =>
+                indicator.Type == ChartIndicatorType.RelativeStrengthIndex ||
+                indicator.Type == ChartIndicatorType.MovingAverageConvergenceDivergence ||
+                indicator.Type == ChartIndicatorType.Stochastic ||
+                indicator.Type == ChartIndicatorType.StochasticRelativeStrengthIndex ||
+                indicator.Type == ChartIndicatorType.AverageTrueRange ||
+                indicator.Type == ChartIndicatorType.AverageDirectionalIndex ||
+                indicator.Type == ChartIndicatorType.OnBalanceVolume ||
+                indicator.Type == ChartIndicatorType.AwesomeOscillator,
+                "RemoveLowerPanelIndicators");
+        }
+
+        private void RemoveIndicatorsWhere(Func<ChartIndicator, bool> predicate, string operation)
+        {
+            var removed = indicators.Where(predicate).ToList();
+            if (removed.Count == 0)
                 return;
 
-            System.Diagnostics.Debug.WriteLine($"[IndicatorRemoval] RemoveAllIndicators: Instance={GetHashCode()}, Symbol={chartSymbol}, CountBefore={indicators.Count}, Types={string.Join(",", indicators.Select(x => x.Type.ToString()))}");
-            System.Diagnostics.Debug.WriteLine(Environment.StackTrace);
-            indicators.Clear();
+            System.Diagnostics.Debug.WriteLine($"[IndicatorRemoval] {operation}: Instance={GetHashCode()}, Symbol={chartSymbol}, CountBefore={indicators.Count}, Types={string.Join(",", removed.Select(x => x.Type.ToString()))}");
+            indicators.RemoveAll(indicator => predicate(indicator));
             selectedIndicatorIndex = -1;
 
             // پاک‌سازی Cacheهای محاسباتی اندیکاتورهای حذف‌شده.
