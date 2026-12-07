@@ -21,6 +21,7 @@ namespace Trade.It
             public int HorizontalRayColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int TrendLineWithArrowColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int RectangleColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
+            public int EllipseColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int TriangleColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int BezierCurveColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
             public int PathColor { get; set; } = Color.FromArgb(30, 90, 160).ToArgb();
@@ -54,6 +55,7 @@ namespace Trade.It
         public static Color HorizontalRayColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color TrendLineWithArrowColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color RectangleColor { get; private set; } = Color.FromArgb(30, 90, 160);
+        public static Color EllipseColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color TriangleColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color BezierCurveColor { get; private set; } = Color.FromArgb(30, 90, 160);
         public static Color PathColor { get; private set; } = Color.FromArgb(30, 90, 160);
@@ -137,6 +139,7 @@ namespace Trade.It
                     HorizontalRayColor = HorizontalRayColor.ToArgb(),
                     TrendLineWithArrowColor = TrendLineWithArrowColor.ToArgb(),
                     RectangleColor = RectangleColor.ToArgb(),
+                    EllipseColor = EllipseColor.ToArgb(),
                     TriangleColor = TriangleColor.ToArgb(),
                     BezierCurveColor = BezierCurveColor.ToArgb(),
                     PathColor = PathColor.ToArgb(),
@@ -173,6 +176,7 @@ namespace Trade.It
             HorizontalRayColor = Color.FromArgb(defaults.HorizontalRayColor);
             TrendLineWithArrowColor = Color.FromArgb(defaults.TrendLineWithArrowColor);
             RectangleColor = Color.FromArgb(defaults.RectangleColor);
+            EllipseColor = Color.FromArgb(defaults.EllipseColor);
             TriangleColor = Color.FromArgb(defaults.TriangleColor);
             BezierCurveColor = Color.FromArgb(defaults.BezierCurveColor);
             PathColor = Color.FromArgb(defaults.PathColor);
@@ -202,6 +206,7 @@ namespace Trade.It
                 case nameof(HorizontalRayColor): HorizontalRayColor = color; break;
                 case nameof(TrendLineWithArrowColor): TrendLineWithArrowColor = color; break;
                 case nameof(RectangleColor): RectangleColor = color; break;
+                case nameof(EllipseColor): EllipseColor = color; break;
                 case nameof(TriangleColor): TriangleColor = color; break;
                 case nameof(BezierCurveColor): BezierCurveColor = color; break;
                 case nameof(PathColor): PathColor = color; break;
@@ -229,6 +234,7 @@ namespace Trade.It
             HorizontalRayColor = Color.FromArgb(stored.HorizontalRayColor);
             TrendLineWithArrowColor = Color.FromArgb(stored.TrendLineWithArrowColor);
             RectangleColor = Color.FromArgb(stored.RectangleColor);
+            EllipseColor = Color.FromArgb(stored.EllipseColor);
             TriangleColor = Color.FromArgb(stored.TriangleColor);
             BezierCurveColor = Color.FromArgb(stored.BezierCurveColor);
             PathColor = Color.FromArgb(stored.PathColor);
