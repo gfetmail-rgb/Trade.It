@@ -386,7 +386,9 @@ namespace Trade.It
                 Text = tool == AdvancedDrawingTool.QuestionMark ? "؟" : "!",
                 Date1 = DataXToDate(x),
                 FontSize = 28f,
-                StrokeColor = ChartAppearanceSettings.TextLabelColor,
+                StrokeColor = tool == AdvancedDrawingTool.QuestionMark
+                    ? ChartAppearanceSettings.QuestionMarkColor
+                    : ChartAppearanceSettings.ExclamationMarkColor,
                 StrokeWidth = LineAppearanceSettings.DrawingLineWidth,
                 StrokeStyle = LineAppearanceSettings.DrawingLineStyle.ToString()
             });
@@ -445,7 +447,11 @@ namespace Trade.It
                     ? ChartAppearanceSettings.SdpFibonacciColor
                     : d.StrokeColor ?? (d.Tool == AdvancedDrawingTool.FibonacciRetracement
                         ? ChartAppearanceSettings.FibonacciRetracementColor
-                        : ChartAppearanceSettings.TextLabelColor);
+                        : d.Tool == AdvancedDrawingTool.QuestionMark
+                            ? ChartAppearanceSettings.QuestionMarkColor
+                            : d.Tool == AdvancedDrawingTool.ExclamationMark
+                                ? ChartAppearanceSettings.ExclamationMarkColor
+                                : ChartAppearanceSettings.TextLabelColor);
                 var baseWidth = d.StrokeWidth ?? LineAppearanceSettings.DrawingLineWidth;
                 var width = isSelected ? baseWidth + 0.9f : baseWidth;
                 using var pen = new Pen(color, width) { DashStyle = GetDrawingDashStyle(d.StrokeStyle) };
