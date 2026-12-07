@@ -13,6 +13,12 @@ namespace Trade.It
         private readonly Dictionary<Button, string> drawingColorKeys = new();
         private readonly List<CheckBox> sdpFibonacciCheckBoxes = new();
 
+        public bool DrawingsBehindChart
+        {
+            get => drawingsBehindChartCheckBox.Checked;
+            set => drawingsBehindChartCheckBox.Checked = value;
+        }
+
         public bool InheritIndicators
         {
             get => inheritIndicatorsCheckBox.Checked;
@@ -57,6 +63,7 @@ namespace Trade.It
             ChartTopEmptyPercent = chartTopEmptyPercent;
             InitialVisibleCandleCount = initialVisibleCandleCount;
             InheritIndicators = inheritIndicators;
+            DrawingsBehindChart = ChartAppearanceSettings.DrawingsBehindChart;
             LoadColorButtons();
             InitializeLineSettingsControls();
             InitializeFibonacciLevelControls();
@@ -345,6 +352,7 @@ namespace Trade.It
             ChartAppearanceSettings.SetChartTopEmptyPercent(ChartTopEmptyPercent);
             ChartAppearanceSettings.SetInitialVisibleCandleCount(InitialVisibleCandleCount);
             ChartAppearanceSettings.SetInheritIndicators(InheritIndicators);
+            ChartAppearanceSettings.SetDrawingsBehindChart(DrawingsBehindChart);
             var fibonacciRetracementMask = GetSelectedFibonacciLevelsMask(fibonacciRetracementCheckBoxes);
             var fibonacciExtensionMask = GetSelectedFibonacciLevelsMask(fibonacciExtensionCheckBoxes);
             var sdpFibonacciMask = GetSelectedSdpFibonacciLevelsMask(sdpFibonacciCheckBoxes);
