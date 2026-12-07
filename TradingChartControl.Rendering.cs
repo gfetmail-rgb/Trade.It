@@ -86,6 +86,19 @@ namespace Trade.It
             if (drawingInProgress && activeDrawingTool == ChartDrawingTool.Rectangle && IsInsidePlot(drawingCurrentPoint))
                 DrawRectanglePreviewFillBehindChart(e.Graphics, drawingStartPoint, drawingCurrentPoint);
 
+            if (ChartAppearanceSettings.DrawingsBehindChart)
+            {
+                DrawDrawings(e.Graphics, plot, layoutCount, min, max);
+                RenderAdvancedDrawings(e.Graphics);
+                RenderExtraDrawings(e.Graphics, plot, layoutCount, min, max);
+
+                if (drawingInProgress && activeDrawingTool != ChartDrawingTool.None && IsInsidePlot(drawingCurrentPoint))
+                {
+                    using var behindPreviewPen = new Pen(GetDrawingColor(activeDrawingTool), LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
+                    DrawDrawingPreview(e.Graphics, behindPreviewPen, plot, layoutCount, min, max);
+                }
+            }
+
             if (chartType == TradingChartType.Line)
             {
                 var linePoints = new List<PointF>();
@@ -135,18 +148,19 @@ namespace Trade.It
 
             DrawIndicators(e.Graphics, plot, layoutCount, min, max, displayedCount, step, initialOffset);
 
-            DrawDrawings(e.Graphics, plot, layoutCount, min, max);
-            RenderAdvancedDrawings(e.Graphics);
-            // Extra drawingها باید دقیقاً با همان مختصات داده/صفحه‌ای
-            // رندر شوند که چارت اصلی در مد تست استفاده می‌کند.
-            // استفاده از visible.Count در اینجا باعث جهش Pitchfork و
-            // Fibonacci Extension می‌شد چون visible در مد تست کوتاه‌تر است.
-            RenderExtraDrawings(e.Graphics, plot, layoutCount, min, max);
-
-            if (drawingInProgress && activeDrawingTool != ChartDrawingTool.None && IsInsidePlot(drawingCurrentPoint))
+            if (!ChartAppearanceSettings.DrawingsBehindChart)
             {
-                using var previewPen = new Pen(GetDrawingColor(activeDrawingTool), LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
-                DrawDrawingPreview(e.Graphics, previewPen, plot, layoutCount, min, max);
+                DrawDrawings(e.Graphics, plot, layoutCount, min, max);
+                RenderAdvancedDrawings(e.Graphics);
+                // Extra drawingها باید دقیقاً با همان مختصات داده/صفحه‌ای
+                // رندر شوند که چارت اصلی در مد تست استفاده می‌کند.
+                RenderExtraDrawings(e.Graphics, plot, layoutCount, min, max);
+
+                if (drawingInProgress && activeDrawingTool != ChartDrawingTool.None && IsInsidePlot(drawingCurrentPoint))
+                {
+                    using var previewPen = new Pen(GetDrawingColor(activeDrawingTool), LineAppearanceSettings.DrawingLineWidth) { DashStyle = LineAppearanceSettings.DrawingLineStyle };
+                    DrawDrawingPreview(e.Graphics, previewPen, plot, layoutCount, min, max);
+                }
             }
 
             if (showCrosshair && crosshairIndex >= 0 && crosshairIndex < displayedCount &&
