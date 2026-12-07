@@ -23,6 +23,7 @@ namespace Trade.It
         private System.Windows.Forms.ToolStripMenuItem indicatorAwesomeOscillatorMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorOnFuMoradiMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorClearMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem indicatorClearLowerMenuItem;
         private System.Windows.Forms.ContextMenuStrip indicatorContextMenuStrip;
         private System.Windows.Forms.ToolStripMenuItem indicatorSettingsMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorDeleteMenuItem;
@@ -323,6 +324,7 @@ namespace Trade.It
             indicatorObvMenuItem = new ToolStripMenuItem();
             indicatorVwapMenuItem = new ToolStripMenuItem();
             indicatorClearMenuItem = new ToolStripMenuItem();
+            indicatorClearLowerMenuItem = new ToolStripMenuItem();
             portfolioDefinitionMenuItem = new ToolStripMenuItem();
             portfolioManagementMenuItem = new ToolStripMenuItem();
             symbolDefinitionMenuItem = new ToolStripMenuItem();
@@ -927,7 +929,7 @@ namespace Trade.It
             // 
             // indicatorsMenuItem
             // 
-            indicatorsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { indicatorMaMenuItem, indicatorEmaMenuItem, indicatorIchimokuMenuItem, indicatorBollingerMenuItem, indicatorDonchianMenuItem, indicatorRsiMenuItem, indicatorStochasticMenuItem, indicatorStochasticRsiMenuItem, indicatorMacdMenuItem, indicatorAwesomeOscillatorMenuItem, indicatorOnFuMoradiMenuItem, indicatorAtrMenuItem, indicatorAdxMenuItem, indicatorObvMenuItem, indicatorVwapMenuItem, indicatorClearMenuItem });
+            indicatorsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { indicatorMaMenuItem, indicatorEmaMenuItem, indicatorIchimokuMenuItem, indicatorBollingerMenuItem, indicatorDonchianMenuItem, indicatorRsiMenuItem, indicatorStochasticMenuItem, indicatorStochasticRsiMenuItem, indicatorMacdMenuItem, indicatorAwesomeOscillatorMenuItem, indicatorOnFuMoradiMenuItem, indicatorAtrMenuItem, indicatorAdxMenuItem, indicatorObvMenuItem, indicatorVwapMenuItem, indicatorClearMenuItem, indicatorClearLowerMenuItem });
             indicatorsMenuItem.Name = "indicatorsMenuItem";
             indicatorsMenuItem.Size = new Size(106, 29);
             indicatorsMenuItem.Text = "اندیکاتورها";
@@ -1026,7 +1028,13 @@ namespace Trade.It
             // 
             indicatorClearMenuItem.Name = "indicatorClearMenuItem";
             indicatorClearMenuItem.Size = new Size(272, 34);
-            indicatorClearMenuItem.Text = "حذف همه اندیکاتورها";
+            indicatorClearMenuItem.Text = "حذف اندیکاتورهای روی چارت";
+            // 
+            // indicatorClearLowerMenuItem
+            // 
+            indicatorClearLowerMenuItem.Name = "indicatorClearLowerMenuItem";
+            indicatorClearLowerMenuItem.Size = new Size(272, 34);
+            indicatorClearLowerMenuItem.Text = "حذف اندیکاتورهای زیر چارت";
             // 
             // portfolioDefinitionMenuItem
             // 
