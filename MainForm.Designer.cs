@@ -777,7 +777,7 @@ namespace Trade.It
             // drawSdpButton
             //
             drawSdpButton.Text = "SDP";
-            drawSdpButton.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            drawSdpButton.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point);
             drawSdpButton.ForeColor = Color.FromArgb(155, 80, 45);
             drawSdpButton.TextAlign = ContentAlignment.MiddleCenter;
             drawSdpButton.Location = new Point(801, 46);
