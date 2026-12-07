@@ -33,6 +33,7 @@ namespace Trade.It
         private System.Windows.Forms.Button horizontalRayColorButton;
         private System.Windows.Forms.Button trendLineWithArrowColorButton;
         private System.Windows.Forms.Button rectangleColorButton;
+        private System.Windows.Forms.Button ellipseColorButton;
         private System.Windows.Forms.Button triangleColorButton;
         private System.Windows.Forms.Button bezierCurveColorButton;
         private System.Windows.Forms.Button pathColorButton;
@@ -141,6 +142,7 @@ namespace Trade.It
             horizontalRayColorButton = new Button();
             trendLineWithArrowColorButton = new Button();
             rectangleColorButton = new Button();
+            ellipseColorButton = new Button();
             triangleColorButton = new Button();
             bezierCurveColorButton = new Button();
             pathColorButton = new Button();
@@ -460,6 +462,7 @@ namespace Trade.It
             drawingColorsGroupBox.Controls.Add(horizontalRayColorButton);
             drawingColorsGroupBox.Controls.Add(trendLineWithArrowColorButton);
             drawingColorsGroupBox.Controls.Add(rectangleColorButton);
+            drawingColorsGroupBox.Controls.Add(ellipseColorButton);
             drawingColorsGroupBox.Controls.Add(triangleColorButton);
             drawingColorsGroupBox.Controls.Add(bezierCurveColorButton);
             drawingColorsGroupBox.Controls.Add(pathColorButton);
@@ -563,6 +566,18 @@ namespace Trade.It
             rectangleColorButton.TabIndex = 6;
             rectangleColorButton.Text = "مستطیل";
             rectangleColorButton.UseVisualStyleBackColor = false;
+            // 
+            // ellipseColorButton
+            // 
+            ellipseColorButton.BackColor = Color.FromArgb(30, 90, 160);
+            ellipseColorButton.ForeColor = Color.White;
+            ellipseColorButton.Location = new Point(0, 168);
+            ellipseColorButton.Name = "ellipseColorButton";
+            ellipseColorButton.RightToLeft = RightToLeft.Yes;
+            ellipseColorButton.Size = new Size(175, 36);
+            ellipseColorButton.TabIndex = 16;
+            ellipseColorButton.Text = "دایره / بیضی";
+            ellipseColorButton.UseVisualStyleBackColor = false;
             // 
             // triangleColorButton
             // 
