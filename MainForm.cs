@@ -21,19 +21,6 @@ namespace Trade.It
     
     public partial class MainForm : Form
     {
-        private static Bitmap CreateSdpToolbarIcon()
-        {
-            var bitmap = new Bitmap(48, 48);
-            using var graphics = Graphics.FromImage(bitmap);
-            graphics.Clear(Color.Transparent);
-            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using var font = new Font("Arial", 21f, FontStyle.Bold, GraphicsUnit.Pixel);
-            using var brush = new SolidBrush(Color.FromArgb(155, 80, 45));
-            using var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            graphics.DrawString("SDP", font, brush, new RectangleF(0, -1, 48, 48), format);
-            return bitmap;
-        }
-
         private sealed class FilterRunContext
         {
             private readonly Func<string, List<string[]>> _reader;
@@ -3384,8 +3371,8 @@ namespace Trade.It
             using (var activeTrendLineArrowIcon = ChartToolbarIcons.CreateTrendLineArrowIcon(Color.FromArgb(0, 120, 215)))
                 ChartToolbarIcons.Register(drawTrendLineArrowButton, trendLineArrowIcon, activeTrendLineArrowIcon);
             ChartToolbarIcons.Register(drawFibonacciButton, drawFibonacciButton.Image!, (Image)resources.GetObject("drawFibonacciButton.ActiveImage")!);
-            drawSdpButton.Text = string.Empty;
-            ChartToolbarIcons.Register(drawSdpButton, CreateSdpToolbarIcon(), (Image)resources.GetObject("drawFibonacciExtensionButton.ActiveImage")!);
+            drawSdpButton.Image = null;
+            drawSdpButton.Text = "SDP";
             ChartToolbarIcons.Register(drawTextButton, drawTextButton.Image!, (Image)resources.GetObject("drawTextButton.ActiveImage")!);
             ChartToolbarIcons.Register(drawPitchforkButton, drawPitchforkButton.Image!, (Image)resources.GetObject("drawPitchforkButton.ActiveImage")!);
             ChartToolbarIcons.Register(drawFibonacciExtensionButton, drawFibonacciExtensionButton.Image!, (Image)resources.GetObject("drawFibonacciExtensionButton.ActiveImage")!);
