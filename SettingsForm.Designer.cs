@@ -39,6 +39,8 @@ namespace Trade.It
         private System.Windows.Forms.Button pathColorButton;
         private System.Windows.Forms.Button fibonacciRetracementColorButton;
         private System.Windows.Forms.Button textLabelColorButton;
+        private System.Windows.Forms.Button questionMarkColorButton;
+        private System.Windows.Forms.Button exclamationMarkColorButton;
         private System.Windows.Forms.Button pitchforkColorButton;
         private System.Windows.Forms.Button fibonacciExtensionColorButton;
         private System.Windows.Forms.Button measureColorButton;
@@ -148,6 +150,8 @@ namespace Trade.It
             pathColorButton = new Button();
             fibonacciRetracementColorButton = new Button();
             textLabelColorButton = new Button();
+            questionMarkColorButton = new Button();
+            exclamationMarkColorButton = new Button();
             pitchforkColorButton = new Button();
             fibonacciExtensionColorButton = new Button();
             measureColorButton = new Button();
@@ -468,6 +472,8 @@ namespace Trade.It
             drawingColorsGroupBox.Controls.Add(pathColorButton);
             drawingColorsGroupBox.Controls.Add(fibonacciRetracementColorButton);
             drawingColorsGroupBox.Controls.Add(textLabelColorButton);
+            drawingColorsGroupBox.Controls.Add(questionMarkColorButton);
+            drawingColorsGroupBox.Controls.Add(exclamationMarkColorButton);
             drawingColorsGroupBox.Controls.Add(pitchforkColorButton);
             drawingColorsGroupBox.Controls.Add(fibonacciExtensionColorButton);
             drawingColorsGroupBox.Controls.Add(measureColorButton);
@@ -674,6 +680,30 @@ namespace Trade.It
             measureColorButton.TabIndex = 11;
             measureColorButton.Text = "اندازه‌گیری";
             measureColorButton.UseVisualStyleBackColor = false;
+            // 
+            // questionMarkColorButton
+            // 
+            questionMarkColorButton.BackColor = Color.FromArgb(45, 105, 170);
+            questionMarkColorButton.ForeColor = Color.White;
+            questionMarkColorButton.Location = new Point(375, 215);
+            questionMarkColorButton.Name = "questionMarkColorButton";
+            questionMarkColorButton.RightToLeft = RightToLeft.Yes;
+            questionMarkColorButton.Size = new Size(160, 36);
+            questionMarkColorButton.TabIndex = 20;
+            questionMarkColorButton.Text = "علامت سؤال (؟)";
+            questionMarkColorButton.UseVisualStyleBackColor = false;
+            // 
+            // exclamationMarkColorButton
+            // 
+            exclamationMarkColorButton.BackColor = Color.FromArgb(45, 105, 170);
+            exclamationMarkColorButton.ForeColor = Color.White;
+            exclamationMarkColorButton.Location = new Point(195, 215);
+            exclamationMarkColorButton.Name = "exclamationMarkColorButton";
+            exclamationMarkColorButton.RightToLeft = RightToLeft.Yes;
+            exclamationMarkColorButton.Size = new Size(160, 36);
+            exclamationMarkColorButton.TabIndex = 21;
+            exclamationMarkColorButton.Text = "علامت تعجب (!)";
+            exclamationMarkColorButton.UseVisualStyleBackColor = false;
             // 
             // resetDrawingColorsButton
             // 
