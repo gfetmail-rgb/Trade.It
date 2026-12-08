@@ -21,6 +21,8 @@ namespace Trade.It
         private CheckBox ichimokuPriceBelowKijun4 = null!;
         private CheckBox ichimokuBullishCloud4 = null!;
         private CheckBox ichimokuBearishCloud4 = null!;
+        private CheckBox ichimokuFutureBullishCloud4 = null!;
+        private CheckBox ichimokuFutureBearishCloud4 = null!;
         private CheckBox ichimokuTenkanAboveKijun4 = null!;
         private CheckBox ichimokuTenkanBelowKijun4 = null!;
         private Button filterApplyButton4 = null!;
@@ -59,6 +61,8 @@ namespace Trade.It
             ichimokuPriceBelowKijun4.Checked = false;
             ichimokuBullishCloud4.Checked = false;
             ichimokuBearishCloud4.Checked = false;
+            ichimokuFutureBullishCloud4.Checked = false;
+            ichimokuFutureBearishCloud4.Checked = false;
             ichimokuTenkanAboveKijun4.Checked = false;
             ichimokuTenkanBelowKijun4.Checked = false;
         }
@@ -183,6 +187,8 @@ namespace Trade.It
                 !ichimokuPriceBelowKijun4.Checked &&
                 !ichimokuBullishCloud4.Checked &&
                 !ichimokuBearishCloud4.Checked &&
+                !ichimokuFutureBullishCloud4.Checked &&
+                !ichimokuFutureBearishCloud4.Checked &&
                 !ichimokuTenkanAboveKijun4.Checked &&
                 !ichimokuTenkanBelowKijun4.Checked)
                 return symbols;
@@ -202,11 +208,12 @@ namespace Trade.It
                 if (rows == null || !TryCalculateIchimokuLatest(
                     rows, highColumn, lowColumn, closeColumn,
                     out var close, out var tenkan, out var kijun,
-                    out var spanA, out var spanB))
+                    out var currentSpanA, out var currentSpanB,
+                    out var futureSpanA, out var futureSpanB))
                     return false;
 
-                var cloudTop = Math.Max(spanA, spanB);
-                var cloudBottom = Math.Min(spanA, spanB);
+                var cloudTop = Math.Max(currentSpanA, currentSpanB);
+                var cloudBottom = Math.Min(currentSpanA, currentSpanB);
 
                 if (ichimokuPriceAboveCloud4.Checked && close <= cloudTop)
                     return false;
@@ -219,9 +226,13 @@ namespace Trade.It
                     return false;
                 if (ichimokuPriceBelowKijun4.Checked && close >= kijun)
                     return false;
-                if (ichimokuBullishCloud4.Checked && spanA <= spanB)
+                if (ichimokuBullishCloud4.Checked && currentSpanA <= currentSpanB)
                     return false;
-                if (ichimokuBearishCloud4.Checked && spanA >= spanB)
+                if (ichimokuBearishCloud4.Checked && currentSpanA >= currentSpanB)
+                    return false;
+                if (ichimokuFutureBullishCloud4.Checked && futureSpanA <= futureSpanB)
+                    return false;
+                if (ichimokuFutureBearishCloud4.Checked && futureSpanA >= futureSpanB)
                     return false;
                 if (ichimokuTenkanAboveKijun4.Checked && tenkan <= kijun)
                     return false;
@@ -240,10 +251,13 @@ namespace Trade.It
             out double close,
             out double tenkan,
             out double kijun,
-            out double senkouA,
-            out double senkouB)
+            out double currentSenkouA,
+            out double currentSenkouB,
+            out double futureSenkouA,
+            out double futureSenkouB)
         {
-            close = tenkan = kijun = senkouA = senkouB = 0;
+            close = tenkan = kijun = currentSenkouA = currentSenkouB =
+                futureSenkouA = futureSenkouB = 0;
 
             // Standard Ichimoku periods: Tenkan 9, Kijun 26, Senkou B 52.
             // The cloud visible at the current candle was calculated 26 candles earlier.
@@ -278,16 +292,20 @@ namespace Trade.It
                 !TryIchimokuMidpoint(highs, lows, current, 26, out kijun) ||
                 !TryIchimokuMidpoint(highs, lows, cloudSourceIndex, 9, out var cloudTenkan) ||
                 !TryIchimokuMidpoint(highs, lows, cloudSourceIndex, 26, out var cloudKijun) ||
-                !TryIchimokuMidpoint(highs, lows, cloudSourceIndex, 52, out senkouB))
+                !TryIchimokuMidpoint(highs, lows, cloudSourceIndex, 52, out currentSenkouB) ||
+                !TryIchimokuMidpoint(highs, lows, current, 52, out futureSenkouB))
                 return false;
 
-            senkouA = (cloudTenkan + cloudKijun) / 2.0;
+            currentSenkouA = (cloudTenkan + cloudKijun) / 2.0;
+            futureSenkouA = (tenkan + kijun) / 2.0;
 
             return double.IsFinite(close) &&
                    double.IsFinite(tenkan) &&
                    double.IsFinite(kijun) &&
-                   double.IsFinite(senkouA) &&
-                   double.IsFinite(senkouB);
+                   double.IsFinite(currentSenkouA) &&
+                   double.IsFinite(currentSenkouB) &&
+                   double.IsFinite(futureSenkouA) &&
+                   double.IsFinite(futureSenkouB);
         }
 
         private static bool TryIchimokuMidpoint(
