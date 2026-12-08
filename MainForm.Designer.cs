@@ -536,6 +536,16 @@ namespace Trade.It
             aoBelowZero4 = new CheckBox();
             filterApplyButton4 = new Button();
             clearFiltersButton4 = new Button();
+            tabPageFilters5 = new TabPage();
+            macdFilterGroup5 = new GroupBox();
+            macdRising5 = new CheckBox();
+            macdFalling5 = new CheckBox();
+            macdAboveZero5 = new CheckBox();
+            macdBelowZero5 = new CheckBox();
+            macdLineAboveSignal5 = new CheckBox();
+            macdLineBelowSignal5 = new CheckBox();
+            filterApplyButton5 = new Button();
+            clearFiltersButton5 = new Button();
             marketsTabPage = new TabPage();
             marketCountLabel = new Label();
             marketClearButton = new Button();
@@ -1124,6 +1134,7 @@ namespace Trade.It
             controlTabControl.Controls.Add(tabPageFilters2);
             controlTabControl.Controls.Add(tabPageFilters3);
             controlTabControl.Controls.Add(tabPageFilters4);
+            controlTabControl.Controls.Add(tabPageFilters5);
             controlTabControl.Controls.Add(marketsTabPage);
             controlTabControl.Dock = DockStyle.Fill;
             controlTabControl.Location = new Point(0, 0);
@@ -2738,6 +2749,121 @@ namespace Trade.It
             clearFiltersButton4.Text = "پاک کردن";
             clearFiltersButton4.UseVisualStyleBackColor = true;
             // 
+            // 
+            // tabPageFilters5
+            // 
+            tabPageFilters5.AutoScroll = true;
+            tabPageFilters5.Controls.Add(macdFilterGroup5);
+            tabPageFilters5.Controls.Add(filterApplyButton5);
+            tabPageFilters5.Controls.Add(clearFiltersButton5);
+            tabPageFilters5.Location = new Point(4, 34);
+            tabPageFilters5.Name = "tabPageFilters5";
+            tabPageFilters5.Padding = new Padding(8);
+            tabPageFilters5.RightToLeft = RightToLeft.Yes;
+            tabPageFilters5.Size = new Size(387, 911);
+            tabPageFilters5.TabIndex = 6;
+            tabPageFilters5.Text = "فیلتر پنج";
+            // 
+            // macdFilterGroup5
+            // 
+            macdFilterGroup5.Controls.Add(macdRising5);
+            macdFilterGroup5.Controls.Add(macdFalling5);
+            macdFilterGroup5.Controls.Add(macdAboveZero5);
+            macdFilterGroup5.Controls.Add(macdBelowZero5);
+            macdFilterGroup5.Controls.Add(macdLineAboveSignal5);
+            macdFilterGroup5.Controls.Add(macdLineBelowSignal5);
+            macdFilterGroup5.Location = new Point(8, 8);
+            macdFilterGroup5.Name = "macdFilterGroup5";
+            macdFilterGroup5.RightToLeft = RightToLeft.Yes;
+            macdFilterGroup5.Size = new Size(365, 240);
+            macdFilterGroup5.TabIndex = 0;
+            macdFilterGroup5.TabStop = false;
+            macdFilterGroup5.Text = "MACD (12, 26, 9)";
+            // 
+            // macdRising5
+            // 
+            macdRising5.AutoSize = true;
+            macdRising5.Location = new Point(145, 28);
+            macdRising5.Name = "macdRising5";
+            macdRising5.RightToLeft = RightToLeft.Yes;
+            macdRising5.Size = new Size(205, 29);
+            macdRising5.TabIndex = 0;
+            macdRising5.Text = "آخرین میله صعودی باشد";
+            macdRising5.UseVisualStyleBackColor = true;
+            // 
+            // macdFalling5
+            // 
+            macdFalling5.AutoSize = true;
+            macdFalling5.Location = new Point(145, 60);
+            macdFalling5.Name = "macdFalling5";
+            macdFalling5.RightToLeft = RightToLeft.Yes;
+            macdFalling5.Size = new Size(205, 29);
+            macdFalling5.TabIndex = 1;
+            macdFalling5.Text = "آخرین میله نزولی باشد";
+            macdFalling5.UseVisualStyleBackColor = true;
+            // 
+            // macdAboveZero5
+            // 
+            macdAboveZero5.AutoSize = true;
+            macdAboveZero5.Location = new Point(100, 92);
+            macdAboveZero5.Name = "macdAboveZero5";
+            macdAboveZero5.RightToLeft = RightToLeft.Yes;
+            macdAboveZero5.Size = new Size(250, 29);
+            macdAboveZero5.TabIndex = 2;
+            macdAboveZero5.Text = "میله‌ها بالای خط صفر باشند";
+            macdAboveZero5.UseVisualStyleBackColor = true;
+            // 
+            // macdBelowZero5
+            // 
+            macdBelowZero5.AutoSize = true;
+            macdBelowZero5.Location = new Point(100, 124);
+            macdBelowZero5.Name = "macdBelowZero5";
+            macdBelowZero5.RightToLeft = RightToLeft.Yes;
+            macdBelowZero5.Size = new Size(250, 29);
+            macdBelowZero5.TabIndex = 3;
+            macdBelowZero5.Text = "میله‌ها پایین خط صفر باشند";
+            macdBelowZero5.UseVisualStyleBackColor = true;
+            // 
+            // macdLineAboveSignal5
+            // 
+            macdLineAboveSignal5.AutoSize = true;
+            macdLineAboveSignal5.Location = new Point(100, 156);
+            macdLineAboveSignal5.Name = "macdLineAboveSignal5";
+            macdLineAboveSignal5.RightToLeft = RightToLeft.Yes;
+            macdLineAboveSignal5.Size = new Size(250, 29);
+            macdLineAboveSignal5.TabIndex = 4;
+            macdLineAboveSignal5.Text = "خط مکدی بالای خط سیگنال باشد";
+            macdLineAboveSignal5.UseVisualStyleBackColor = true;
+            // 
+            // macdLineBelowSignal5
+            // 
+            macdLineBelowSignal5.AutoSize = true;
+            macdLineBelowSignal5.Location = new Point(100, 188);
+            macdLineBelowSignal5.Name = "macdLineBelowSignal5";
+            macdLineBelowSignal5.RightToLeft = RightToLeft.Yes;
+            macdLineBelowSignal5.Size = new Size(250, 29);
+            macdLineBelowSignal5.TabIndex = 5;
+            macdLineBelowSignal5.Text = "خط مکدی پایین خط سیگنال باشد";
+            macdLineBelowSignal5.UseVisualStyleBackColor = true;
+            // 
+            // filterApplyButton5
+            // 
+            filterApplyButton5.Location = new Point(250, 258);
+            filterApplyButton5.Name = "filterApplyButton5";
+            filterApplyButton5.Size = new Size(108, 36);
+            filterApplyButton5.TabIndex = 1;
+            filterApplyButton5.Text = "تایید";
+            filterApplyButton5.UseVisualStyleBackColor = true;
+            // 
+            // clearFiltersButton5
+            // 
+            clearFiltersButton5.Location = new Point(132, 258);
+            clearFiltersButton5.Name = "clearFiltersButton5";
+            clearFiltersButton5.Size = new Size(108, 36);
+            clearFiltersButton5.TabIndex = 2;
+            clearFiltersButton5.Text = "پاک کردن";
+            clearFiltersButton5.UseVisualStyleBackColor = true;
+            // 
             // maFilterGroup3
             // 
             maFilterGroup3.Controls.Add(maFilterEnabled3);
@@ -3777,6 +3903,9 @@ namespace Trade.It
             tabPageFilters3.ResumeLayout(false);
             tabPageFilters4.ResumeLayout(false);
             aoFilterGroup4.ResumeLayout(false);
+            tabPageFilters5.ResumeLayout(false);
+            macdFilterGroup5.ResumeLayout(false);
+            macdFilterGroup5.PerformLayout();
             aoFilterGroup4.PerformLayout();
             maFilterGroup3.ResumeLayout(false);
             maFilterGroup3.PerformLayout();
