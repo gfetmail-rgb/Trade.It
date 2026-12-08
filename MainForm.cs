@@ -1934,6 +1934,8 @@ namespace Trade.It
             {
                 if (isThirdTab && !ValidateFilters3Inputs())
                     return;
+                if (isFourthTab && !ValidateStochRsiInputs4())
+                    return;
                 if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(isSecondTab))
                     return;
             }
@@ -2025,6 +2027,7 @@ namespace Trade.It
             aoFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
             macdFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
             ichimokuFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
+            stochRsiFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
@@ -2274,6 +2277,9 @@ namespace Trade.It
 
             if (filters4Applied)
                 filtered = ApplyIchimokuFilters4(filtered, definition, filterContext);
+
+            if (filters4Applied)
+                filtered = ApplyStochRsiFilters4(filtered, definition, filterContext);
 
             var result = filtered.ToList();
             internalPortfolioUpdate = true;
