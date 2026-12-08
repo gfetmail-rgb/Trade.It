@@ -125,6 +125,10 @@ namespace Trade.It
             SetMarketFiltersLocked(false);
 
             clearFiltersButton.Click += ClearFiltersButton_Click;
+            aoFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
+            macdFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
+            ichimokuFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
+            stochRsiFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             filterApplyButton.Click += FilterApplyButton_Click;
             filterApplyButton4.Click += FilterApplyButton_Click;
             clearFiltersButton4.Click += ClearFiltersButton4_Click;
@@ -2028,6 +2032,7 @@ namespace Trade.It
             macdFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
             ichimokuFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
             stochRsiFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
+            UpdateFilter4GroupControlAvailability();
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
