@@ -61,6 +61,7 @@ namespace Trade.It
         private bool filtersApplied;
         private bool filters2Applied;
         private bool filters4Applied;
+        private bool filters5Applied;
         private int latestTradeDateLoadVersion;
         private Button filterApplyButton;
         private TextBox textBox1;
@@ -128,6 +129,8 @@ namespace Trade.It
             filterApplyButton.Click += FilterApplyButton_Click;
             filterApplyButton4.Click += FilterApplyButton_Click;
             clearFiltersButton4.Click += ClearFiltersButton4_Click;
+            filterApplyButton5.Click += FilterApplyButton_Click;
+            clearFiltersButton5.Click += ClearFiltersButton5_Click;
 
             marketClearButton.Click += (_, _) =>
             {
@@ -917,6 +920,7 @@ namespace Trade.It
             filters2Applied = false;
             filters3Applied = false;
             filters4Applied = false;
+            filters5Applied = false;
             // با تغییر سبد، فیلتر بازار غیرفعال می‌شود؛ اما انتخاب‌های درخت بازار حفظ می‌شوند.
             marketFiltersEnabled = false;
             marketApplyButton.Text = "تایید";
@@ -1926,20 +1930,23 @@ namespace Trade.It
 
         private void FilterApplyButton_Click(object? sender, EventArgs e)
         {
+            var isFifthTab = ReferenceEquals(sender, filterApplyButton5);
             var isFourthTab = ReferenceEquals(sender, filterApplyButton4);
             var isThirdTab = ReferenceEquals(sender, filterApplyButton3);
             var isSecondTab = ReferenceEquals(sender, filterApplyButton2);
-            var isApplied = isFourthTab ? filters4Applied : isThirdTab ? filters3Applied : isSecondTab ? filters2Applied : filtersApplied;
+            var isApplied = isFifthTab ? filters5Applied : isFourthTab ? filters4Applied : isThirdTab ? filters3Applied : isSecondTab ? filters2Applied : filtersApplied;
             if (!isApplied)
             {
                 if (isThirdTab && !ValidateFilters3Inputs())
                     return;
-                if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(isSecondTab))
+                if (!isThirdTab && !isFourthTab && !isFifthTab && !ValidateFilterInputs(isSecondTab))
                     return;
             }
 
             ClearDisplayedChartIfAny();
-            if (isFourthTab)
+            if (isFifthTab)
+                filters5Applied = !filters5Applied;
+            else if (isFourthTab)
                 filters4Applied = !filters4Applied;
             else if (isThirdTab)
                 filters3Applied = !filters3Applied;
@@ -2023,6 +2030,7 @@ namespace Trade.It
             volumePriceFilterGroup3.Enabled = filters3Enabled && hasVolume && hasClose;
             trendStrengthFilterGroup3.Enabled = filters3Enabled && hasHighLow;
             aoFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
+            macdFilterGroup5.Enabled = hasStocks && !filters5Applied && hasClose;
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
@@ -2033,6 +2041,9 @@ namespace Trade.It
             filterApplyButton4.Text = filters4Applied ? "خاموش" : "تایید";
             filterApplyButton4.Enabled = hasStocks;
             clearFiltersButton4.Enabled = hasStocks && !filters4Applied;
+            filterApplyButton5.Text = filters5Applied ? "خاموش" : "تایید";
+            filterApplyButton5.Enabled = hasStocks;
+            clearFiltersButton5.Enabled = hasStocks && !filters5Applied;
 
             // «پاک کردن» فقط زمانی مجاز است که فیلترها خاموش باشند.
             clearFiltersButton.Enabled = hasStocks && !filtersApplied;
@@ -2266,6 +2277,9 @@ namespace Trade.It
 
             if (filters4Applied)
                 filtered = ApplyFilters4(filtered, definition, filterContext);
+
+            if (filters5Applied)
+                filtered = ApplyFilters5(filtered, definition, filterContext);
 
             var result = filtered.ToList();
             internalPortfolioUpdate = true;
