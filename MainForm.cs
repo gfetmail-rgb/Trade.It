@@ -1933,7 +1933,7 @@ namespace Trade.It
             {
                 if (isThirdTab && !ValidateFilters3Inputs())
                     return;
-                if (!isThirdTab && !ValidateFilterInputs(isSecondTab))
+                if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(isSecondTab))
                     return;
             }
 
