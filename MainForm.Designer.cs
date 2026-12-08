@@ -528,6 +528,14 @@ namespace Trade.It
             filterApplyButton3 = new Button();
             clearFiltersButton3 = new Button();
             filterCountLabel3 = new Label();
+            tabPageFilters4 = new TabPage();
+            aoFilterGroup4 = new GroupBox();
+            aoGreen4 = new CheckBox();
+            aoRed4 = new CheckBox();
+            aoAboveZero4 = new CheckBox();
+            aoBelowZero4 = new CheckBox();
+            filterApplyButton4 = new Button();
+            clearFiltersButton4 = new Button();
             marketsTabPage = new TabPage();
             marketCountLabel = new Label();
             marketClearButton = new Button();
@@ -603,6 +611,8 @@ namespace Trade.It
             comparison2Group2.SuspendLayout();
             comparison2Group1.SuspendLayout();
             tabPageFilters3.SuspendLayout();
+            tabPageFilters4.SuspendLayout();
+            aoFilterGroup4.SuspendLayout();
             maFilterGroup3.SuspendLayout();
             rsiFilterGroup3.SuspendLayout();
             distanceFilterGroup3.SuspendLayout();
@@ -1113,6 +1123,7 @@ namespace Trade.It
             controlTabControl.Controls.Add(tabPage2);
             controlTabControl.Controls.Add(tabPageFilters2);
             controlTabControl.Controls.Add(tabPageFilters3);
+            controlTabControl.Controls.Add(tabPageFilters4);
             controlTabControl.Controls.Add(marketsTabPage);
             controlTabControl.Dock = DockStyle.Fill;
             controlTabControl.Location = new Point(0, 0);
@@ -2637,6 +2648,96 @@ namespace Trade.It
             tabPageFilters3.TabIndex = 4;
             tabPageFilters3.Text = "فیلترها 3";
             // 
+            // tabPageFilters4
+            // 
+            tabPageFilters4.AutoScroll = true;
+            tabPageFilters4.Controls.Add(aoFilterGroup4);
+            tabPageFilters4.Controls.Add(filterApplyButton4);
+            tabPageFilters4.Controls.Add(clearFiltersButton4);
+            tabPageFilters4.Location = new Point(4, 34);
+            tabPageFilters4.Name = "tabPageFilters4";
+            tabPageFilters4.Padding = new Padding(8);
+            tabPageFilters4.RightToLeft = RightToLeft.Yes;
+            tabPageFilters4.Size = new Size(387, 911);
+            tabPageFilters4.TabIndex = 5;
+            tabPageFilters4.Text = "فیلتر چهار";
+            // 
+            // aoFilterGroup4
+            // 
+            aoFilterGroup4.Controls.Add(aoGreen4);
+            aoFilterGroup4.Controls.Add(aoRed4);
+            aoFilterGroup4.Controls.Add(aoAboveZero4);
+            aoFilterGroup4.Controls.Add(aoBelowZero4);
+            aoFilterGroup4.Location = new Point(8, 8);
+            aoFilterGroup4.Name = "aoFilterGroup4";
+            aoFilterGroup4.RightToLeft = RightToLeft.Yes;
+            aoFilterGroup4.Size = new Size(365, 176);
+            aoFilterGroup4.TabIndex = 0;
+            aoFilterGroup4.TabStop = false;
+            aoFilterGroup4.Text = "Awesome Oscillator (AO)";
+            // 
+            // aoGreen4
+            // 
+            aoGreen4.AutoSize = true;
+            aoGreen4.Location = new Point(170, 28);
+            aoGreen4.Name = "aoGreen4";
+            aoGreen4.RightToLeft = RightToLeft.Yes;
+            aoGreen4.Size = new Size(180, 29);
+            aoGreen4.TabIndex = 0;
+            aoGreen4.Text = "میله اندیکاتور سبز باشد";
+            aoGreen4.UseVisualStyleBackColor = true;
+            // 
+            // aoRed4
+            // 
+            aoRed4.AutoSize = true;
+            aoRed4.Location = new Point(170, 60);
+            aoRed4.Name = "aoRed4";
+            aoRed4.RightToLeft = RightToLeft.Yes;
+            aoRed4.Size = new Size(180, 29);
+            aoRed4.TabIndex = 1;
+            aoRed4.Text = "میله اندیکاتور قرمز باشد";
+            aoRed4.UseVisualStyleBackColor = true;
+            // 
+            // aoAboveZero4
+            // 
+            aoAboveZero4.AutoSize = true;
+            aoAboveZero4.Location = new Point(120, 92);
+            aoAboveZero4.Name = "aoAboveZero4";
+            aoAboveZero4.RightToLeft = RightToLeft.Yes;
+            aoAboveZero4.Size = new Size(230, 29);
+            aoAboveZero4.TabIndex = 2;
+            aoAboveZero4.Text = "مقدار اندیکاتور بالای صفر باشد";
+            aoAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // aoBelowZero4
+            // 
+            aoBelowZero4.AutoSize = true;
+            aoBelowZero4.Location = new Point(120, 124);
+            aoBelowZero4.Name = "aoBelowZero4";
+            aoBelowZero4.RightToLeft = RightToLeft.Yes;
+            aoBelowZero4.Size = new Size(230, 29);
+            aoBelowZero4.TabIndex = 3;
+            aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
+            aoBelowZero4.UseVisualStyleBackColor = true;
+            // 
+            // filterApplyButton4
+            // 
+            filterApplyButton4.Location = new Point(250, 194);
+            filterApplyButton4.Name = "filterApplyButton4";
+            filterApplyButton4.Size = new Size(108, 36);
+            filterApplyButton4.TabIndex = 1;
+            filterApplyButton4.Text = "تایید";
+            filterApplyButton4.UseVisualStyleBackColor = true;
+            // 
+            // clearFiltersButton4
+            // 
+            clearFiltersButton4.Location = new Point(132, 194);
+            clearFiltersButton4.Name = "clearFiltersButton4";
+            clearFiltersButton4.Size = new Size(108, 36);
+            clearFiltersButton4.TabIndex = 2;
+            clearFiltersButton4.Text = "پاک کردن";
+            clearFiltersButton4.UseVisualStyleBackColor = true;
+            // 
             // maFilterGroup3
             // 
             maFilterGroup3.Controls.Add(maFilterEnabled3);
@@ -3674,6 +3775,9 @@ namespace Trade.It
             comparison2Group1.ResumeLayout(false);
             comparison2Group1.PerformLayout();
             tabPageFilters3.ResumeLayout(false);
+            tabPageFilters4.ResumeLayout(false);
+            aoFilterGroup4.ResumeLayout(false);
+            aoFilterGroup4.PerformLayout();
             maFilterGroup3.ResumeLayout(false);
             maFilterGroup3.PerformLayout();
             rsiFilterGroup3.ResumeLayout(false);
