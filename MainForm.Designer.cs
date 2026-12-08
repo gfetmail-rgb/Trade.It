@@ -530,6 +530,7 @@ namespace Trade.It
             filterCountLabel3 = new Label();
             tabPageFilters4 = new TabPage();
             aoFilterGroup4 = new GroupBox();
+            aoFilterEnabled4 = new CheckBox();
             aoGreen4 = new CheckBox();
             aoRed4 = new CheckBox();
             aoAboveZero4 = new CheckBox();
@@ -537,11 +538,13 @@ namespace Trade.It
             filterApplyButton4 = new Button();
             clearFiltersButton4 = new Button();
             macdFilterGroup4 = new GroupBox();
+            macdFilterEnabled4 = new CheckBox();
             macdRising4 = new CheckBox();
             macdFalling4 = new CheckBox();
             macdAboveZero4 = new CheckBox();
             macdBelowZero4 = new CheckBox();
             ichimokuFilterGroup4 = new GroupBox();
+            ichimokuFilterEnabled4 = new CheckBox();
             ichimokuPriceAboveCloud4 = new CheckBox();
             ichimokuPriceInsideCloud4 = new CheckBox();
             ichimokuPriceBelowCloud4 = new CheckBox();
@@ -554,6 +557,7 @@ namespace Trade.It
             ichimokuTenkanAboveKijun4 = new CheckBox();
             ichimokuTenkanBelowKijun4 = new CheckBox();
             stochRsiFilterGroup4 = new GroupBox();
+            stochRsiFilterEnabled4 = new CheckBox();
             stochRsiRsiPeriod4 = new TextBox();
             stochRsiStochPeriod4 = new TextBox();
             stochRsiKSmoothing4 = new TextBox();
@@ -2698,16 +2702,26 @@ namespace Trade.It
             tabPageFilters4.TabIndex = 5;
             tabPageFilters4.Text = "فیلتر چهار";
             // 
+            // aoFilterEnabled4
+            aoFilterEnabled4.AutoSize = true;
+            aoFilterEnabled4.Location = new Point(265, 20);
+            aoFilterEnabled4.Name = "aoFilterEnabled4";
+            aoFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            aoFilterEnabled4.Size = new Size(75, 29);
+            aoFilterEnabled4.TabIndex = 99;
+            aoFilterEnabled4.Text = "فعال";
+            aoFilterEnabled4.UseVisualStyleBackColor = true;
             // aoFilterGroup4
             // 
+            aoFilterGroup4.Controls.Add(aoFilterEnabled4);
             aoFilterGroup4.Controls.Add(aoGreen4);
             aoFilterGroup4.Controls.Add(aoRed4);
             aoFilterGroup4.Controls.Add(aoAboveZero4);
             aoFilterGroup4.Controls.Add(aoBelowZero4);
-            aoFilterGroup4.Location = new Point(8, 8);
+            aoFilterGroup4.Location = new Point(8, 68);
             aoFilterGroup4.Name = "aoFilterGroup4";
             aoFilterGroup4.RightToLeft = RightToLeft.Yes;
-            aoFilterGroup4.Size = new Size(365, 176);
+            aoFilterGroup4.Size = new Size(365, 206);
             aoFilterGroup4.TabIndex = 0;
             aoFilterGroup4.TabStop = false;
             aoFilterGroup4.Text = "Awesome Oscillator (AO)";
@@ -2715,7 +2729,7 @@ namespace Trade.It
             // aoGreen4
             // 
             aoGreen4.AutoSize = true;
-            aoGreen4.Location = new Point(170, 28);
+            aoGreen4.Location = new Point(170, 88);
             aoGreen4.Name = "aoGreen4";
             aoGreen4.RightToLeft = RightToLeft.Yes;
             aoGreen4.Size = new Size(180, 29);
@@ -2726,7 +2740,7 @@ namespace Trade.It
             // aoRed4
             // 
             aoRed4.AutoSize = true;
-            aoRed4.Location = new Point(170, 60);
+            aoRed4.Location = new Point(170, 120);
             aoRed4.Name = "aoRed4";
             aoRed4.RightToLeft = RightToLeft.Yes;
             aoRed4.Size = new Size(180, 29);
@@ -2737,7 +2751,7 @@ namespace Trade.It
             // aoAboveZero4
             // 
             aoAboveZero4.AutoSize = true;
-            aoAboveZero4.Location = new Point(120, 92);
+            aoAboveZero4.Location = new Point(120, 152);
             aoAboveZero4.Name = "aoAboveZero4";
             aoAboveZero4.RightToLeft = RightToLeft.Yes;
             aoAboveZero4.Size = new Size(230, 29);
@@ -2748,7 +2762,7 @@ namespace Trade.It
             // aoBelowZero4
             // 
             aoBelowZero4.AutoSize = true;
-            aoBelowZero4.Location = new Point(120, 124);
+            aoBelowZero4.Location = new Point(120, 184);
             aoBelowZero4.Name = "aoBelowZero4";
             aoBelowZero4.RightToLeft = RightToLeft.Yes;
             aoBelowZero4.Size = new Size(230, 29);
@@ -2756,16 +2770,26 @@ namespace Trade.It
             aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
             aoBelowZero4.UseVisualStyleBackColor = true;
             // 
+            // macdFilterEnabled4
+            macdFilterEnabled4.AutoSize = true;
+            macdFilterEnabled4.Location = new Point(265, 80);
+            macdFilterEnabled4.Name = "macdFilterEnabled4";
+            macdFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            macdFilterEnabled4.Size = new Size(75, 29);
+            macdFilterEnabled4.TabIndex = 99;
+            macdFilterEnabled4.Text = "فعال";
+            macdFilterEnabled4.UseVisualStyleBackColor = true;
             // macdFilterGroup4
             // 
+            macdFilterGroup4.Controls.Add(macdFilterEnabled4);
             macdFilterGroup4.Controls.Add(macdRising4);
             macdFilterGroup4.Controls.Add(macdFalling4);
             macdFilterGroup4.Controls.Add(macdAboveZero4);
             macdFilterGroup4.Controls.Add(macdBelowZero4);
-            macdFilterGroup4.Location = new Point(8, 192);
+            macdFilterGroup4.Location = new Point(8, 252);
             macdFilterGroup4.Name = "macdFilterGroup4";
             macdFilterGroup4.RightToLeft = RightToLeft.Yes;
-            macdFilterGroup4.Size = new Size(365, 176);
+            macdFilterGroup4.Size = new Size(365, 206);
             macdFilterGroup4.TabIndex = 1;
             macdFilterGroup4.TabStop = false;
             macdFilterGroup4.Text = "MACD (12, 26, 9)";
@@ -2773,7 +2797,7 @@ namespace Trade.It
             // macdRising4
             // 
             macdRising4.AutoSize = true;
-            macdRising4.Location = new Point(145, 28);
+            macdRising4.Location = new Point(145, 88);
             macdRising4.Name = "macdRising4";
             macdRising4.RightToLeft = RightToLeft.Yes;
             macdRising4.Size = new Size(205, 29);
@@ -2784,7 +2808,7 @@ namespace Trade.It
             // macdFalling4
             // 
             macdFalling4.AutoSize = true;
-            macdFalling4.Location = new Point(145, 60);
+            macdFalling4.Location = new Point(145, 120);
             macdFalling4.Name = "macdFalling4";
             macdFalling4.RightToLeft = RightToLeft.Yes;
             macdFalling4.Size = new Size(205, 29);
@@ -2795,7 +2819,7 @@ namespace Trade.It
             // macdAboveZero4
             // 
             macdAboveZero4.AutoSize = true;
-            macdAboveZero4.Location = new Point(100, 92);
+            macdAboveZero4.Location = new Point(100, 152);
             macdAboveZero4.Name = "macdAboveZero4";
             macdAboveZero4.RightToLeft = RightToLeft.Yes;
             macdAboveZero4.Size = new Size(250, 29);
@@ -2806,7 +2830,7 @@ namespace Trade.It
             // macdBelowZero4
             // 
             macdBelowZero4.AutoSize = true;
-            macdBelowZero4.Location = new Point(100, 124);
+            macdBelowZero4.Location = new Point(100, 184);
             macdBelowZero4.Name = "macdBelowZero4";
             macdBelowZero4.RightToLeft = RightToLeft.Yes;
             macdBelowZero4.Size = new Size(250, 29);
@@ -2814,8 +2838,18 @@ namespace Trade.It
             macdBelowZero4.Text = "میله‌ها پایین خط صفر باشند";
             macdBelowZero4.UseVisualStyleBackColor = true;
             // 
+            // ichimokuFilterEnabled4
+            ichimokuFilterEnabled4.AutoSize = true;
+            ichimokuFilterEnabled4.Location = new Point(265, 80);
+            ichimokuFilterEnabled4.Name = "ichimokuFilterEnabled4";
+            ichimokuFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            ichimokuFilterEnabled4.Size = new Size(75, 29);
+            ichimokuFilterEnabled4.TabIndex = 99;
+            ichimokuFilterEnabled4.Text = "فعال";
+            ichimokuFilterEnabled4.UseVisualStyleBackColor = true;
             // ichimokuFilterGroup4
             // 
+            ichimokuFilterGroup4.Controls.Add(ichimokuFilterEnabled4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceInsideCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowCloud4);
@@ -2827,10 +2861,10 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuFutureBearishCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanAboveKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
-            ichimokuFilterGroup4.Location = new Point(8, 376);
+            ichimokuFilterGroup4.Location = new Point(8, 436);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterGroup4.Size = new Size(365, 372);
+            ichimokuFilterGroup4.Size = new Size(365, 402);
             ichimokuFilterGroup4.TabIndex = 2;
             ichimokuFilterGroup4.TabStop = false;
             ichimokuFilterGroup4.Text = "Ichimoku Kinko Hyo";
@@ -2838,7 +2872,7 @@ namespace Trade.It
             // ichimokuPriceAboveCloud4
             // 
             ichimokuPriceAboveCloud4.AutoSize = true;
-            ichimokuPriceAboveCloud4.Location = new Point(25, 25);
+            ichimokuPriceAboveCloud4.Location = new Point(25, 85);
             ichimokuPriceAboveCloud4.Name = "ichimokuPriceAboveCloud4";
             ichimokuPriceAboveCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuPriceAboveCloud4.Size = new Size(320, 29);
@@ -2849,7 +2883,7 @@ namespace Trade.It
             // ichimokuPriceInsideCloud4
             // 
             ichimokuPriceInsideCloud4.AutoSize = true;
-            ichimokuPriceInsideCloud4.Location = new Point(25, 56);
+            ichimokuPriceInsideCloud4.Location = new Point(25, 116);
             ichimokuPriceInsideCloud4.Name = "ichimokuPriceInsideCloud4";
             ichimokuPriceInsideCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuPriceInsideCloud4.Size = new Size(320, 29);
@@ -2860,7 +2894,7 @@ namespace Trade.It
             // ichimokuPriceBelowCloud4
             // 
             ichimokuPriceBelowCloud4.AutoSize = true;
-            ichimokuPriceBelowCloud4.Location = new Point(25, 87);
+            ichimokuPriceBelowCloud4.Location = new Point(25, 147);
             ichimokuPriceBelowCloud4.Name = "ichimokuPriceBelowCloud4";
             ichimokuPriceBelowCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuPriceBelowCloud4.Size = new Size(320, 29);
@@ -2871,7 +2905,7 @@ namespace Trade.It
             // ichimokuPriceAboveKijun4
             // 
             ichimokuPriceAboveKijun4.AutoSize = true;
-            ichimokuPriceAboveKijun4.Location = new Point(25, 118);
+            ichimokuPriceAboveKijun4.Location = new Point(25, 178);
             ichimokuPriceAboveKijun4.Name = "ichimokuPriceAboveKijun4";
             ichimokuPriceAboveKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuPriceAboveKijun4.Size = new Size(320, 29);
@@ -2882,7 +2916,7 @@ namespace Trade.It
             // ichimokuPriceBelowKijun4
             // 
             ichimokuPriceBelowKijun4.AutoSize = true;
-            ichimokuPriceBelowKijun4.Location = new Point(25, 149);
+            ichimokuPriceBelowKijun4.Location = new Point(25, 209);
             ichimokuPriceBelowKijun4.Name = "ichimokuPriceBelowKijun4";
             ichimokuPriceBelowKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuPriceBelowKijun4.Size = new Size(320, 29);
@@ -2893,7 +2927,7 @@ namespace Trade.It
             // ichimokuBullishCloud4
             // 
             ichimokuBullishCloud4.AutoSize = true;
-            ichimokuBullishCloud4.Location = new Point(25, 180);
+            ichimokuBullishCloud4.Location = new Point(25, 240);
             ichimokuBullishCloud4.Name = "ichimokuBullishCloud4";
             ichimokuBullishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuBullishCloud4.Size = new Size(320, 29);
@@ -2904,7 +2938,7 @@ namespace Trade.It
             // ichimokuBearishCloud4
             // 
             ichimokuBearishCloud4.AutoSize = true;
-            ichimokuBearishCloud4.Location = new Point(25, 211);
+            ichimokuBearishCloud4.Location = new Point(25, 271);
             ichimokuBearishCloud4.Name = "ichimokuBearishCloud4";
             ichimokuBearishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuBearishCloud4.Size = new Size(320, 29);
@@ -2915,7 +2949,7 @@ namespace Trade.It
             // ichimokuFutureBullishCloud4
             // 
             ichimokuFutureBullishCloud4.AutoSize = true;
-            ichimokuFutureBullishCloud4.Location = new Point(25, 242);
+            ichimokuFutureBullishCloud4.Location = new Point(25, 302);
             ichimokuFutureBullishCloud4.Name = "ichimokuFutureBullishCloud4";
             ichimokuFutureBullishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuFutureBullishCloud4.Size = new Size(320, 29);
@@ -2926,7 +2960,7 @@ namespace Trade.It
             // ichimokuFutureBearishCloud4
             // 
             ichimokuFutureBearishCloud4.AutoSize = true;
-            ichimokuFutureBearishCloud4.Location = new Point(25, 273);
+            ichimokuFutureBearishCloud4.Location = new Point(25, 333);
             ichimokuFutureBearishCloud4.Name = "ichimokuFutureBearishCloud4";
             ichimokuFutureBearishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuFutureBearishCloud4.Size = new Size(320, 29);
@@ -2937,7 +2971,7 @@ namespace Trade.It
             // ichimokuTenkanAboveKijun4
             // 
             ichimokuTenkanAboveKijun4.AutoSize = true;
-            ichimokuTenkanAboveKijun4.Location = new Point(25, 304);
+            ichimokuTenkanAboveKijun4.Location = new Point(25, 364);
             ichimokuTenkanAboveKijun4.Name = "ichimokuTenkanAboveKijun4";
             ichimokuTenkanAboveKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuTenkanAboveKijun4.Size = new Size(320, 29);
@@ -2948,7 +2982,7 @@ namespace Trade.It
             // ichimokuTenkanBelowKijun4
             // 
             ichimokuTenkanBelowKijun4.AutoSize = true;
-            ichimokuTenkanBelowKijun4.Location = new Point(25, 335);
+            ichimokuTenkanBelowKijun4.Location = new Point(25, 395);
             ichimokuTenkanBelowKijun4.Name = "ichimokuTenkanBelowKijun4";
             ichimokuTenkanBelowKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuTenkanBelowKijun4.Size = new Size(320, 29);
@@ -2957,6 +2991,7 @@ namespace Trade.It
             ichimokuTenkanBelowKijun4.UseVisualStyleBackColor = true;
             // 
             // stochRsiFilterGroup4
+            stochRsiFilterGroup4.Controls.Add(stochRsiFilterEnabled4);
             stochRsiFilterGroup4.Controls.Add(stochRsiRsiPeriod4);
             stochRsiFilterGroup4.Controls.Add(stochRsiStochPeriod4);
             stochRsiFilterGroup4.Controls.Add(stochRsiKSmoothing4);
@@ -2970,39 +3005,48 @@ namespace Trade.It
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCross4);
             stochRsiFilterGroup4.Controls.Add(stochRsiBullishCrossBelow20_4);
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
-            stochRsiFilterGroup4.Location = new Point(8, 758);
+            stochRsiFilterGroup4.Location = new Point(8, 828);
             stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
             stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
-            stochRsiFilterGroup4.Size = new Size(365, 475);
+            stochRsiFilterGroup4.Size = new Size(365, 510);
             stochRsiFilterGroup4.TabIndex = 3;
             stochRsiFilterGroup4.TabStop = false;
             stochRsiFilterGroup4.Text = "Stochastic RSI";
-            stochRsiRsiPeriod4.Location = new Point(285, 30);
+            // stochRsiFilterEnabled4
+            stochRsiFilterEnabled4.AutoSize = true;
+            stochRsiFilterEnabled4.Location = new Point(265, 90);
+            stochRsiFilterEnabled4.Name = "stochRsiFilterEnabled4";
+            stochRsiFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            stochRsiFilterEnabled4.Size = new Size(75, 29);
+            stochRsiFilterEnabled4.TabIndex = 99;
+            stochRsiFilterEnabled4.Text = "فعال";
+            stochRsiFilterEnabled4.UseVisualStyleBackColor = true;
+            stochRsiRsiPeriod4.Location = new Point(285, 100);
             stochRsiRsiPeriod4.Name = "stochRsiRsiPeriod4";
             stochRsiRsiPeriod4.Size = new Size(55, 31);
             stochRsiRsiPeriod4.Text = "13";
             stochRsiRsiPeriod4.TextAlign = HorizontalAlignment.Center;
-            stochRsiStochPeriod4.Location = new Point(205, 30);
+            stochRsiStochPeriod4.Location = new Point(205, 100);
             stochRsiStochPeriod4.Name = "stochRsiStochPeriod4";
             stochRsiStochPeriod4.Size = new Size(55, 31);
             stochRsiStochPeriod4.Text = "8";
             stochRsiStochPeriod4.TextAlign = HorizontalAlignment.Center;
-            stochRsiKSmoothing4.Location = new Point(125, 30);
+            stochRsiKSmoothing4.Location = new Point(125, 100);
             stochRsiKSmoothing4.Name = "stochRsiKSmoothing4";
             stochRsiKSmoothing4.Size = new Size(55, 31);
             stochRsiKSmoothing4.Text = "5";
             stochRsiKSmoothing4.TextAlign = HorizontalAlignment.Center;
-            stochRsiDSmoothing4.Location = new Point(45, 30);
+            stochRsiDSmoothing4.Location = new Point(45, 100);
             stochRsiDSmoothing4.Name = "stochRsiDSmoothing4";
             stochRsiDSmoothing4.Size = new Size(55, 31);
             stochRsiDSmoothing4.Text = "3";
             stochRsiDSmoothing4.TextAlign = HorizontalAlignment.Center;
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(285, 62), Text = "RSI" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(205, 62), Text = "Stoch" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(125, 62), Text = "%K" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(45, 62), Text = "%D" });
+            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(285, 97), Text = "RSI" });
+            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(205, 97), Text = "Stoch" });
+            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(125, 97), Text = "%K" });
+            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(45, 97), Text = "%D" });
             stochRsiAbove80_4.AutoSize = true;
-            stochRsiAbove80_4.Location = new Point(25, 100);
+            stochRsiAbove80_4.Location = new Point(25, 170);
             stochRsiAbove80_4.Name = "stochRsiAbove80_4";
             stochRsiAbove80_4.RightToLeft = RightToLeft.Yes;
             stochRsiAbove80_4.Size = new Size(330, 29);
@@ -3010,7 +3054,7 @@ namespace Trade.It
             stochRsiAbove80_4.Text = "Stoch RSI بالای 80 باشد";
             stochRsiAbove80_4.UseVisualStyleBackColor = true;
             stochRsiBelow20_4.AutoSize = true;
-            stochRsiBelow20_4.Location = new Point(25, 131);
+            stochRsiBelow20_4.Location = new Point(25, 201);
             stochRsiBelow20_4.Name = "stochRsiBelow20_4";
             stochRsiBelow20_4.RightToLeft = RightToLeft.Yes;
             stochRsiBelow20_4.Size = new Size(330, 29);
@@ -3018,7 +3062,7 @@ namespace Trade.It
             stochRsiBelow20_4.Text = "Stoch RSI پایین 20 باشد";
             stochRsiBelow20_4.UseVisualStyleBackColor = true;
             stochRsiBetween20And80_4.AutoSize = true;
-            stochRsiBetween20And80_4.Location = new Point(25, 162);
+            stochRsiBetween20And80_4.Location = new Point(25, 232);
             stochRsiBetween20And80_4.Name = "stochRsiBetween20And80_4";
             stochRsiBetween20And80_4.RightToLeft = RightToLeft.Yes;
             stochRsiBetween20And80_4.Size = new Size(330, 29);
@@ -3026,7 +3070,7 @@ namespace Trade.It
             stochRsiBetween20And80_4.Text = "Stoch RSI بین 20 و 80 باشد";
             stochRsiBetween20And80_4.UseVisualStyleBackColor = true;
             stochRsiKAboveD4.AutoSize = true;
-            stochRsiKAboveD4.Location = new Point(25, 193);
+            stochRsiKAboveD4.Location = new Point(25, 263);
             stochRsiKAboveD4.Name = "stochRsiKAboveD4";
             stochRsiKAboveD4.RightToLeft = RightToLeft.Yes;
             stochRsiKAboveD4.Size = new Size(330, 29);
@@ -3034,7 +3078,7 @@ namespace Trade.It
             stochRsiKAboveD4.Text = "خط K بالای خط D باشد";
             stochRsiKAboveD4.UseVisualStyleBackColor = true;
             stochRsiKBelowD4.AutoSize = true;
-            stochRsiKBelowD4.Location = new Point(25, 224);
+            stochRsiKBelowD4.Location = new Point(25, 294);
             stochRsiKBelowD4.Name = "stochRsiKBelowD4";
             stochRsiKBelowD4.RightToLeft = RightToLeft.Yes;
             stochRsiKBelowD4.Size = new Size(330, 29);
@@ -3042,7 +3086,7 @@ namespace Trade.It
             stochRsiKBelowD4.Text = "خط K پایین خط D باشد";
             stochRsiKBelowD4.UseVisualStyleBackColor = true;
             stochRsiBullishCross4.AutoSize = true;
-            stochRsiBullishCross4.Location = new Point(25, 255);
+            stochRsiBullishCross4.Location = new Point(25, 325);
             stochRsiBullishCross4.Name = "stochRsiBullishCross4";
             stochRsiBullishCross4.RightToLeft = RightToLeft.Yes;
             stochRsiBullishCross4.Size = new Size(330, 29);
@@ -3050,7 +3094,7 @@ namespace Trade.It
             stochRsiBullishCross4.Text = "تقاطع صعودی K و D در آخرین کندل";
             stochRsiBullishCross4.UseVisualStyleBackColor = true;
             stochRsiBearishCross4.AutoSize = true;
-            stochRsiBearishCross4.Location = new Point(25, 286);
+            stochRsiBearishCross4.Location = new Point(25, 356);
             stochRsiBearishCross4.Name = "stochRsiBearishCross4";
             stochRsiBearishCross4.RightToLeft = RightToLeft.Yes;
             stochRsiBearishCross4.Size = new Size(330, 29);
@@ -3058,7 +3102,7 @@ namespace Trade.It
             stochRsiBearishCross4.Text = "تقاطع نزولی K و D در آخرین کندل";
             stochRsiBearishCross4.UseVisualStyleBackColor = true;
             stochRsiBullishCrossBelow20_4.AutoSize = true;
-            stochRsiBullishCrossBelow20_4.Location = new Point(25, 317);
+            stochRsiBullishCrossBelow20_4.Location = new Point(25, 387);
             stochRsiBullishCrossBelow20_4.Name = "stochRsiBullishCrossBelow20_4";
             stochRsiBullishCrossBelow20_4.RightToLeft = RightToLeft.Yes;
             stochRsiBullishCrossBelow20_4.Size = new Size(330, 29);
@@ -3066,7 +3110,7 @@ namespace Trade.It
             stochRsiBullishCrossBelow20_4.Text = "تقاطع صعودی در محدوده زیر 20";
             stochRsiBullishCrossBelow20_4.UseVisualStyleBackColor = true;
             stochRsiBearishCrossAbove80_4.AutoSize = true;
-            stochRsiBearishCrossAbove80_4.Location = new Point(25, 348);
+            stochRsiBearishCrossAbove80_4.Location = new Point(25, 418);
             stochRsiBearishCrossAbove80_4.Name = "stochRsiBearishCrossAbove80_4";
             stochRsiBearishCrossAbove80_4.RightToLeft = RightToLeft.Yes;
             stochRsiBearishCrossAbove80_4.Size = new Size(330, 29);
@@ -3075,7 +3119,7 @@ namespace Trade.It
             stochRsiBearishCrossAbove80_4.UseVisualStyleBackColor = true;
             // filterApplyButton4
             // 
-            filterApplyButton4.Location = new Point(250, 1240);
+            filterApplyButton4.Location = new Point(250, 1365);
             filterApplyButton4.Name = "filterApplyButton4";
             filterApplyButton4.Size = new Size(108, 36);
             filterApplyButton4.TabIndex = 1;
