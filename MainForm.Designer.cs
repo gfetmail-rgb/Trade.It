@@ -214,6 +214,7 @@ namespace Trade.It
         private System.Windows.Forms.Button filterApplyButton3;
         private System.Windows.Forms.Button clearFiltersButton3;
         private System.Windows.Forms.Label filterCountLabel3;
+        private System.Windows.Forms.Label filterCountLabel4;
         private System.Windows.Forms.GroupBox maFilterGroup3;
         private System.Windows.Forms.CheckBox maFilterEnabled3;
         private System.Windows.Forms.ComboBox maFilterMode3;
@@ -537,6 +538,7 @@ namespace Trade.It
             aoBelowZero4 = new CheckBox();
             filterApplyButton4 = new Button();
             clearFiltersButton4 = new Button();
+            filterCountLabel4 = new Label();
             macdFilterGroup4 = new GroupBox();
             macdFilterEnabled4 = new CheckBox();
             macdRising4 = new CheckBox();
@@ -2694,6 +2696,7 @@ namespace Trade.It
             tabPageFilters4.Controls.Add(aoFilterGroup4);
             tabPageFilters4.Controls.Add(filterApplyButton4);
             tabPageFilters4.Controls.Add(clearFiltersButton4);
+            tabPageFilters4.Controls.Add(filterCountLabel4);
             tabPageFilters4.Location = new Point(4, 34);
             tabPageFilters4.Name = "tabPageFilters4";
             tabPageFilters4.Padding = new Padding(8);
@@ -3117,6 +3120,16 @@ namespace Trade.It
             stochRsiBearishCrossAbove80_4.TabIndex = 8;
             stochRsiBearishCrossAbove80_4.Text = "تقاطع نزولی در محدوده بالای 80";
             stochRsiBearishCrossAbove80_4.UseVisualStyleBackColor = true;
+            // filterCountLabel4
+            filterCountLabel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            filterCountLabel4.Location = new Point(8, 1410);
+            filterCountLabel4.Name = "filterCountLabel4";
+            filterCountLabel4.RightToLeft = RightToLeft.Yes;
+            filterCountLabel4.Size = new Size(350, 25);
+            filterCountLabel4.TabIndex = 2;
+            filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
+            filterCountLabel4.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // filterApplyButton4
             // 
             filterApplyButton4.Location = new Point(250, 1365);
