@@ -484,7 +484,7 @@ namespace Trade.It
         private static bool TryParsePositiveParameter4(string? text, out int value)
         {
             return int.TryParse(NormalizeTradingDigits(text ?? string.Empty).Trim(),
-                NumberStyles.Integer, CultureInfo.InvariantCulture, out value) && value >= 1 && value <= 500;
+                System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out value) && value >= 1 && value <= 500;
         }
 
         private IEnumerable<string> ApplyStochRsiFilters4(
