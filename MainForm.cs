@@ -75,7 +75,6 @@ namespace Trade.It
         public MainForm()
         {
             InitializeComponent();
-            InitializeFilters4Controls();
 
             // Runtime-only icon state registration; keep InitializeComponent designer-safe.
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
