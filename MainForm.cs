@@ -126,6 +126,8 @@ namespace Trade.It
 
             clearFiltersButton.Click += ClearFiltersButton_Click;
             filterApplyButton.Click += FilterApplyButton_Click;
+            filterApplyButton4.Click += FilterApplyButton_Click;
+            clearFiltersButton4.Click += ClearFiltersButton4_Click;
 
             marketClearButton.Click += (_, _) =>
             {
