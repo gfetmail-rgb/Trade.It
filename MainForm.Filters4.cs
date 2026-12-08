@@ -12,6 +12,11 @@ namespace Trade.It
         private CheckBox aoBelowZero4 = null!;
         private Button filterApplyButton4 = null!;
         private Button clearFiltersButton4 = null!;
+        private GroupBox macdFilterGroup4 = null!;
+        private CheckBox macdRising4 = null!;
+        private CheckBox macdFalling4 = null!;
+        private CheckBox macdAboveZero4 = null!;
+        private CheckBox macdBelowZero4 = null!;
 
         private void ClearFiltersButton4_Click(object? sender, EventArgs e)
         {
@@ -22,6 +27,7 @@ namespace Trade.It
             aoRed4.Checked = false;
             aoAboveZero4.Checked = false;
             aoBelowZero4.Checked = false;
+            ClearMacdControls4();
             ApplyTradingStatusFilterWithWaitCursor();
             UpdateFilterControlAvailability();
         }
@@ -79,6 +85,169 @@ namespace Trade.It
                 return true;
             });
         }
+
+        private CheckBox macdRising4 = null!;
+        private CheckBox macdFalling4 = null!;
+        private CheckBox macdAboveZero4 = null!;
+        private CheckBox macdBelowZero4 = null!;
+
+        private void ClearMacdFilters4(object? sender, EventArgs e)
+        {
+            if (filters4Applied)
+                return;
+
+            macdRising4.Checked = false;
+            macdFalling4.Checked = false;
+            macdAboveZero4.Checked = false;
+            macdBelowZero4.Checked = false;
+
+        }
+
+        private IEnumerable<string> ApplyMacdFilters4(
+            IEnumerable<string> symbols,
+            PortfolioDefinition definition,
+            FilterRunContext context)
+        {
+            if (!macdRising4.Checked && !macdFalling4.Checked &&
+                !macdAboveZero4.Checked && !macdBelowZero4.Checked &&
+)
+                return symbols;
+
+            var closeColumn = GetMappingColumn(definition, "آخرین");
+            if (closeColumn <= 0)
+                return Enumerable.Empty<string>();
+
+            return symbols.Where(symbol =>
+            {
+                List<string[]> rows;
+                try { rows = context.GetRows(symbol); }
+                catch { return false; }
+
+                // MACD(12,26,9) needs at least 35 closes to compare
+                // the latest and previous fully-formed histogram bars.
+                if (rows == null || rows.Count < 35)
+                    return false;
+
+                var closes = new double[rows.Count];
+                for (var i = 0; i < rows.Count; i++)
+                {
+                    var row = rows[i];
+                    if (closeColumn > row.Length ||
+                        !TryParseTradingNumber(row[closeColumn - 1], out var close) ||
+                        !double.IsFinite(close))
+                        return false;
+
+                    closes[i] = close;
+                }
+
+                if (!TryCalculateMacdLatestAndPrevious(
+                    closes,
+                    out _,
+                    out _,
+                    out var currentHistogram,
+                    out var previousHistogram))
+                    return false;
+
+                if (macdRising4.Checked && currentHistogram <= previousHistogram)
+                    return false;
+                if (macdFalling4.Checked && currentHistogram >= previousHistogram)
+                    return false;
+                if (macdAboveZero4.Checked && currentHistogram <= 0)
+                    return false;
+                if (macdBelowZero4.Checked && currentHistogram >= 0)
+                    return false;
+
+                return true;
+            });
+        }
+
+        private static bool TryCalculateMacdLatestAndPrevious(
+            double[] closes,
+            out double currentMacd,
+            out double currentSignal,
+            out double currentHistogram,
+            out double previousHistogram)
+        {
+            currentMacd = 0;
+            currentSignal = 0;
+            currentHistogram = 0;
+            previousHistogram = 0;
+
+            const int fastPeriod = 12;
+            const int slowPeriod = 26;
+            const int signalPeriod = 9;
+
+            if (closes == null || closes.Length < slowPeriod + signalPeriod)
+                return false;
+
+            var fastEma = CalculateMacdEmaSeries(closes, fastPeriod);
+            var slowEma = CalculateMacdEmaSeries(closes, slowPeriod);
+            var macdLine = Enumerable.Repeat(double.NaN, closes.Length).ToArray();
+
+            for (var i = 0; i < closes.Length; i++)
+            {
+                if (double.IsFinite(fastEma[i]) && double.IsFinite(slowEma[i]))
+                    macdLine[i] = fastEma[i] - slowEma[i];
+            }
+
+            var signalLine = CalculateMacdEmaSeries(macdLine, signalPeriod);
+            var currentIndex = closes.Length - 1;
+            var previousIndex = currentIndex - 1;
+
+            if (previousIndex < 0 ||
+                !double.IsFinite(macdLine[currentIndex]) ||
+                !double.IsFinite(signalLine[currentIndex]) ||
+                !double.IsFinite(macdLine[previousIndex]) ||
+                !double.IsFinite(signalLine[previousIndex]))
+                return false;
+
+            currentMacd = macdLine[currentIndex];
+            currentSignal = signalLine[currentIndex];
+            currentHistogram = currentMacd - currentSignal;
+            previousHistogram = macdLine[previousIndex] - signalLine[previousIndex];
+
+            return double.IsFinite(currentHistogram) &&
+                   double.IsFinite(previousHistogram);
+        }
+
+        // Matches the chart's EMA convention: seed with the first-period SMA,
+        // then apply alpha = 2 / (period + 1).
+        private static double[] CalculateMacdEmaSeries(double[] source, int period)
+        {
+            var result = Enumerable.Repeat(double.NaN, source.Length).ToArray();
+            if (period <= 0 || source.Length < period)
+                return result;
+
+            var firstValid = Array.FindIndex(source, double.IsFinite);
+            if (firstValid < 0 || firstValid + period > source.Length)
+                return result;
+
+            var sum = 0.0;
+            for (var i = firstValid; i < firstValid + period; i++)
+            {
+                if (!double.IsFinite(source[i]))
+                    return result;
+
+                sum += source[i];
+            }
+
+            var ema = sum / period;
+            result[firstValid + period - 1] = ema;
+            var multiplier = 2.0 / (period + 1.0);
+
+            for (var i = firstValid + period; i < source.Length; i++)
+            {
+                if (!double.IsFinite(source[i]))
+                    continue;
+
+                ema = ((source[i] - ema) * multiplier) + ema;
+                result[i] = ema;
+            }
+
+            return result;
+        }
+    }
+}
 
         private static bool TryCalculateAoAt(double[] medianPrices, int index, out double value)
         {
