@@ -2726,6 +2726,64 @@ namespace Trade.It
             aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
             aoBelowZero4.UseVisualStyleBackColor = true;
             // 
+            // macdFilterGroup4
+            // 
+            macdFilterGroup4.Controls.Add(macdRising4);
+            macdFilterGroup4.Controls.Add(macdFalling4);
+            macdFilterGroup4.Controls.Add(macdAboveZero4);
+            macdFilterGroup4.Controls.Add(macdBelowZero4);
+            macdFilterGroup4.Location = new Point(8, 192);
+            macdFilterGroup4.Name = "macdFilterGroup4";
+            macdFilterGroup4.RightToLeft = RightToLeft.Yes;
+            macdFilterGroup4.Size = new Size(365, 176);
+            macdFilterGroup4.TabIndex = 1;
+            macdFilterGroup4.TabStop = false;
+            macdFilterGroup4.Text = "MACD (12, 26, 9)";
+            // 
+            // macdRising4
+            // 
+            macdRising4.AutoSize = true;
+            macdRising4.Location = new Point(145, 28);
+            macdRising4.Name = "macdRising4";
+            macdRising4.RightToLeft = RightToLeft.Yes;
+            macdRising4.Size = new Size(205, 29);
+            macdRising4.TabIndex = 0;
+            macdRising4.Text = "آخرین میله صعودی باشد";
+            macdRising4.UseVisualStyleBackColor = true;
+            // 
+            // macdFalling4
+            // 
+            macdFalling4.AutoSize = true;
+            macdFalling4.Location = new Point(145, 60);
+            macdFalling4.Name = "macdFalling4";
+            macdFalling4.RightToLeft = RightToLeft.Yes;
+            macdFalling4.Size = new Size(205, 29);
+            macdFalling4.TabIndex = 1;
+            macdFalling4.Text = "آخرین میله نزولی باشد";
+            macdFalling4.UseVisualStyleBackColor = true;
+            // 
+            // macdAboveZero4
+            // 
+            macdAboveZero4.AutoSize = true;
+            macdAboveZero4.Location = new Point(100, 92);
+            macdAboveZero4.Name = "macdAboveZero4";
+            macdAboveZero4.RightToLeft = RightToLeft.Yes;
+            macdAboveZero4.Size = new Size(250, 29);
+            macdAboveZero4.TabIndex = 2;
+            macdAboveZero4.Text = "میله‌ها بالای خط صفر باشند";
+            macdAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // macdBelowZero4
+            // 
+            macdBelowZero4.AutoSize = true;
+            macdBelowZero4.Location = new Point(100, 124);
+            macdBelowZero4.Name = "macdBelowZero4";
+            macdBelowZero4.RightToLeft = RightToLeft.Yes;
+            macdBelowZero4.Size = new Size(250, 29);
+            macdBelowZero4.TabIndex = 3;
+            macdBelowZero4.Text = "میله‌ها پایین خط صفر باشند";
+            macdBelowZero4.UseVisualStyleBackColor = true;
+            // 
             // filterApplyButton4
             // 
             filterApplyButton4.Location = new Point(250, 378);
@@ -3785,6 +3843,8 @@ namespace Trade.It
             tabPageFilters4.ResumeLayout(false);
             aoFilterGroup4.ResumeLayout(false);
             aoFilterGroup4.PerformLayout();
+            macdFilterGroup4.ResumeLayout(false);
+            macdFilterGroup4.PerformLayout();
             maFilterGroup3.ResumeLayout(false);
             maFilterGroup3.PerformLayout();
             rsiFilterGroup3.ResumeLayout(false);
