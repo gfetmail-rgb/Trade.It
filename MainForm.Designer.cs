@@ -549,6 +549,8 @@ namespace Trade.It
             ichimokuPriceBelowKijun4 = new CheckBox();
             ichimokuBullishCloud4 = new CheckBox();
             ichimokuBearishCloud4 = new CheckBox();
+            ichimokuFutureBullishCloud4 = new CheckBox();
+            ichimokuFutureBearishCloud4 = new CheckBox();
             ichimokuTenkanAboveKijun4 = new CheckBox();
             ichimokuTenkanBelowKijun4 = new CheckBox();
             marketsTabPage = new TabPage();
@@ -2806,12 +2808,14 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuBullishCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuBearishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBullishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBearishCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanAboveKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
             ichimokuFilterGroup4.Location = new Point(8, 376);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterGroup4.Size = new Size(365, 310);
+            ichimokuFilterGroup4.Size = new Size(365, 372);
             ichimokuFilterGroup4.TabIndex = 2;
             ichimokuFilterGroup4.TabStop = false;
             ichimokuFilterGroup4.Text = "Ichimoku Kinko Hyo";
@@ -2879,7 +2883,7 @@ namespace Trade.It
             ichimokuBullishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuBullishCloud4.Size = new Size(320, 29);
             ichimokuBullishCloud4.TabIndex = 5;
-            ichimokuBullishCloud4.Text = "ابر صعودی باشد (سنکو A بالاتر از B)";
+            ichimokuBullishCloud4.Text = "ابر فعلی صعودی باشد (سنکو A بالاتر از B)";
             ichimokuBullishCloud4.UseVisualStyleBackColor = true;
             // 
             // ichimokuBearishCloud4
@@ -2890,34 +2894,56 @@ namespace Trade.It
             ichimokuBearishCloud4.RightToLeft = RightToLeft.Yes;
             ichimokuBearishCloud4.Size = new Size(320, 29);
             ichimokuBearishCloud4.TabIndex = 6;
-            ichimokuBearishCloud4.Text = "ابر نزولی باشد (سنکو A پایین‌تر از B)";
+            ichimokuBearishCloud4.Text = "ابر فعلی نزولی باشد (سنکو A پایین‌تر از B)";
             ichimokuBearishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuFutureBullishCloud4
+            // 
+            ichimokuFutureBullishCloud4.AutoSize = true;
+            ichimokuFutureBullishCloud4.Location = new Point(25, 242);
+            ichimokuFutureBullishCloud4.Name = "ichimokuFutureBullishCloud4";
+            ichimokuFutureBullishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuFutureBullishCloud4.Size = new Size(320, 29);
+            ichimokuFutureBullishCloud4.TabIndex = 7;
+            ichimokuFutureBullishCloud4.Text = "ابر آینده صعودی باشد (سنکو A بالاتر از B)";
+            ichimokuFutureBullishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuFutureBearishCloud4
+            // 
+            ichimokuFutureBearishCloud4.AutoSize = true;
+            ichimokuFutureBearishCloud4.Location = new Point(25, 273);
+            ichimokuFutureBearishCloud4.Name = "ichimokuFutureBearishCloud4";
+            ichimokuFutureBearishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuFutureBearishCloud4.Size = new Size(320, 29);
+            ichimokuFutureBearishCloud4.TabIndex = 8;
+            ichimokuFutureBearishCloud4.Text = "ابر آینده نزولی باشد (سنکو A پایین‌تر از B)";
+            ichimokuFutureBearishCloud4.UseVisualStyleBackColor = true;
             // 
             // ichimokuTenkanAboveKijun4
             // 
             ichimokuTenkanAboveKijun4.AutoSize = true;
-            ichimokuTenkanAboveKijun4.Location = new Point(25, 242);
+            ichimokuTenkanAboveKijun4.Location = new Point(25, 304);
             ichimokuTenkanAboveKijun4.Name = "ichimokuTenkanAboveKijun4";
             ichimokuTenkanAboveKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuTenkanAboveKijun4.Size = new Size(320, 29);
-            ichimokuTenkanAboveKijun4.TabIndex = 7;
+            ichimokuTenkanAboveKijun4.TabIndex = 9;
             ichimokuTenkanAboveKijun4.Text = "تنکان‌سن بالای کیجون‌سن باشد";
             ichimokuTenkanAboveKijun4.UseVisualStyleBackColor = true;
             // 
             // ichimokuTenkanBelowKijun4
             // 
             ichimokuTenkanBelowKijun4.AutoSize = true;
-            ichimokuTenkanBelowKijun4.Location = new Point(25, 273);
+            ichimokuTenkanBelowKijun4.Location = new Point(25, 335);
             ichimokuTenkanBelowKijun4.Name = "ichimokuTenkanBelowKijun4";
             ichimokuTenkanBelowKijun4.RightToLeft = RightToLeft.Yes;
             ichimokuTenkanBelowKijun4.Size = new Size(320, 29);
-            ichimokuTenkanBelowKijun4.TabIndex = 8;
+            ichimokuTenkanBelowKijun4.TabIndex = 10;
             ichimokuTenkanBelowKijun4.Text = "تنکان‌سن پایین کیجون‌سن باشد";
             ichimokuTenkanBelowKijun4.UseVisualStyleBackColor = true;
             // 
             // filterApplyButton4
             // 
-            filterApplyButton4.Location = new Point(250, 696);
+            filterApplyButton4.Location = new Point(250, 758);
             filterApplyButton4.Name = "filterApplyButton4";
             filterApplyButton4.Size = new Size(108, 36);
             filterApplyButton4.TabIndex = 1;
@@ -2926,7 +2952,7 @@ namespace Trade.It
             // 
             // clearFiltersButton4
             // 
-            clearFiltersButton4.Location = new Point(132, 696);
+            clearFiltersButton4.Location = new Point(132, 758);
             clearFiltersButton4.Name = "clearFiltersButton4";
             clearFiltersButton4.Size = new Size(108, 36);
             clearFiltersButton4.TabIndex = 2;
