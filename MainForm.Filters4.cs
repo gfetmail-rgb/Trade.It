@@ -13,6 +13,19 @@ namespace Trade.It
         private Button filterApplyButton4 = null!;
         private Button clearFiltersButton4 = null!;
 
+        private void ClearFiltersButton4_Click(object? sender, EventArgs e)
+        {
+            if (filters4Applied)
+                return;
+
+            aoGreen4.Checked = false;
+            aoRed4.Checked = false;
+            aoAboveZero4.Checked = false;
+            aoBelowZero4.Checked = false;
+            ApplyTradingStatusFilterWithWaitCursor();
+            UpdateFilterControlAvailability();
+        }
+
         private IEnumerable<string> ApplyFilters4(
             IEnumerable<string> symbols,
             PortfolioDefinition definition,
