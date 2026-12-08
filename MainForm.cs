@@ -2024,6 +2024,7 @@ namespace Trade.It
             trendStrengthFilterGroup3.Enabled = filters3Enabled && hasHighLow;
             aoFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
             macdFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
+            ichimokuFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
@@ -2270,6 +2271,9 @@ namespace Trade.It
 
             if (filters4Applied)
                 filtered = ApplyMacdFilters4(filtered, definition, filterContext);
+
+            if (filters4Applied)
+                filtered = ApplyIchimokuFilters4(filtered, definition, filterContext);
 
             var result = filtered.ToList();
             internalPortfolioUpdate = true;
