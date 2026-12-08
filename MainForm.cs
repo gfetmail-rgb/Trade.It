@@ -2382,6 +2382,8 @@ namespace Trade.It
             if (filterCountLabel2 != null)
                 filterCountLabel2.Text = text;
             UpdateFilters3Count(text);
+            if (filterCountLabel4 != null)
+                filterCountLabel4.Text = text;
 
             if (marketCountLabel != null)
                 marketCountLabel.Text = text;
