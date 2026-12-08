@@ -4,16 +4,19 @@ namespace Trade.It
     {
         private TabPage tabPageFilters4 = null!;
         private GroupBox aoFilterGroup4 = null!;
+        private CheckBox aoFilterEnabled4 = null!;
         private CheckBox aoGreen4 = null!;
         private CheckBox aoRed4 = null!;
         private CheckBox aoAboveZero4 = null!;
         private CheckBox aoBelowZero4 = null!;
         private GroupBox macdFilterGroup4 = null!;
+        private CheckBox macdFilterEnabled4 = null!;
         private CheckBox macdRising4 = null!;
         private CheckBox macdFalling4 = null!;
         private CheckBox macdAboveZero4 = null!;
         private CheckBox macdBelowZero4 = null!;
         private GroupBox ichimokuFilterGroup4 = null!;
+        private CheckBox ichimokuFilterEnabled4 = null!;
         private CheckBox ichimokuPriceAboveCloud4 = null!;
         private CheckBox ichimokuPriceInsideCloud4 = null!;
         private CheckBox ichimokuPriceBelowCloud4 = null!;
@@ -26,6 +29,7 @@ namespace Trade.It
         private CheckBox ichimokuTenkanAboveKijun4 = null!;
         private CheckBox ichimokuTenkanBelowKijun4 = null!;
         private GroupBox stochRsiFilterGroup4 = null!;
+        private CheckBox stochRsiFilterEnabled4 = null!;
         private TextBox stochRsiRsiPeriod4 = null!;
         private TextBox stochRsiStochPeriod4 = null!;
         private TextBox stochRsiKSmoothing4 = null!;
@@ -42,11 +46,29 @@ namespace Trade.It
         private Button filterApplyButton4 = null!;
         private Button clearFiltersButton4 = null!;
 
+        private void UpdateFilter4GroupControlAvailability()
+        {
+            SetGroupControlsEnabled(aoFilterGroup4, aoFilterEnabled4);
+            SetGroupControlsEnabled(macdFilterGroup4, macdFilterEnabled4);
+            SetGroupControlsEnabled(ichimokuFilterGroup4, ichimokuFilterEnabled4);
+            SetGroupControlsEnabled(stochRsiFilterGroup4, stochRsiFilterEnabled4);
+        }
+
+        private static void SetGroupControlsEnabled(GroupBox group, CheckBox enabledCheckBox)
+        {
+            foreach (Control control in group.Controls)
+            {
+                if (!ReferenceEquals(control, enabledCheckBox))
+                    control.Enabled = group.Enabled && enabledCheckBox.Checked;
+            }
+        }
+
         private void ClearFiltersButton4_Click(object? sender, EventArgs e)
         {
             if (filters4Applied)
                 return;
 
+            aoFilterEnabled4.Checked = false;
             aoGreen4.Checked = false;
             aoRed4.Checked = false;
             aoAboveZero4.Checked = false;
@@ -61,6 +83,7 @@ namespace Trade.It
 
         private void ClearMacdControls4()
         {
+            macdFilterEnabled4.Checked = false;
             macdRising4.Checked = false;
             macdFalling4.Checked = false;
             macdAboveZero4.Checked = false;
@@ -69,6 +92,7 @@ namespace Trade.It
 
         private void ClearStochRsiControls4()
         {
+            stochRsiFilterEnabled4.Checked = false;
             stochRsiAbove80_4.Checked = false;
             stochRsiBelow20_4.Checked = false;
             stochRsiBetween20And80_4.Checked = false;
@@ -82,6 +106,7 @@ namespace Trade.It
 
         private void ClearIchimokuControls4()
         {
+            ichimokuFilterEnabled4.Checked = false;
             ichimokuPriceAboveCloud4.Checked = false;
             ichimokuPriceInsideCloud4.Checked = false;
             ichimokuPriceBelowCloud4.Checked = false;
@@ -100,8 +125,8 @@ namespace Trade.It
             PortfolioDefinition definition,
             FilterRunContext context)
         {
-            if (!aoGreen4.Checked && !aoRed4.Checked &&
-                !aoAboveZero4.Checked && !aoBelowZero4.Checked)
+            if (!aoFilterEnabled4.Checked || (!aoGreen4.Checked && !aoRed4.Checked &&
+                !aoAboveZero4.Checked && !aoBelowZero4.Checked))
                 return symbols;
 
             var highColumn = GetMappingColumn(definition, "بیشترین");
@@ -154,8 +179,8 @@ namespace Trade.It
             PortfolioDefinition definition,
             FilterRunContext context)
         {
-            if (!macdRising4.Checked && !macdFalling4.Checked &&
-                !macdAboveZero4.Checked && !macdBelowZero4.Checked)
+            if (!macdFilterEnabled4.Checked || (!macdRising4.Checked && !macdFalling4.Checked &&
+                !macdAboveZero4.Checked && !macdBelowZero4.Checked))
                 return symbols;
 
             var closeColumn = GetMappingColumn(definition, "آخرین");
@@ -208,7 +233,7 @@ namespace Trade.It
             PortfolioDefinition definition,
             FilterRunContext context)
         {
-            if (!ichimokuPriceAboveCloud4.Checked &&
+            if (!ichimokuFilterEnabled4.Checked || (!ichimokuPriceAboveCloud4.Checked &&
                 !ichimokuPriceInsideCloud4.Checked &&
                 !ichimokuPriceBelowCloud4.Checked &&
                 !ichimokuPriceAboveKijun4.Checked &&
@@ -218,7 +243,7 @@ namespace Trade.It
                 !ichimokuFutureBullishCloud4.Checked &&
                 !ichimokuFutureBearishCloud4.Checked &&
                 !ichimokuTenkanAboveKijun4.Checked &&
-                !ichimokuTenkanBelowKijun4.Checked)
+                !ichimokuTenkanBelowKijun4.Checked))
                 return symbols;
 
             var closeColumn = GetMappingColumn(definition, "آخرین");
@@ -458,11 +483,11 @@ namespace Trade.It
 
         private bool ValidateStochRsiInputs4()
         {
-            var hasConditions = stochRsiAbove80_4.Checked || stochRsiBelow20_4.Checked ||
+            var hasConditions = stochRsiFilterEnabled4.Checked && (stochRsiAbove80_4.Checked || stochRsiBelow20_4.Checked ||
                 stochRsiBetween20And80_4.Checked || stochRsiKAboveD4.Checked ||
                 stochRsiKBelowD4.Checked || stochRsiBullishCross4.Checked ||
                 stochRsiBearishCross4.Checked || stochRsiBullishCrossBelow20_4.Checked ||
-                stochRsiBearishCrossAbove80_4.Checked;
+                stochRsiBearishCrossAbove80_4.Checked);
             if (!hasConditions || TryGetStochRsiParameters4(out _, out _, out _, out _))
                 return true;
             MessageBox.Show(this, "پارامترهای Stochastic RSI باید عدد صحیح مثبت باشند (حداکثر 500).",
@@ -490,11 +515,11 @@ namespace Trade.It
         private IEnumerable<string> ApplyStochRsiFilters4(
             IEnumerable<string> symbols, PortfolioDefinition definition, FilterRunContext context)
         {
-            if (!stochRsiAbove80_4.Checked && !stochRsiBelow20_4.Checked &&
+            if (!stochRsiFilterEnabled4.Checked || (!stochRsiAbove80_4.Checked && !stochRsiBelow20_4.Checked &&
                 !stochRsiBetween20And80_4.Checked && !stochRsiKAboveD4.Checked &&
                 !stochRsiKBelowD4.Checked && !stochRsiBullishCross4.Checked &&
                 !stochRsiBearishCross4.Checked && !stochRsiBullishCrossBelow20_4.Checked &&
-                !stochRsiBearishCrossAbove80_4.Checked)
+                !stochRsiBearishCrossAbove80_4.Checked))
                 return symbols;
             if (!TryGetStochRsiParameters4(out var rsiPeriod, out var stochPeriod,
                 out var kSmoothing, out var dSmoothing))
