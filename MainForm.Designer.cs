@@ -106,8 +106,20 @@ namespace Trade.It
         private Label comparisonRangeLabelPrice4;
         private Label comparisonRangeLabelLatest4;
         private Label comparisonRangeLabelPrior4;
-        private Button clearFiltersButton2;
-        private Button filterApplyButton2;
+        private Button comparison2ApplyButton1;
+        private Button comparison2ClearButton1;
+        private Button comparison2ApplyButton2;
+        private Button comparison2ClearButton2;
+        private Button comparison2ApplyButton3;
+        private Button comparison2ClearButton3;
+        private Button comparisonRangeApplyButton1;
+        private Button comparisonRangeClearButton1;
+        private Button comparisonRangeApplyButton2;
+        private Button comparisonRangeClearButton2;
+        private Button comparisonRangeApplyButton3;
+        private Button comparisonRangeClearButton3;
+        private Button comparisonRangeApplyButton4;
+        private Button comparisonRangeClearButton4;
         private Label filterCountLabel2;
 
         private System.Windows.Forms.ComboBox portfolioComboBox;
@@ -419,8 +431,20 @@ namespace Trade.It
             statusNegativeRadio = new RadioButton();
             tabPageFilters2 = new TabPage();
             filterCountLabel2 = new Label();
-            clearFiltersButton2 = new Button();
-            filterApplyButton2 = new Button();
+            comparison2ApplyButton1 = new Button();
+            comparison2ClearButton1 = new Button();
+            comparison2ApplyButton2 = new Button();
+            comparison2ClearButton2 = new Button();
+            comparison2ApplyButton3 = new Button();
+            comparison2ClearButton3 = new Button();
+            comparisonRangeApplyButton1 = new Button();
+            comparisonRangeClearButton1 = new Button();
+            comparisonRangeApplyButton2 = new Button();
+            comparisonRangeClearButton2 = new Button();
+            comparisonRangeApplyButton3 = new Button();
+            comparisonRangeClearButton3 = new Button();
+            comparisonRangeApplyButton4 = new Button();
+            comparisonRangeClearButton4 = new Button();
             comparisonRangeGroup4 = new GroupBox();
             comparisonRangeFirstComboBox4 = new ComboBox();
             comparisonRangeOperatorComboBox4 = new ComboBox();
@@ -2036,8 +2060,6 @@ namespace Trade.It
             // 
             tabPageFilters2.AutoScroll = true;
             tabPageFilters2.Controls.Add(filterCountLabel2);
-            tabPageFilters2.Controls.Add(clearFiltersButton2);
-            tabPageFilters2.Controls.Add(filterApplyButton2);
             tabPageFilters2.Controls.Add(comparisonRangeGroup4);
             tabPageFilters2.Controls.Add(comparisonRangeGroup3);
             tabPageFilters2.Controls.Add(comparisonRangeGroup2);
@@ -2062,27 +2084,7 @@ namespace Trade.It
             filterCountLabel2.TabIndex = 11;
             filterCountLabel2.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel2.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // clearFiltersButton2
-            // 
-            clearFiltersButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            clearFiltersButton2.Location = new Point(106, 817);
-            clearFiltersButton2.Name = "clearFiltersButton2";
-            clearFiltersButton2.Size = new Size(71, 36);
-            clearFiltersButton2.TabIndex = 9;
-            clearFiltersButton2.Text = "پاک";
-            clearFiltersButton2.UseVisualStyleBackColor = true;
-            // 
-            // filterApplyButton2
-            // 
-            filterApplyButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            filterApplyButton2.Location = new Point(199, 817);
-            filterApplyButton2.Name = "filterApplyButton2";
-            filterApplyButton2.Size = new Size(78, 36);
-            filterApplyButton2.TabIndex = 10;
-            filterApplyButton2.Text = "تایید";
-            filterApplyButton2.UseVisualStyleBackColor = true;
-            // 
+remove footer setup            // 
             // comparisonRangeGroup4
             // 
             comparisonRangeGroup4.Controls.Add(comparisonRangeFirstComboBox4);
@@ -2092,6 +2094,8 @@ namespace Trade.It
             comparisonRangeGroup4.Controls.Add(comparisonRangeLabelPrice4);
             comparisonRangeGroup4.Controls.Add(comparisonRangeLabelLatest4);
             comparisonRangeGroup4.Controls.Add(comparisonRangeLabelPrior4);
+            comparisonRangeGroup4.Controls.Add(comparisonRangeApplyButton4);
+            comparisonRangeGroup4.Controls.Add(comparisonRangeClearButton4);
             comparisonRangeGroup4.Dock = DockStyle.Top;
             comparisonRangeGroup4.Location = new Point(8, 680);
             comparisonRangeGroup4.Name = "comparisonRangeGroup4";
@@ -2099,6 +2103,18 @@ namespace Trade.It
             comparisonRangeGroup4.TabIndex = 12;
             comparisonRangeGroup4.TabStop = false;
             comparisonRangeGroup4.Text = "مقایسه قیمت بازه";
+            comparisonRangeApplyButton4.Location = new Point(6, 1);
+            comparisonRangeApplyButton4.Name = "comparisonRangeApplyButton4";
+            comparisonRangeApplyButton4.Size = new Size(52, 23);
+            comparisonRangeApplyButton4.TabIndex = 12;
+            comparisonRangeApplyButton4.Text = "تایید";
+            comparisonRangeApplyButton4.UseVisualStyleBackColor = true;
+            comparisonRangeClearButton4.Location = new Point(60, 1);
+            comparisonRangeClearButton4.Name = "comparisonRangeClearButton4";
+            comparisonRangeClearButton4.Size = new Size(52, 23);
+            comparisonRangeClearButton4.TabIndex = 13;
+            comparisonRangeClearButton4.Text = "پاک";
+            comparisonRangeClearButton4.UseVisualStyleBackColor = true;
             // 
             // comparisonRangeFirstComboBox4
             // 
@@ -2171,6 +2187,8 @@ namespace Trade.It
             comparisonRangeGroup3.Controls.Add(comparisonRangeLabelPrice3);
             comparisonRangeGroup3.Controls.Add(comparisonRangeLabelLatest3);
             comparisonRangeGroup3.Controls.Add(comparisonRangeLabelPrior3);
+            comparisonRangeGroup3.Controls.Add(comparisonRangeApplyButton3);
+            comparisonRangeGroup3.Controls.Add(comparisonRangeClearButton3);
             comparisonRangeGroup3.Dock = DockStyle.Top;
             comparisonRangeGroup3.Location = new Point(8, 568);
             comparisonRangeGroup3.Name = "comparisonRangeGroup3";
@@ -2178,6 +2196,18 @@ namespace Trade.It
             comparisonRangeGroup3.TabIndex = 13;
             comparisonRangeGroup3.TabStop = false;
             comparisonRangeGroup3.Text = "مقایسه قیمت بازه";
+            comparisonRangeApplyButton3.Location = new Point(6, 1);
+            comparisonRangeApplyButton3.Name = "comparisonRangeApplyButton3";
+            comparisonRangeApplyButton3.Size = new Size(52, 23);
+            comparisonRangeApplyButton3.TabIndex = 10;
+            comparisonRangeApplyButton3.Text = "تایید";
+            comparisonRangeApplyButton3.UseVisualStyleBackColor = true;
+            comparisonRangeClearButton3.Location = new Point(60, 1);
+            comparisonRangeClearButton3.Name = "comparisonRangeClearButton3";
+            comparisonRangeClearButton3.Size = new Size(52, 23);
+            comparisonRangeClearButton3.TabIndex = 11;
+            comparisonRangeClearButton3.Text = "پاک";
+            comparisonRangeClearButton3.UseVisualStyleBackColor = true;
             // 
             // comparisonRangeFirstComboBox3
             // 
@@ -2250,6 +2280,8 @@ namespace Trade.It
             comparisonRangeGroup2.Controls.Add(comparisonRangeLabelPrice2);
             comparisonRangeGroup2.Controls.Add(comparisonRangeLabelLatest2);
             comparisonRangeGroup2.Controls.Add(comparisonRangeLabelPrior2);
+            comparisonRangeGroup2.Controls.Add(comparisonRangeApplyButton2);
+            comparisonRangeGroup2.Controls.Add(comparisonRangeClearButton2);
             comparisonRangeGroup2.Dock = DockStyle.Top;
             comparisonRangeGroup2.Location = new Point(8, 456);
             comparisonRangeGroup2.Name = "comparisonRangeGroup2";
@@ -2257,6 +2289,18 @@ namespace Trade.It
             comparisonRangeGroup2.TabIndex = 14;
             comparisonRangeGroup2.TabStop = false;
             comparisonRangeGroup2.Text = "مقایسه قیمت بازه";
+            comparisonRangeApplyButton2.Location = new Point(6, 1);
+            comparisonRangeApplyButton2.Name = "comparisonRangeApplyButton2";
+            comparisonRangeApplyButton2.Size = new Size(52, 23);
+            comparisonRangeApplyButton2.TabIndex = 8;
+            comparisonRangeApplyButton2.Text = "تایید";
+            comparisonRangeApplyButton2.UseVisualStyleBackColor = true;
+            comparisonRangeClearButton2.Location = new Point(60, 1);
+            comparisonRangeClearButton2.Name = "comparisonRangeClearButton2";
+            comparisonRangeClearButton2.Size = new Size(52, 23);
+            comparisonRangeClearButton2.TabIndex = 9;
+            comparisonRangeClearButton2.Text = "پاک";
+            comparisonRangeClearButton2.UseVisualStyleBackColor = true;
             // 
             // comparisonRangeFirstComboBox2
             // 
@@ -2329,6 +2373,8 @@ namespace Trade.It
             comparisonRangeGroup1.Controls.Add(comparisonRangeLabelPrice1);
             comparisonRangeGroup1.Controls.Add(comparisonRangeLabelLatest1);
             comparisonRangeGroup1.Controls.Add(comparisonRangeLabelPrior1);
+            comparisonRangeGroup1.Controls.Add(comparisonRangeApplyButton1);
+            comparisonRangeGroup1.Controls.Add(comparisonRangeClearButton1);
             comparisonRangeGroup1.Dock = DockStyle.Top;
             comparisonRangeGroup1.Location = new Point(8, 344);
             comparisonRangeGroup1.Name = "comparisonRangeGroup1";
@@ -2336,6 +2382,18 @@ namespace Trade.It
             comparisonRangeGroup1.TabIndex = 15;
             comparisonRangeGroup1.TabStop = false;
             comparisonRangeGroup1.Text = "مقایسه قیمت بازه";
+            comparisonRangeApplyButton1.Location = new Point(6, 1);
+            comparisonRangeApplyButton1.Name = "comparisonRangeApplyButton1";
+            comparisonRangeApplyButton1.Size = new Size(52, 23);
+            comparisonRangeApplyButton1.TabIndex = 6;
+            comparisonRangeApplyButton1.Text = "تایید";
+            comparisonRangeApplyButton1.UseVisualStyleBackColor = true;
+            comparisonRangeClearButton1.Location = new Point(60, 1);
+            comparisonRangeClearButton1.Name = "comparisonRangeClearButton1";
+            comparisonRangeClearButton1.Size = new Size(52, 23);
+            comparisonRangeClearButton1.TabIndex = 7;
+            comparisonRangeClearButton1.Text = "پاک";
+            comparisonRangeClearButton1.UseVisualStyleBackColor = true;
             // 
             // comparisonRangeFirstComboBox1
             // 
@@ -2409,6 +2467,8 @@ namespace Trade.It
             comparison2Group3.Controls.Add(comparison2LabelFirst3);
             comparison2Group3.Controls.Add(comparison2LabelSecond3);
             comparison2Group3.Controls.Add(comparison2LabelPrice3);
+            comparison2Group3.Controls.Add(comparison2ApplyButton3);
+            comparison2Group3.Controls.Add(comparison2ClearButton3);
             comparison2Group3.Dock = DockStyle.Top;
             comparison2Group3.Location = new Point(8, 232);
             comparison2Group3.Name = "comparison2Group3";
@@ -2416,6 +2476,18 @@ namespace Trade.It
             comparison2Group3.TabIndex = 16;
             comparison2Group3.TabStop = false;
             comparison2Group3.Text = "مقایسه قیمت:";
+            comparison2ApplyButton3.Location = new Point(6, 1);
+            comparison2ApplyButton3.Name = "comparison2ApplyButton3";
+            comparison2ApplyButton3.Size = new Size(52, 23);
+            comparison2ApplyButton3.TabIndex = 4;
+            comparison2ApplyButton3.Text = "تایید";
+            comparison2ApplyButton3.UseVisualStyleBackColor = true;
+            comparison2ClearButton3.Location = new Point(60, 1);
+            comparison2ClearButton3.Name = "comparison2ClearButton3";
+            comparison2ClearButton3.Size = new Size(52, 23);
+            comparison2ClearButton3.TabIndex = 5;
+            comparison2ClearButton3.Text = "پاک";
+            comparison2ClearButton3.UseVisualStyleBackColor = true;
             // 
             // comparison2FirstComboBox3
             // 
@@ -2497,6 +2569,8 @@ namespace Trade.It
             comparison2Group2.Controls.Add(comparison2LabelFirst2);
             comparison2Group2.Controls.Add(comparison2LabelSecond2);
             comparison2Group2.Controls.Add(comparison2LabelPrice2);
+            comparison2Group2.Controls.Add(comparison2ApplyButton2);
+            comparison2Group2.Controls.Add(comparison2ClearButton2);
             comparison2Group2.Dock = DockStyle.Top;
             comparison2Group2.Location = new Point(8, 120);
             comparison2Group2.Name = "comparison2Group2";
@@ -2504,6 +2578,18 @@ namespace Trade.It
             comparison2Group2.TabIndex = 17;
             comparison2Group2.TabStop = false;
             comparison2Group2.Text = "مقایسه قیمت:";
+            comparison2ApplyButton2.Location = new Point(6, 1);
+            comparison2ApplyButton2.Name = "comparison2ApplyButton2";
+            comparison2ApplyButton2.Size = new Size(52, 23);
+            comparison2ApplyButton2.TabIndex = 2;
+            comparison2ApplyButton2.Text = "تایید";
+            comparison2ApplyButton2.UseVisualStyleBackColor = true;
+            comparison2ClearButton2.Location = new Point(60, 1);
+            comparison2ClearButton2.Name = "comparison2ClearButton2";
+            comparison2ClearButton2.Size = new Size(52, 23);
+            comparison2ClearButton2.TabIndex = 3;
+            comparison2ClearButton2.Text = "پاک";
+            comparison2ClearButton2.UseVisualStyleBackColor = true;
             // 
             // comparison2FirstComboBox2
             // 
@@ -2585,6 +2671,8 @@ namespace Trade.It
             comparison2Group1.Controls.Add(comparison2LabelFirst1);
             comparison2Group1.Controls.Add(comparison2LabelSecond1);
             comparison2Group1.Controls.Add(comparison2LabelPrice1);
+            comparison2Group1.Controls.Add(comparison2ApplyButton1);
+            comparison2Group1.Controls.Add(comparison2ClearButton1);
             comparison2Group1.Dock = DockStyle.Top;
             comparison2Group1.Location = new Point(8, 8);
             comparison2Group1.Name = "comparison2Group1";
@@ -2592,6 +2680,18 @@ namespace Trade.It
             comparison2Group1.TabIndex = 18;
             comparison2Group1.TabStop = false;
             comparison2Group1.Text = "مقایسه قیمت:";
+            comparison2ApplyButton1.Location = new Point(6, 1);
+            comparison2ApplyButton1.Name = "comparison2ApplyButton1";
+            comparison2ApplyButton1.Size = new Size(52, 23);
+            comparison2ApplyButton1.TabIndex = 0;
+            comparison2ApplyButton1.Text = "تایید";
+            comparison2ApplyButton1.UseVisualStyleBackColor = true;
+            comparison2ClearButton1.Location = new Point(60, 1);
+            comparison2ClearButton1.Name = "comparison2ClearButton1";
+            comparison2ClearButton1.Size = new Size(52, 23);
+            comparison2ClearButton1.TabIndex = 1;
+            comparison2ClearButton1.Text = "پاک";
+            comparison2ClearButton1.UseVisualStyleBackColor = true;
             // 
             // comparison2FirstComboBox1
             // 

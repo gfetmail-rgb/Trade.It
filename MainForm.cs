@@ -60,6 +60,7 @@ namespace Trade.It
         private bool ohlcChangeFilterEventsAttached;
         private bool filtersApplied;
         private bool filters2Applied;
+        private readonly bool[] filter2GroupApplied = new bool[7];
         private bool filters4Applied;
         private int latestTradeDateLoadVersion;
         private Button filterApplyButton;
@@ -125,6 +126,20 @@ namespace Trade.It
             SetMarketFiltersLocked(false);
 
             clearFiltersButton.Click += ClearFiltersButton_Click;
+            comparison2ApplyButton1.Click += (_, _) => ToggleFilter2Group(1);
+            comparison2ClearButton1.Click += (_, _) => ClearFilter2Group(1);
+            comparison2ApplyButton2.Click += (_, _) => ToggleFilter2Group(2);
+            comparison2ClearButton2.Click += (_, _) => ClearFilter2Group(2);
+            comparison2ApplyButton3.Click += (_, _) => ToggleFilter2Group(3);
+            comparison2ClearButton3.Click += (_, _) => ClearFilter2Group(3);
+            comparisonRangeApplyButton1.Click += (_, _) => ToggleFilter2Group(4);
+            comparisonRangeClearButton1.Click += (_, _) => ClearFilter2Group(4);
+            comparisonRangeApplyButton2.Click += (_, _) => ToggleFilter2Group(5);
+            comparisonRangeClearButton2.Click += (_, _) => ClearFilter2Group(5);
+            comparisonRangeApplyButton3.Click += (_, _) => ToggleFilter2Group(6);
+            comparisonRangeClearButton3.Click += (_, _) => ClearFilter2Group(6);
+            comparisonRangeApplyButton4.Click += (_, _) => ToggleFilter2Group(7);
+            comparisonRangeClearButton4.Click += (_, _) => ClearFilter2Group(7);
             aoFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             macdFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             ichimokuFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
@@ -783,8 +798,6 @@ namespace Trade.It
             nameTextBox.TextChanged += NameFilterChanged;
             symbolSearchTextBox.TextChanged += SymbolSearchTextBox_TextChanged;
             symbolSearchClearButton.Click += (_, _) => symbolSearchTextBox.Clear();
-            clearFiltersButton2.Click += ClearFiltersButton_Click;
-            filterApplyButton2.Click += FilterApplyButton_Click;
             volumeRatioTextBox.TextChanged += AdditionalFilterChanged;
             volumeRatioOperatorComboBox.SelectedIndexChanged += AdditionalFilterChanged;
             textBox1.TextChanged += AdditionalFilterChanged;
@@ -919,6 +932,7 @@ namespace Trade.It
             // مقادیر و انتخاب‌های داخل کنترل‌های فیلتر حفظ می‌شوند.
             filtersApplied = false;
             filters2Applied = false;
+            Array.Fill(filter2GroupApplied, false);
             filters3Applied = false;
             filters4Applied = false;
             // با تغییر سبد، فیلتر بازار غیرفعال می‌شود؛ اما انتخاب‌های درخت بازار حفظ می‌شوند.
@@ -1661,8 +1675,7 @@ namespace Trade.It
         private void ClearFiltersButton_Click(object? sender, EventArgs e)
         {
             var isThirdTab = ReferenceEquals(sender, clearFiltersButton3);
-            var isSecondTab = ReferenceEquals(sender, clearFiltersButton2);
-            if (isThirdTab ? filters3Applied : isSecondTab ? filters2Applied : filtersApplied)
+            if (isThirdTab ? filters3Applied : filtersApplied)
                 return;
 
             ClearDisplayedChartIfAny();
@@ -1673,10 +1686,6 @@ namespace Trade.It
                 {
                     ResetFilters3();
                 }
-                else if (isSecondTab)
-                {
-                    ResetFilterControls(tabPageFilters2);
-                }
                 else
                 {
                     statusAllRadio.Checked = true;
@@ -1686,6 +1695,62 @@ namespace Trade.It
                     statusAllRadio.Checked = true;
                     nameComboBox.SelectedIndex = -1;
                 }
+            }
+            finally
+            {
+                resettingFilters = false;
+            }
+
+            UpdateFilterControlAvailability();
+            ApplyTradingStatusFilterWithWaitCursor();
+        }
+
+        private void ToggleFilter2Group(int filterIndex)
+        {
+            if (filterIndex < 1 || filterIndex > filter2GroupApplied.Length)
+                return;
+
+            var stateIndex = filterIndex - 1;
+            if (!filter2GroupApplied[stateIndex] && !ValidateFilterInputs(true, filterIndex))
+                return;
+
+            ClearDisplayedChartIfAny();
+            filter2GroupApplied[stateIndex] = !filter2GroupApplied[stateIndex];
+            filters2Applied = filter2GroupApplied.Any(isApplied => isApplied);
+
+            ApplyTradingStatusFilterWithWaitCursor();
+            UpdateFilterControlAvailability();
+        }
+
+        private void ClearFilter2Group(int filterIndex)
+        {
+            if (filterIndex < 1 || filterIndex > filter2GroupApplied.Length)
+                return;
+
+            var stateIndex = filterIndex - 1;
+            if (filter2GroupApplied[stateIndex])
+                return;
+
+            var group = filterIndex switch
+            {
+                1 => comparison2Group1,
+                2 => comparison2Group2,
+                3 => comparison2Group3,
+                4 => comparisonRangeGroup1,
+                5 => comparisonRangeGroup2,
+                6 => comparisonRangeGroup3,
+                7 => comparisonRangeGroup4,
+                _ => null
+            };
+
+            if (group == null)
+                return;
+
+            ClearDisplayedChartIfAny();
+            resettingFilters = true;
+            try
+            {
+                ResetFilterControls(group);
             }
             finally
             {
@@ -1745,7 +1810,7 @@ namespace Trade.It
             UpdateFilterControlAvailability();
         }
 
-        private bool ValidateFilterInputs(bool validateSecondTab)
+        private bool ValidateFilterInputs(bool validateSecondTab, int? onlySecondTabFilterIndex = null)
         {
             var errors = new List<string>();
             Control? firstInvalid = null;
@@ -1822,18 +1887,20 @@ namespace Trade.It
             // The three OHLC comparison filters.
             var comparisons = new[]
             {
-                (First: comparisonFirstComboBox1, Operator: comparisonOperatorComboBox2, Second: comparisonSecondComboBox1, FirstOffset: comparisonFirstTextBox2, SecondOffset: comparisonSecondTextBox2, GroupEnabled: comparisonGroup7.Enabled, Label: "فیلتر مقایسه ۱"),
-                (First: comparisonFirstComboBox2, Operator: comparisonOperatorComboBox1, Second: comparisonSecondComboBox2, FirstOffset: comparisonFirstTextBox1, SecondOffset: comparisonSecondTextBox1, GroupEnabled: comparisonGroup8.Enabled, Label: "فیلتر مقایسه ۲"),
-                (First: comparisonFirstComboBox3, Operator: comparisonOperatorComboBox3, Second: comparisonSecondComboBox3, FirstOffset: comparisonFirstTextBox3, SecondOffset: comparisonSecondTextBox3, GroupEnabled: groupBox3.Enabled, Label: "فیلتر مقایسه ۳"),
-                (First: comparison2FirstComboBox1, Operator: comparison2OperatorComboBox1, Second: comparison2SecondComboBox1, FirstOffset: comparison2FirstOffsetTextBox1, SecondOffset: comparison2SecondOffsetTextBox1, GroupEnabled: comparison2Group1.Enabled, Label: "فیلتر مقایسه ۴"),
-                (First: comparison2FirstComboBox2, Operator: comparison2OperatorComboBox2, Second: comparison2SecondComboBox2, FirstOffset: comparison2FirstOffsetTextBox2, SecondOffset: comparison2SecondOffsetTextBox2, GroupEnabled: comparison2Group2.Enabled, Label: "فیلتر مقایسه ۵"),
-                (First: comparison2FirstComboBox3, Operator: comparison2OperatorComboBox3, Second: comparison2SecondComboBox3, FirstOffset: comparison2FirstOffsetTextBox3, SecondOffset: comparison2SecondOffsetTextBox3, GroupEnabled: comparison2Group3.Enabled, Label: "فیلتر مقایسه ۶")
+                (First: comparisonFirstComboBox1, Operator: comparisonOperatorComboBox2, Second: comparisonSecondComboBox1, FirstOffset: comparisonFirstTextBox2, SecondOffset: comparisonSecondTextBox2, GroupEnabled: comparisonGroup7.Enabled, Label: "فیلتر مقایسه ۱", Filter2Index: (int?)null),
+                (First: comparisonFirstComboBox2, Operator: comparisonOperatorComboBox1, Second: comparisonSecondComboBox2, FirstOffset: comparisonFirstTextBox1, SecondOffset: comparisonSecondTextBox1, GroupEnabled: comparisonGroup8.Enabled, Label: "فیلتر مقایسه ۲", Filter2Index: (int?)null),
+                (First: comparisonFirstComboBox3, Operator: comparisonOperatorComboBox3, Second: comparisonSecondComboBox3, FirstOffset: comparisonFirstTextBox3, SecondOffset: comparisonSecondTextBox3, GroupEnabled: groupBox3.Enabled, Label: "فیلتر مقایسه ۳", Filter2Index: (int?)null),
+                (First: comparison2FirstComboBox1, Operator: comparison2OperatorComboBox1, Second: comparison2SecondComboBox1, FirstOffset: comparison2FirstOffsetTextBox1, SecondOffset: comparison2SecondOffsetTextBox1, GroupEnabled: comparison2Group1.Enabled, Label: "فیلتر مقایسه ۴", Filter2Index: (int?)1),
+                (First: comparison2FirstComboBox2, Operator: comparison2OperatorComboBox2, Second: comparison2SecondComboBox2, FirstOffset: comparison2FirstOffsetTextBox2, SecondOffset: comparison2SecondOffsetTextBox2, GroupEnabled: comparison2Group2.Enabled, Label: "فیلتر مقایسه ۵", Filter2Index: (int?)2),
+                (First: comparison2FirstComboBox3, Operator: comparison2OperatorComboBox3, Second: comparison2SecondComboBox3, FirstOffset: comparison2FirstOffsetTextBox3, SecondOffset: comparison2SecondOffsetTextBox3, GroupEnabled: comparison2Group3.Enabled, Label: "فیلتر مقایسه ۶", Filter2Index: (int?)3)
             };
 
             foreach (var filter in comparisons)
             {
-                var belongsToSecondTab = filter.Label is "فیلتر مقایسه ۴" or "فیلتر مقایسه ۵" or "فیلتر مقایسه ۶";
-                if (belongsToSecondTab != validateSecondTab || !filter.GroupEnabled) continue;
+                var belongsToSecondTab = filter.Filter2Index.HasValue;
+                if (belongsToSecondTab != validateSecondTab || !filter.GroupEnabled ||
+                    (onlySecondTabFilterIndex.HasValue && filter.Filter2Index != onlySecondTabFilterIndex))
+                    continue;
                 var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) || HasComparisonSelection(filter.Second)
                     || HasValue(filter.FirstOffset) || HasValue(filter.SecondOffset);
                 if (!active) continue;
@@ -1862,14 +1929,16 @@ namespace Trade.It
             {
                 var rangeComparisons = new[]
                 {
-                (First: comparisonRangeFirstComboBox1, Operator: comparisonRangeOperatorComboBox1, Second: comparisonRangeSecondComboBox1, Offset: comparisonRangeOffsetTextBox1, GroupEnabled: comparisonRangeGroup1.Enabled, Label: "مقایسه قیمت بازه ۱"),
-                (First: comparisonRangeFirstComboBox2, Operator: comparisonRangeOperatorComboBox2, Second: comparisonRangeSecondComboBox2, Offset: comparisonRangeOffsetTextBox2, GroupEnabled: comparisonRangeGroup2.Enabled, Label: "مقایسه قیمت بازه ۲"),
-                (First: comparisonRangeFirstComboBox3, Operator: comparisonRangeOperatorComboBox3, Second: comparisonRangeSecondComboBox3, Offset: comparisonRangeOffsetTextBox3, GroupEnabled: comparisonRangeGroup3.Enabled, Label: "مقایسه قیمت بازه ۳"),
-                (First: comparisonRangeFirstComboBox4, Operator: comparisonRangeOperatorComboBox4, Second: comparisonRangeSecondComboBox4, Offset: comparisonRangeOffsetTextBox4, GroupEnabled: comparisonRangeGroup4.Enabled, Label: "مقایسه قیمت بازه ۴")
+                (First: comparisonRangeFirstComboBox1, Operator: comparisonRangeOperatorComboBox1, Second: comparisonRangeSecondComboBox1, Offset: comparisonRangeOffsetTextBox1, GroupEnabled: comparisonRangeGroup1.Enabled, Label: "مقایسه قیمت بازه ۱", Filter2Index: 4),
+                (First: comparisonRangeFirstComboBox2, Operator: comparisonRangeOperatorComboBox2, Second: comparisonRangeSecondComboBox2, Offset: comparisonRangeOffsetTextBox2, GroupEnabled: comparisonRangeGroup2.Enabled, Label: "مقایسه قیمت بازه ۲", Filter2Index: 5),
+                (First: comparisonRangeFirstComboBox3, Operator: comparisonRangeOperatorComboBox3, Second: comparisonRangeSecondComboBox3, Offset: comparisonRangeOffsetTextBox3, GroupEnabled: comparisonRangeGroup3.Enabled, Label: "مقایسه قیمت بازه ۳", Filter2Index: 6),
+                (First: comparisonRangeFirstComboBox4, Operator: comparisonRangeOperatorComboBox4, Second: comparisonRangeSecondComboBox4, Offset: comparisonRangeOffsetTextBox4, GroupEnabled: comparisonRangeGroup4.Enabled, Label: "مقایسه قیمت بازه ۴", Filter2Index: 7)
             };
                 foreach (var filter in rangeComparisons)
                 {
-                    if (!filter.GroupEnabled) continue;
+                    if (!filter.GroupEnabled ||
+                        (onlySecondTabFilterIndex.HasValue && filter.Filter2Index != onlySecondTabFilterIndex.Value))
+                        continue;
                     var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) ||
                         HasComparisonSelection(filter.Second) || HasValue(filter.Offset);
                     if (!active) continue;
@@ -1932,15 +2001,14 @@ namespace Trade.It
         {
             var isFourthTab = ReferenceEquals(sender, filterApplyButton4);
             var isThirdTab = ReferenceEquals(sender, filterApplyButton3);
-            var isSecondTab = ReferenceEquals(sender, filterApplyButton2);
-            var isApplied = isFourthTab ? filters4Applied : isThirdTab ? filters3Applied : isSecondTab ? filters2Applied : filtersApplied;
+            var isApplied = isFourthTab ? filters4Applied : isThirdTab ? filters3Applied : filtersApplied;
             if (!isApplied)
             {
                 if (isThirdTab && !ValidateFilters3Inputs())
                     return;
                 if (isFourthTab && !ValidateStochRsiInputs4())
                     return;
-                if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(isSecondTab))
+                if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(false))
                     return;
             }
 
@@ -1949,8 +2017,6 @@ namespace Trade.It
                 filters4Applied = !filters4Applied;
             else if (isThirdTab)
                 filters3Applied = !filters3Applied;
-            else if (isSecondTab)
-                filters2Applied = !filters2Applied;
             else
                 filtersApplied = !filtersApplied;
 
@@ -2006,7 +2072,6 @@ namespace Trade.It
             volumeColumn.Visible = HasVolumeColumn(definition);
 
             var filtersEnabled = hasStocks && !filtersApplied;
-            var filters2Enabled = hasStocks && !filters2Applied;
             var filters3Enabled = hasStocks && !filters3Applied;
             tradingStatusGroup.Enabled = filtersEnabled && hasDate;
             pastDaysGroup.Enabled = filtersEnabled && hasDate;
@@ -2015,13 +2080,13 @@ namespace Trade.It
             comparisonGroup7.Enabled = filtersEnabled;
             comparisonGroup8.Enabled = filtersEnabled;
             groupBox3.Enabled = filtersEnabled;
-            comparison2Group1.Enabled = filters2Enabled;
-            comparison2Group2.Enabled = filters2Enabled;
-            comparison2Group3.Enabled = filters2Enabled;
-            comparisonRangeGroup1.Enabled = filters2Enabled;
-            comparisonRangeGroup2.Enabled = filters2Enabled;
-            comparisonRangeGroup3.Enabled = filters2Enabled;
-            comparisonRangeGroup4.Enabled = filters2Enabled;
+            ConfigureFilter2Group(1, comparison2Group1, comparison2ApplyButton1, comparison2ClearButton1, hasStocks);
+            ConfigureFilter2Group(2, comparison2Group2, comparison2ApplyButton2, comparison2ClearButton2, hasStocks);
+            ConfigureFilter2Group(3, comparison2Group3, comparison2ApplyButton3, comparison2ClearButton3, hasStocks);
+            ConfigureFilter2Group(4, comparisonRangeGroup1, comparisonRangeApplyButton1, comparisonRangeClearButton1, hasStocks);
+            ConfigureFilter2Group(5, comparisonRangeGroup2, comparisonRangeApplyButton2, comparisonRangeClearButton2, hasStocks);
+            ConfigureFilter2Group(6, comparisonRangeGroup3, comparisonRangeApplyButton3, comparisonRangeClearButton3, hasStocks);
+            ConfigureFilter2Group(7, comparisonRangeGroup4, comparisonRangeApplyButton4, comparisonRangeClearButton4, hasStocks);
             ohlcChangeFilterGroup.Enabled = filtersEnabled;
             maFilterGroup3.Enabled = filters3Enabled && hasClose;
             rsiFilterGroup3.Enabled = filters3Enabled && hasClose;
@@ -2036,8 +2101,6 @@ namespace Trade.It
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
-            filterApplyButton2.Text = filters2Applied ? "خاموش" : "تایید";
-            filterApplyButton2.Enabled = hasStocks;
             filterApplyButton3.Text = filters3Applied ? "خاموش" : "تایید";
             filterApplyButton3.Enabled = hasStocks;
             filterApplyButton4.Text = filters4Applied ? "خاموش" : "تایید";
@@ -2046,7 +2109,6 @@ namespace Trade.It
 
             // «پاک کردن» فقط زمانی مجاز است که فیلترها خاموش باشند.
             clearFiltersButton.Enabled = hasStocks && !filtersApplied;
-            clearFiltersButton2.Enabled = hasStocks && !filters2Applied;
             clearFiltersButton3.Enabled = hasStocks && !filters3Applied;
 
             if (!hasDate)
@@ -2054,6 +2116,16 @@ namespace Trade.It
                 statusAllRadio.Checked = true;
                 pastDaysStatusComboBox.SelectedIndex = -1;
             }
+        }
+
+        private void ConfigureFilter2Group(
+            int filterIndex, GroupBox group, Button applyButton, Button clearButton, bool hasStocks)
+        {
+            var isApplied = filter2GroupApplied[filterIndex - 1];
+            group.Enabled = hasStocks && !isApplied;
+            applyButton.Text = isApplied ? "خاموش" : "تایید";
+            applyButton.Enabled = hasStocks;
+            clearButton.Enabled = hasStocks && !isApplied;
         }
 
         private string GetLatestTradeDateText(PortfolioDefinition definition, string symbol)
@@ -2260,16 +2332,20 @@ namespace Trade.It
                 }
             }
 
-            if (filters2Applied)
-            {
+            if (filter2GroupApplied[0])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1, comparison2FirstOffsetTextBox1, comparison2SecondOffsetTextBox1);
+            if (filter2GroupApplied[1])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2, comparison2FirstOffsetTextBox2, comparison2SecondOffsetTextBox2);
+            if (filter2GroupApplied[2])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox3, comparison2OperatorComboBox3, comparison2SecondComboBox3, comparison2FirstOffsetTextBox3, comparison2SecondOffsetTextBox3);
+            if (filter2GroupApplied[3])
                 filtered = ApplyComparisonRangeFilter(filtered, definition, filterContext, comparisonRangeFirstComboBox1, comparisonRangeOperatorComboBox1, comparisonRangeSecondComboBox1, comparisonRangeOffsetTextBox1);
+            if (filter2GroupApplied[4])
                 filtered = ApplyComparisonRangeFilter(filtered, definition, filterContext, comparisonRangeFirstComboBox2, comparisonRangeOperatorComboBox2, comparisonRangeSecondComboBox2, comparisonRangeOffsetTextBox2);
+            if (filter2GroupApplied[5])
                 filtered = ApplyComparisonRangeFilter(filtered, definition, filterContext, comparisonRangeFirstComboBox3, comparisonRangeOperatorComboBox3, comparisonRangeSecondComboBox3, comparisonRangeOffsetTextBox3);
+            if (filter2GroupApplied[6])
                 filtered = ApplyComparisonRangeFilter(filtered, definition, filterContext, comparisonRangeFirstComboBox4, comparisonRangeOperatorComboBox4, comparisonRangeSecondComboBox4, comparisonRangeOffsetTextBox4);
-            }
 
             if (filters3Applied)
                 filtered = ApplyFilters3(filtered, definition, filterContext);
