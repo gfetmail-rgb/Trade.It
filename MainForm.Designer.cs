@@ -553,6 +553,7 @@ namespace Trade.It
             filterCountLabel3 = new Label();
             tabPageFilters4 = new TabPage();
             stochRsiFilterGroup4 = new GroupBox();
+            stochRsiFilterEnabled4 = new CheckBox();
             stochRsiRsiPeriod4 = new TextBox();
             stochRsiStochPeriod4 = new TextBox();
             stochRsiKSmoothing4 = new TextBox();
@@ -567,6 +568,7 @@ namespace Trade.It
             stochRsiBullishCrossBelow20_4 = new CheckBox();
             stochRsiBearishCrossAbove80_4 = new CheckBox();
             ichimokuFilterGroup4 = new GroupBox();
+            ichimokuFilterEnabled4 = new CheckBox();
             ichimokuPriceAboveCloud4 = new CheckBox();
             ichimokuPriceInsideCloud4 = new CheckBox();
             ichimokuPriceBelowCloud4 = new CheckBox();
@@ -579,11 +581,13 @@ namespace Trade.It
             ichimokuTenkanAboveKijun4 = new CheckBox();
             ichimokuTenkanBelowKijun4 = new CheckBox();
             macdFilterGroup4 = new GroupBox();
+            macdFilterEnabled4 = new CheckBox();
             macdRising4 = new CheckBox();
             macdFalling4 = new CheckBox();
             macdAboveZero4 = new CheckBox();
             macdBelowZero4 = new CheckBox();
             aoFilterGroup4 = new GroupBox();
+            aoFilterEnabled4 = new CheckBox();
             aoGreen4 = new CheckBox();
             aoRed4 = new CheckBox();
             aoAboveZero4 = new CheckBox();
