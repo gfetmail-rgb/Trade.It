@@ -269,8 +269,16 @@ namespace Trade.It
 
         private void SetMarketFiltersLocked(bool locked)
         {
-            marketFilterTreeView.Enabled = !locked;
-            marketClearButton.Enabled = !locked;
+            var hasPortfolio = !string.IsNullOrWhiteSpace(displayedPortfolioName) &&
+                loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition) &&
+                definition?.Symbols?.Any(s => !string.IsNullOrWhiteSpace(s)) == true;
+
+            // بدون سبد دارای نماد، هیچ‌یک از کنترل‌های تب بازارها قابل استفاده نیست.
+            marketFilterTreeView.Enabled = hasPortfolio && !locked;
+            marketSearchTextBox.Enabled = hasPortfolio && !locked;
+            marketClearButton.Enabled = hasPortfolio && !locked;
+            // دکمه تأیید/خاموش در حالت قفل نیز باید برای خاموش‌کردن فیلتر فعال بماند.
+            marketApplyButton.Enabled = hasPortfolio;
         }
 
         private void ClearAppliedMarketFiltersOnly()
