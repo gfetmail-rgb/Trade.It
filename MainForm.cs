@@ -1905,7 +1905,7 @@ namespace Trade.It
                     continue;
                 var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) || HasComparisonSelection(filter.Second)
                     || HasValue(filter.FirstOffset) || HasValue(filter.SecondOffset);
-                if (!active) continue;
+                if (!active && !onlySecondTabFilterIndex.HasValue) continue;
 
                 if (!HasComparisonSelection(filter.First))
                     AddError($"{filter.Label}: قیمت اول انتخاب نشده است.", filter.First);
@@ -1943,7 +1943,7 @@ namespace Trade.It
                         continue;
                     var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) ||
                         HasComparisonSelection(filter.Second) || HasValue(filter.Offset);
-                    if (!active) continue;
+                    if (!active && !onlySecondTabFilterIndex.HasValue) continue;
                     if (!HasComparisonSelection(filter.First))
                         AddError($"{filter.Label}: قیمت اول انتخاب نشده است.", filter.First);
                     if (!HasComparisonSelection(filter.Operator))
