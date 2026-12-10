@@ -18,7 +18,7 @@ namespace Trade.It
         }
     }*/
 
-    
+
     public partial class MainForm : Form
     {
         private sealed class FilterRunContext
@@ -1860,32 +1860,32 @@ namespace Trade.It
 
             if (validateSecondTab)
             {
-            var rangeComparisons = new[]
-            {
+                var rangeComparisons = new[]
+                {
                 (First: comparisonRangeFirstComboBox1, Operator: comparisonRangeOperatorComboBox1, Second: comparisonRangeSecondComboBox1, Offset: comparisonRangeOffsetTextBox1, GroupEnabled: comparisonRangeGroup1.Enabled, Label: "مقایسه قیمت بازه ۱"),
                 (First: comparisonRangeFirstComboBox2, Operator: comparisonRangeOperatorComboBox2, Second: comparisonRangeSecondComboBox2, Offset: comparisonRangeOffsetTextBox2, GroupEnabled: comparisonRangeGroup2.Enabled, Label: "مقایسه قیمت بازه ۲"),
                 (First: comparisonRangeFirstComboBox3, Operator: comparisonRangeOperatorComboBox3, Second: comparisonRangeSecondComboBox3, Offset: comparisonRangeOffsetTextBox3, GroupEnabled: comparisonRangeGroup3.Enabled, Label: "مقایسه قیمت بازه ۳"),
                 (First: comparisonRangeFirstComboBox4, Operator: comparisonRangeOperatorComboBox4, Second: comparisonRangeSecondComboBox4, Offset: comparisonRangeOffsetTextBox4, GroupEnabled: comparisonRangeGroup4.Enabled, Label: "مقایسه قیمت بازه ۴")
             };
-            foreach (var filter in rangeComparisons)
-            {
-                if (!filter.GroupEnabled) continue;
-                var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) ||
-                    HasComparisonSelection(filter.Second) || HasValue(filter.Offset);
-                if (!active) continue;
-                if (!HasComparisonSelection(filter.First))
-                    AddError($"{filter.Label}: قیمت اول انتخاب نشده است.", filter.First);
-                if (!HasComparisonSelection(filter.Operator))
-                    AddError($"{filter.Label}: عملگر مقایسه انتخاب نشده است.", filter.Operator);
-                else if (!IsValidOperator(filter.Operator))
-                    AddError($"{filter.Label}: عملگر مقایسه معتبر نیست.", filter.Operator);
-                if (!HasComparisonSelection(filter.Second))
-                    AddError($"{filter.Label}: قیمت دوم انتخاب نشده است.", filter.Second);
-                if (!HasValue(filter.Offset))
-                    AddError($"{filter.Label}: تعداد کندل قبل وارد نشده است.", filter.Offset);
-                else if (!int.TryParse(NormalizeTradingDigits(filter.Offset.Text).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var rangeOffset) || rangeOffset <= 0)
-                    AddError($"{filter.Label}: تعداد کندل قبل باید عدد صحیح بزرگ‌تر از صفر باشد.", filter.Offset);
-            }
+                foreach (var filter in rangeComparisons)
+                {
+                    if (!filter.GroupEnabled) continue;
+                    var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) ||
+                        HasComparisonSelection(filter.Second) || HasValue(filter.Offset);
+                    if (!active) continue;
+                    if (!HasComparisonSelection(filter.First))
+                        AddError($"{filter.Label}: قیمت اول انتخاب نشده است.", filter.First);
+                    if (!HasComparisonSelection(filter.Operator))
+                        AddError($"{filter.Label}: عملگر مقایسه انتخاب نشده است.", filter.Operator);
+                    else if (!IsValidOperator(filter.Operator))
+                        AddError($"{filter.Label}: عملگر مقایسه معتبر نیست.", filter.Operator);
+                    if (!HasComparisonSelection(filter.Second))
+                        AddError($"{filter.Label}: قیمت دوم انتخاب نشده است.", filter.Second);
+                    if (!HasValue(filter.Offset))
+                        AddError($"{filter.Label}: تعداد کندل قبل وارد نشده است.", filter.Offset);
+                    else if (!int.TryParse(NormalizeTradingDigits(filter.Offset.Text).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var rangeOffset) || rangeOffset <= 0)
+                        AddError($"{filter.Label}: تعداد کندل قبل باید عدد صحیح بزرگ‌تر از صفر باشد.", filter.Offset);
+                }
             }
 
             // Percentage-change filter.
@@ -3175,7 +3175,7 @@ namespace Trade.It
             "H" or "بیشترین" => "بیشترین",
             "L" or "کمترین" => "کمترین",
             "C" or "آخرین" => "آخرین",
-                    _ => string.Empty
+            _ => string.Empty
         };
 
         private bool TryGetComparisonValues(string symbol, int firstColumn, int secondColumn, int firstOffset, int secondOffset, FilterRunContext filterContext, out double left, out double right)
@@ -3429,6 +3429,11 @@ namespace Trade.It
                 FileName = url,
                 UseShellExecute = true
             });
+        }
+
+        private void distanceFilterGroup3_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

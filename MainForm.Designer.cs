@@ -530,34 +530,6 @@ namespace Trade.It
             clearFiltersButton3 = new Button();
             filterCountLabel3 = new Label();
             tabPageFilters4 = new TabPage();
-            aoFilterGroup4 = new GroupBox();
-            aoFilterEnabled4 = new CheckBox();
-            aoGreen4 = new CheckBox();
-            aoRed4 = new CheckBox();
-            aoAboveZero4 = new CheckBox();
-            aoBelowZero4 = new CheckBox();
-            filterApplyButton4 = new Button();
-            clearFiltersButton4 = new Button();
-            filterCountLabel4 = new Label();
-            macdFilterGroup4 = new GroupBox();
-            macdFilterEnabled4 = new CheckBox();
-            macdRising4 = new CheckBox();
-            macdFalling4 = new CheckBox();
-            macdAboveZero4 = new CheckBox();
-            macdBelowZero4 = new CheckBox();
-            ichimokuFilterGroup4 = new GroupBox();
-            ichimokuFilterEnabled4 = new CheckBox();
-            ichimokuPriceAboveCloud4 = new CheckBox();
-            ichimokuPriceInsideCloud4 = new CheckBox();
-            ichimokuPriceBelowCloud4 = new CheckBox();
-            ichimokuPriceAboveKijun4 = new CheckBox();
-            ichimokuPriceBelowKijun4 = new CheckBox();
-            ichimokuBullishCloud4 = new CheckBox();
-            ichimokuBearishCloud4 = new CheckBox();
-            ichimokuFutureBullishCloud4 = new CheckBox();
-            ichimokuFutureBearishCloud4 = new CheckBox();
-            ichimokuTenkanAboveKijun4 = new CheckBox();
-            ichimokuTenkanBelowKijun4 = new CheckBox();
             stochRsiFilterGroup4 = new GroupBox();
             stochRsiFilterEnabled4 = new CheckBox();
             stochRsiRsiPeriod4 = new TextBox();
@@ -573,6 +545,34 @@ namespace Trade.It
             stochRsiBearishCross4 = new CheckBox();
             stochRsiBullishCrossBelow20_4 = new CheckBox();
             stochRsiBearishCrossAbove80_4 = new CheckBox();
+            ichimokuFilterGroup4 = new GroupBox();
+            ichimokuFilterEnabled4 = new CheckBox();
+            ichimokuPriceAboveCloud4 = new CheckBox();
+            ichimokuPriceInsideCloud4 = new CheckBox();
+            ichimokuPriceBelowCloud4 = new CheckBox();
+            ichimokuPriceAboveKijun4 = new CheckBox();
+            ichimokuPriceBelowKijun4 = new CheckBox();
+            ichimokuBullishCloud4 = new CheckBox();
+            ichimokuBearishCloud4 = new CheckBox();
+            ichimokuFutureBullishCloud4 = new CheckBox();
+            ichimokuFutureBearishCloud4 = new CheckBox();
+            ichimokuTenkanAboveKijun4 = new CheckBox();
+            ichimokuTenkanBelowKijun4 = new CheckBox();
+            macdFilterGroup4 = new GroupBox();
+            macdFilterEnabled4 = new CheckBox();
+            macdRising4 = new CheckBox();
+            macdFalling4 = new CheckBox();
+            macdAboveZero4 = new CheckBox();
+            macdBelowZero4 = new CheckBox();
+            aoFilterGroup4 = new GroupBox();
+            aoFilterEnabled4 = new CheckBox();
+            aoGreen4 = new CheckBox();
+            aoRed4 = new CheckBox();
+            aoAboveZero4 = new CheckBox();
+            aoBelowZero4 = new CheckBox();
+            filterApplyButton4 = new Button();
+            clearFiltersButton4 = new Button();
+            filterCountLabel4 = new Label();
             marketsTabPage = new TabPage();
             marketCountLabel = new Label();
             marketClearButton = new Button();
@@ -648,15 +648,16 @@ namespace Trade.It
             comparison2Group2.SuspendLayout();
             comparison2Group1.SuspendLayout();
             tabPageFilters3.SuspendLayout();
-            tabPageFilters4.SuspendLayout();
-            aoFilterGroup4.SuspendLayout();
-            macdFilterGroup4.SuspendLayout();
-            ichimokuFilterGroup4.SuspendLayout();
             maFilterGroup3.SuspendLayout();
             rsiFilterGroup3.SuspendLayout();
             distanceFilterGroup3.SuspendLayout();
             volumePriceFilterGroup3.SuspendLayout();
             trendStrengthFilterGroup3.SuspendLayout();
+            tabPageFilters4.SuspendLayout();
+            stochRsiFilterGroup4.SuspendLayout();
+            ichimokuFilterGroup4.SuspendLayout();
+            macdFilterGroup4.SuspendLayout();
+            aoFilterGroup4.SuspendLayout();
             marketsTabPage.SuspendLayout();
             chartPanel.SuspendLayout();
             chartTabControl.SuspendLayout();
@@ -750,7 +751,7 @@ namespace Trade.It
             drawingShapesMenu.Items.AddRange(new ToolStripItem[] { rectangleShapeMenuItem, ellipseShapeMenuItem, triangleShapeMenuItem, bezierShapeMenuItem, questionMarkShapeMenuItem, exclamationMarkShapeMenuItem, longPositionShapeMenuItem, shortPositionShapeMenuItem, hollowArrowShapeMenuItem, pathShapeMenuItem });
             drawingShapesMenu.Name = "drawingShapesMenu";
             drawingShapesMenu.RightToLeft = RightToLeft.Yes;
-            drawingShapesMenu.Size = new Size(313, 336);
+            drawingShapesMenu.Size = new Size(313, 324);
             // 
             // rectangleShapeMenuItem
             // 
@@ -824,19 +825,18 @@ namespace Trade.It
             drawFibonacciButton.UseVisualStyleBackColor = true;
             // 
             // drawSdpButton
-            //
-            drawSdpButton.Text = "SDP";
-            drawSdpButton.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            // 
+            drawSdpButton.Font = new Font("Arial", 9F);
             drawSdpButton.ForeColor = Color.FromArgb(155, 80, 45);
-            drawSdpButton.TextAlign = ContentAlignment.MiddleCenter;
             drawSdpButton.Location = new Point(801, 46);
             drawSdpButton.Name = "drawSdpButton";
             drawSdpButton.RightToLeft = RightToLeft.Yes;
             drawSdpButton.Size = new Size(82, 34);
             drawSdpButton.TabIndex = 20;
+            drawSdpButton.Text = "SDP";
             chartToolsToolTip.SetToolTip(drawSdpButton, "رسم فیبوناچی سبک ICT (SDP)");
             drawSdpButton.UseVisualStyleBackColor = true;
-            //
+            // 
             // drawTextButton
             // 
             drawTextButton.Image = (Image)resources.GetObject("drawTextButton.Image");
@@ -986,103 +986,103 @@ namespace Trade.It
             // indicatorMaMenuItem
             // 
             indicatorMaMenuItem.Name = "indicatorMaMenuItem";
-            indicatorMaMenuItem.Size = new Size(272, 34);
+            indicatorMaMenuItem.Size = new Size(327, 34);
             indicatorMaMenuItem.Text = "MA";
             // 
             // indicatorEmaMenuItem
             // 
             indicatorEmaMenuItem.Name = "indicatorEmaMenuItem";
-            indicatorEmaMenuItem.Size = new Size(272, 34);
+            indicatorEmaMenuItem.Size = new Size(327, 34);
             indicatorEmaMenuItem.Text = "EMA";
             // 
             // indicatorIchimokuMenuItem
             // 
             indicatorIchimokuMenuItem.Name = "indicatorIchimokuMenuItem";
-            indicatorIchimokuMenuItem.Size = new Size(272, 34);
+            indicatorIchimokuMenuItem.Size = new Size(327, 34);
             indicatorIchimokuMenuItem.Text = "Ichimoku";
             // 
             // indicatorBollingerMenuItem
             // 
             indicatorBollingerMenuItem.Name = "indicatorBollingerMenuItem";
-            indicatorBollingerMenuItem.Size = new Size(272, 34);
+            indicatorBollingerMenuItem.Size = new Size(327, 34);
             indicatorBollingerMenuItem.Text = "بولینگر";
             // 
             // indicatorDonchianMenuItem
             // 
             indicatorDonchianMenuItem.Name = "indicatorDonchianMenuItem";
-            indicatorDonchianMenuItem.Size = new Size(272, 34);
+            indicatorDonchianMenuItem.Size = new Size(327, 34);
             indicatorDonchianMenuItem.Text = "دونچیان";
             // 
             // indicatorRsiMenuItem
             // 
             indicatorRsiMenuItem.Name = "indicatorRsiMenuItem";
-            indicatorRsiMenuItem.Size = new Size(272, 34);
+            indicatorRsiMenuItem.Size = new Size(327, 34);
             indicatorRsiMenuItem.Text = "RSI";
             // 
             // indicatorStochasticMenuItem
             // 
             indicatorStochasticMenuItem.Name = "indicatorStochasticMenuItem";
-            indicatorStochasticMenuItem.Size = new Size(272, 34);
+            indicatorStochasticMenuItem.Size = new Size(327, 34);
             indicatorStochasticMenuItem.Text = "Stochastic";
             // 
             // indicatorStochasticRsiMenuItem
             // 
             indicatorStochasticRsiMenuItem.Name = "indicatorStochasticRsiMenuItem";
-            indicatorStochasticRsiMenuItem.Size = new Size(272, 34);
+            indicatorStochasticRsiMenuItem.Size = new Size(327, 34);
             indicatorStochasticRsiMenuItem.Text = "Stochastic RSI";
             // 
             // indicatorMacdMenuItem
             // 
             indicatorMacdMenuItem.Name = "indicatorMacdMenuItem";
-            indicatorMacdMenuItem.Size = new Size(272, 34);
+            indicatorMacdMenuItem.Size = new Size(327, 34);
             indicatorMacdMenuItem.Text = "MACD";
             // 
             // indicatorAwesomeOscillatorMenuItem
             // 
             indicatorAwesomeOscillatorMenuItem.Name = "indicatorAwesomeOscillatorMenuItem";
-            indicatorAwesomeOscillatorMenuItem.Size = new Size(272, 34);
+            indicatorAwesomeOscillatorMenuItem.Size = new Size(327, 34);
             indicatorAwesomeOscillatorMenuItem.Text = "Awesome Oscillator";
             // 
             // indicatorOnFuMoradiMenuItem
             // 
             indicatorOnFuMoradiMenuItem.Name = "indicatorOnFuMoradiMenuItem";
-            indicatorOnFuMoradiMenuItem.Size = new Size(272, 34);
+            indicatorOnFuMoradiMenuItem.Size = new Size(327, 34);
             indicatorOnFuMoradiMenuItem.Text = "OnFuMoradi";
             // 
             // indicatorAtrMenuItem
             // 
             indicatorAtrMenuItem.Name = "indicatorAtrMenuItem";
-            indicatorAtrMenuItem.Size = new Size(272, 34);
+            indicatorAtrMenuItem.Size = new Size(327, 34);
             indicatorAtrMenuItem.Text = "ATR";
             // 
             // indicatorAdxMenuItem
             // 
             indicatorAdxMenuItem.Name = "indicatorAdxMenuItem";
-            indicatorAdxMenuItem.Size = new Size(272, 34);
+            indicatorAdxMenuItem.Size = new Size(327, 34);
             indicatorAdxMenuItem.Text = "ADX";
             // 
             // indicatorObvMenuItem
             // 
             indicatorObvMenuItem.Name = "indicatorObvMenuItem";
-            indicatorObvMenuItem.Size = new Size(272, 34);
+            indicatorObvMenuItem.Size = new Size(327, 34);
             indicatorObvMenuItem.Text = "OBV";
             // 
             // indicatorVwapMenuItem
             // 
             indicatorVwapMenuItem.Name = "indicatorVwapMenuItem";
-            indicatorVwapMenuItem.Size = new Size(272, 34);
+            indicatorVwapMenuItem.Size = new Size(327, 34);
             indicatorVwapMenuItem.Text = "VWAP";
             // 
             // indicatorClearMenuItem
             // 
             indicatorClearMenuItem.Name = "indicatorClearMenuItem";
-            indicatorClearMenuItem.Size = new Size(272, 34);
+            indicatorClearMenuItem.Size = new Size(327, 34);
             indicatorClearMenuItem.Text = "حذف اندیکاتورهای روی چارت";
             // 
             // indicatorClearLowerMenuItem
             // 
             indicatorClearLowerMenuItem.Name = "indicatorClearLowerMenuItem";
-            indicatorClearLowerMenuItem.Size = new Size(272, 34);
+            indicatorClearLowerMenuItem.Size = new Size(327, 34);
             indicatorClearLowerMenuItem.Text = "حذف اندیکاتورهای زیر چارت";
             // 
             // portfolioDefinitionMenuItem
@@ -1194,7 +1194,7 @@ namespace Trade.It
             // 
             stocksGridCountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             stocksGridCountLabel.AutoSize = true;
-            stocksGridCountLabel.Location = new Point(160, 667);
+            stocksGridCountLabel.Location = new Point(160, 675);
             stocksGridCountLabel.Name = "stocksGridCountLabel";
             stocksGridCountLabel.RightToLeft = RightToLeft.Yes;
             stocksGridCountLabel.Size = new Size(77, 25);
@@ -1347,34 +1347,37 @@ namespace Trade.It
             // 
             // rowColumn
             // 
+            rowColumn.Frozen = true;
             rowColumn.HeaderText = "ردیف";
             rowColumn.MinimumWidth = 8;
             rowColumn.Name = "rowColumn";
             rowColumn.ReadOnly = true;
-            rowColumn.Width = 87;
+            rowColumn.Width = 55;
             // 
             // symbolColumn
             // 
+            symbolColumn.Frozen = true;
             symbolColumn.HeaderText = "نماد";
             symbolColumn.MinimumWidth = 8;
             symbolColumn.Name = "symbolColumn";
             symbolColumn.ReadOnly = true;
-            symbolColumn.Width = 79;
+            symbolColumn.Width = 110;
             // 
             // lastTradeColumn
             // 
+            lastTradeColumn.Frozen = true;
             lastTradeColumn.HeaderText = "آخرین معامله";
             lastTradeColumn.MinimumWidth = 8;
             lastTradeColumn.Name = "lastTradeColumn";
             lastTradeColumn.ReadOnly = true;
-            lastTradeColumn.Width = 150;
+            lastTradeColumn.Width = 120;
             // 
             // selectColumn
             // 
-            selectColumn.HeaderText = "انتخاب";
+            selectColumn.HeaderText = "✓";
             selectColumn.MinimumWidth = 8;
             selectColumn.Name = "selectColumn";
-            selectColumn.Width = 68;
+            selectColumn.Width = 58;
             // 
             // volumeColumn
             // 
@@ -1385,11 +1388,12 @@ namespace Trade.It
             volumeColumn.Name = "volumeColumn";
             volumeColumn.ReadOnly = true;
             volumeColumn.Visible = false;
+            volumeColumn.Width = 120;
             // 
             // symbolSearchTextBox
             // 
             symbolSearchTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            symbolSearchTextBox.Location = new Point(11, 47);
+            symbolSearchTextBox.Location = new Point(11, 44);
             symbolSearchTextBox.Name = "symbolSearchTextBox";
             symbolSearchTextBox.PlaceholderText = "جستجو در نام نماد";
             symbolSearchTextBox.RightToLeft = RightToLeft.Yes;
@@ -1399,7 +1403,7 @@ namespace Trade.It
             // symbolSearchClearButton
             // 
             symbolSearchClearButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            symbolSearchClearButton.Location = new Point(301, 46);
+            symbolSearchClearButton.Location = new Point(301, 44);
             symbolSearchClearButton.Name = "symbolSearchClearButton";
             symbolSearchClearButton.Size = new Size(78, 33);
             symbolSearchClearButton.TabIndex = 6;
@@ -1446,7 +1450,7 @@ namespace Trade.It
             tabPage2.RightToLeft = RightToLeft.Yes;
             tabPage2.Size = new Size(387, 911);
             tabPage2.TabIndex = 1;
-            tabPage2.Text = "فیلترها";
+            tabPage2.Text = "فیلترها 1";
             // 
             // textBox2
             // 
@@ -2056,7 +2060,7 @@ namespace Trade.It
             tabPageFilters2.RightToLeft = RightToLeft.Yes;
             tabPageFilters2.Size = new Size(387, 911);
             tabPageFilters2.TabIndex = 2;
-            tabPageFilters2.Text = "فیلترها2";
+            tabPageFilters2.Text = "فیلترها 2";
             // 
             // filterCountLabel2
             // 
@@ -2071,9 +2075,9 @@ namespace Trade.It
             // clearFiltersButton2
             // 
             clearFiltersButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            clearFiltersButton2.Location = new Point(8, 868);
+            clearFiltersButton2.Location = new Point(106, 817);
             clearFiltersButton2.Name = "clearFiltersButton2";
-            clearFiltersButton2.Size = new Size(60, 36);
+            clearFiltersButton2.Size = new Size(71, 36);
             clearFiltersButton2.TabIndex = 9;
             clearFiltersButton2.Text = "پاک";
             clearFiltersButton2.UseVisualStyleBackColor = true;
@@ -2081,7 +2085,7 @@ namespace Trade.It
             // filterApplyButton2
             // 
             filterApplyButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            filterApplyButton2.Location = new Point(301, 868);
+            filterApplyButton2.Location = new Point(199, 817);
             filterApplyButton2.Name = "filterApplyButton2";
             filterApplyButton2.Size = new Size(78, 36);
             filterApplyButton2.TabIndex = 10;
@@ -2687,468 +2691,6 @@ namespace Trade.It
             tabPageFilters3.TabIndex = 4;
             tabPageFilters3.Text = "فیلترها 3";
             // 
-            // tabPageFilters4
-            // 
-            tabPageFilters4.AutoScroll = true;
-            tabPageFilters4.Controls.Add(stochRsiFilterGroup4);
-            tabPageFilters4.Controls.Add(ichimokuFilterGroup4);
-            tabPageFilters4.Controls.Add(macdFilterGroup4);
-            tabPageFilters4.Controls.Add(aoFilterGroup4);
-            tabPageFilters4.Controls.Add(filterApplyButton4);
-            tabPageFilters4.Controls.Add(clearFiltersButton4);
-            tabPageFilters4.Controls.Add(filterCountLabel4);
-            tabPageFilters4.Location = new Point(4, 34);
-            tabPageFilters4.Name = "tabPageFilters4";
-            tabPageFilters4.Padding = new Padding(8);
-            tabPageFilters4.RightToLeft = RightToLeft.Yes;
-            tabPageFilters4.Size = new Size(387, 911);
-            tabPageFilters4.TabIndex = 5;
-            tabPageFilters4.Text = "فیلتر چهار";
-            // 
-            // aoFilterEnabled4
-            aoFilterEnabled4.AutoSize = true;
-            aoFilterEnabled4.Location = new Point(265, 20);
-            aoFilterEnabled4.Name = "aoFilterEnabled4";
-            aoFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            aoFilterEnabled4.Size = new Size(75, 29);
-            aoFilterEnabled4.TabIndex = 99;
-            aoFilterEnabled4.Text = "فعال";
-            aoFilterEnabled4.UseVisualStyleBackColor = true;
-            // aoFilterGroup4
-            // 
-            aoFilterGroup4.Controls.Add(aoFilterEnabled4);
-            aoFilterGroup4.Controls.Add(aoGreen4);
-            aoFilterGroup4.Controls.Add(aoRed4);
-            aoFilterGroup4.Controls.Add(aoAboveZero4);
-            aoFilterGroup4.Controls.Add(aoBelowZero4);
-            aoFilterGroup4.Location = new Point(8, 8);
-            aoFilterGroup4.Name = "aoFilterGroup4";
-            aoFilterGroup4.RightToLeft = RightToLeft.Yes;
-            aoFilterGroup4.Size = new Size(365, 206);
-            aoFilterGroup4.TabIndex = 0;
-            aoFilterGroup4.TabStop = false;
-            aoFilterGroup4.Text = "Awesome Oscillator (AO)";
-            // 
-            // aoGreen4
-            // 
-            aoGreen4.AutoSize = true;
-            aoGreen4.Location = new Point(170, 58);
-            aoGreen4.Name = "aoGreen4";
-            aoGreen4.RightToLeft = RightToLeft.Yes;
-            aoGreen4.Size = new Size(180, 29);
-            aoGreen4.TabIndex = 0;
-            aoGreen4.Text = "میله اندیکاتور سبز باشد";
-            aoGreen4.UseVisualStyleBackColor = true;
-            // 
-            // aoRed4
-            // 
-            aoRed4.AutoSize = true;
-            aoRed4.Location = new Point(170, 90);
-            aoRed4.Name = "aoRed4";
-            aoRed4.RightToLeft = RightToLeft.Yes;
-            aoRed4.Size = new Size(180, 29);
-            aoRed4.TabIndex = 1;
-            aoRed4.Text = "میله اندیکاتور قرمز باشد";
-            aoRed4.UseVisualStyleBackColor = true;
-            // 
-            // aoAboveZero4
-            // 
-            aoAboveZero4.AutoSize = true;
-            aoAboveZero4.Location = new Point(120, 122);
-            aoAboveZero4.Name = "aoAboveZero4";
-            aoAboveZero4.RightToLeft = RightToLeft.Yes;
-            aoAboveZero4.Size = new Size(230, 29);
-            aoAboveZero4.TabIndex = 2;
-            aoAboveZero4.Text = "مقدار اندیکاتور بالای صفر باشد";
-            aoAboveZero4.UseVisualStyleBackColor = true;
-            // 
-            // aoBelowZero4
-            // 
-            aoBelowZero4.AutoSize = true;
-            aoBelowZero4.Location = new Point(120, 154);
-            aoBelowZero4.Name = "aoBelowZero4";
-            aoBelowZero4.RightToLeft = RightToLeft.Yes;
-            aoBelowZero4.Size = new Size(230, 29);
-            aoBelowZero4.TabIndex = 3;
-            aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
-            aoBelowZero4.UseVisualStyleBackColor = true;
-            // 
-            // macdFilterEnabled4
-            macdFilterEnabled4.AutoSize = true;
-            macdFilterEnabled4.Location = new Point(265, 20);
-            macdFilterEnabled4.Name = "macdFilterEnabled4";
-            macdFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            macdFilterEnabled4.Size = new Size(75, 29);
-            macdFilterEnabled4.TabIndex = 99;
-            macdFilterEnabled4.Text = "فعال";
-            macdFilterEnabled4.UseVisualStyleBackColor = true;
-            // macdFilterGroup4
-            // 
-            macdFilterGroup4.Controls.Add(macdFilterEnabled4);
-            macdFilterGroup4.Controls.Add(macdRising4);
-            macdFilterGroup4.Controls.Add(macdFalling4);
-            macdFilterGroup4.Controls.Add(macdAboveZero4);
-            macdFilterGroup4.Controls.Add(macdBelowZero4);
-            macdFilterGroup4.Location = new Point(8, 222);
-            macdFilterGroup4.Name = "macdFilterGroup4";
-            macdFilterGroup4.RightToLeft = RightToLeft.Yes;
-            macdFilterGroup4.Size = new Size(365, 206);
-            macdFilterGroup4.TabIndex = 1;
-            macdFilterGroup4.TabStop = false;
-            macdFilterGroup4.Text = "MACD (12, 26, 9)";
-            // 
-            // macdRising4
-            // 
-            macdRising4.AutoSize = true;
-            macdRising4.Location = new Point(145, 58);
-            macdRising4.Name = "macdRising4";
-            macdRising4.RightToLeft = RightToLeft.Yes;
-            macdRising4.Size = new Size(205, 29);
-            macdRising4.TabIndex = 0;
-            macdRising4.Text = "آخرین میله صعودی باشد";
-            macdRising4.UseVisualStyleBackColor = true;
-            // 
-            // macdFalling4
-            // 
-            macdFalling4.AutoSize = true;
-            macdFalling4.Location = new Point(145, 90);
-            macdFalling4.Name = "macdFalling4";
-            macdFalling4.RightToLeft = RightToLeft.Yes;
-            macdFalling4.Size = new Size(205, 29);
-            macdFalling4.TabIndex = 1;
-            macdFalling4.Text = "آخرین میله نزولی باشد";
-            macdFalling4.UseVisualStyleBackColor = true;
-            // 
-            // macdAboveZero4
-            // 
-            macdAboveZero4.AutoSize = true;
-            macdAboveZero4.Location = new Point(100, 122);
-            macdAboveZero4.Name = "macdAboveZero4";
-            macdAboveZero4.RightToLeft = RightToLeft.Yes;
-            macdAboveZero4.Size = new Size(250, 29);
-            macdAboveZero4.TabIndex = 2;
-            macdAboveZero4.Text = "میله‌ها بالای خط صفر باشند";
-            macdAboveZero4.UseVisualStyleBackColor = true;
-            // 
-            // macdBelowZero4
-            // 
-            macdBelowZero4.AutoSize = true;
-            macdBelowZero4.Location = new Point(100, 154);
-            macdBelowZero4.Name = "macdBelowZero4";
-            macdBelowZero4.RightToLeft = RightToLeft.Yes;
-            macdBelowZero4.Size = new Size(250, 29);
-            macdBelowZero4.TabIndex = 3;
-            macdBelowZero4.Text = "میله‌ها پایین خط صفر باشند";
-            macdBelowZero4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuFilterEnabled4
-            ichimokuFilterEnabled4.AutoSize = true;
-            ichimokuFilterEnabled4.Location = new Point(265, 20);
-            ichimokuFilterEnabled4.Name = "ichimokuFilterEnabled4";
-            ichimokuFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterEnabled4.Size = new Size(75, 29);
-            ichimokuFilterEnabled4.TabIndex = 99;
-            ichimokuFilterEnabled4.Text = "فعال";
-            ichimokuFilterEnabled4.UseVisualStyleBackColor = true;
-            // ichimokuFilterGroup4
-            // 
-            ichimokuFilterGroup4.Controls.Add(ichimokuFilterEnabled4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuPriceInsideCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveKijun4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowKijun4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuBullishCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuBearishCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBullishCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBearishCloud4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuTenkanAboveKijun4);
-            ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
-            ichimokuFilterGroup4.Location = new Point(8, 436);
-            ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
-            ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterGroup4.Size = new Size(365, 402);
-            ichimokuFilterGroup4.TabIndex = 2;
-            ichimokuFilterGroup4.TabStop = false;
-            ichimokuFilterGroup4.Text = "Ichimoku Kinko Hyo";
-            // 
-            // ichimokuPriceAboveCloud4
-            // 
-            ichimokuPriceAboveCloud4.AutoSize = true;
-            ichimokuPriceAboveCloud4.Location = new Point(25, 55);
-            ichimokuPriceAboveCloud4.Name = "ichimokuPriceAboveCloud4";
-            ichimokuPriceAboveCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceAboveCloud4.Size = new Size(320, 29);
-            ichimokuPriceAboveCloud4.TabIndex = 0;
-            ichimokuPriceAboveCloud4.Text = "قیمت بالای ابر باشد";
-            ichimokuPriceAboveCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuPriceInsideCloud4
-            // 
-            ichimokuPriceInsideCloud4.AutoSize = true;
-            ichimokuPriceInsideCloud4.Location = new Point(25, 86);
-            ichimokuPriceInsideCloud4.Name = "ichimokuPriceInsideCloud4";
-            ichimokuPriceInsideCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceInsideCloud4.Size = new Size(320, 29);
-            ichimokuPriceInsideCloud4.TabIndex = 1;
-            ichimokuPriceInsideCloud4.Text = "قیمت داخل ابر باشد";
-            ichimokuPriceInsideCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuPriceBelowCloud4
-            // 
-            ichimokuPriceBelowCloud4.AutoSize = true;
-            ichimokuPriceBelowCloud4.Location = new Point(25, 117);
-            ichimokuPriceBelowCloud4.Name = "ichimokuPriceBelowCloud4";
-            ichimokuPriceBelowCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceBelowCloud4.Size = new Size(320, 29);
-            ichimokuPriceBelowCloud4.TabIndex = 2;
-            ichimokuPriceBelowCloud4.Text = "قیمت زیر ابر باشد";
-            ichimokuPriceBelowCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuPriceAboveKijun4
-            // 
-            ichimokuPriceAboveKijun4.AutoSize = true;
-            ichimokuPriceAboveKijun4.Location = new Point(25, 148);
-            ichimokuPriceAboveKijun4.Name = "ichimokuPriceAboveKijun4";
-            ichimokuPriceAboveKijun4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceAboveKijun4.Size = new Size(320, 29);
-            ichimokuPriceAboveKijun4.TabIndex = 3;
-            ichimokuPriceAboveKijun4.Text = "قیمت بالای کیجون‌سن باشد";
-            ichimokuPriceAboveKijun4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuPriceBelowKijun4
-            // 
-            ichimokuPriceBelowKijun4.AutoSize = true;
-            ichimokuPriceBelowKijun4.Location = new Point(25, 179);
-            ichimokuPriceBelowKijun4.Name = "ichimokuPriceBelowKijun4";
-            ichimokuPriceBelowKijun4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceBelowKijun4.Size = new Size(320, 29);
-            ichimokuPriceBelowKijun4.TabIndex = 4;
-            ichimokuPriceBelowKijun4.Text = "قیمت پایین کیجون‌سن باشد";
-            ichimokuPriceBelowKijun4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuBullishCloud4
-            // 
-            ichimokuBullishCloud4.AutoSize = true;
-            ichimokuBullishCloud4.Location = new Point(25, 210);
-            ichimokuBullishCloud4.Name = "ichimokuBullishCloud4";
-            ichimokuBullishCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuBullishCloud4.Size = new Size(320, 29);
-            ichimokuBullishCloud4.TabIndex = 5;
-            ichimokuBullishCloud4.Text = "ابر فعلی صعودی باشد (سنکو A بالاتر از B)";
-            ichimokuBullishCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuBearishCloud4
-            // 
-            ichimokuBearishCloud4.AutoSize = true;
-            ichimokuBearishCloud4.Location = new Point(25, 241);
-            ichimokuBearishCloud4.Name = "ichimokuBearishCloud4";
-            ichimokuBearishCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuBearishCloud4.Size = new Size(320, 29);
-            ichimokuBearishCloud4.TabIndex = 6;
-            ichimokuBearishCloud4.Text = "ابر فعلی نزولی باشد (سنکو A پایین‌تر از B)";
-            ichimokuBearishCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuFutureBullishCloud4
-            // 
-            ichimokuFutureBullishCloud4.AutoSize = true;
-            ichimokuFutureBullishCloud4.Location = new Point(25, 272);
-            ichimokuFutureBullishCloud4.Name = "ichimokuFutureBullishCloud4";
-            ichimokuFutureBullishCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuFutureBullishCloud4.Size = new Size(320, 29);
-            ichimokuFutureBullishCloud4.TabIndex = 7;
-            ichimokuFutureBullishCloud4.Text = "ابر آینده صعودی باشد (سنکو A بالاتر از B)";
-            ichimokuFutureBullishCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuFutureBearishCloud4
-            // 
-            ichimokuFutureBearishCloud4.AutoSize = true;
-            ichimokuFutureBearishCloud4.Location = new Point(25, 303);
-            ichimokuFutureBearishCloud4.Name = "ichimokuFutureBearishCloud4";
-            ichimokuFutureBearishCloud4.RightToLeft = RightToLeft.Yes;
-            ichimokuFutureBearishCloud4.Size = new Size(320, 29);
-            ichimokuFutureBearishCloud4.TabIndex = 8;
-            ichimokuFutureBearishCloud4.Text = "ابر آینده نزولی باشد (سنکو A پایین‌تر از B)";
-            ichimokuFutureBearishCloud4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuTenkanAboveKijun4
-            // 
-            ichimokuTenkanAboveKijun4.AutoSize = true;
-            ichimokuTenkanAboveKijun4.Location = new Point(25, 334);
-            ichimokuTenkanAboveKijun4.Name = "ichimokuTenkanAboveKijun4";
-            ichimokuTenkanAboveKijun4.RightToLeft = RightToLeft.Yes;
-            ichimokuTenkanAboveKijun4.Size = new Size(320, 29);
-            ichimokuTenkanAboveKijun4.TabIndex = 9;
-            ichimokuTenkanAboveKijun4.Text = "تنکان‌سن بالای کیجون‌سن باشد";
-            ichimokuTenkanAboveKijun4.UseVisualStyleBackColor = true;
-            // 
-            // ichimokuTenkanBelowKijun4
-            // 
-            ichimokuTenkanBelowKijun4.AutoSize = true;
-            ichimokuTenkanBelowKijun4.Location = new Point(25, 365);
-            ichimokuTenkanBelowKijun4.Name = "ichimokuTenkanBelowKijun4";
-            ichimokuTenkanBelowKijun4.RightToLeft = RightToLeft.Yes;
-            ichimokuTenkanBelowKijun4.Size = new Size(320, 29);
-            ichimokuTenkanBelowKijun4.TabIndex = 10;
-            ichimokuTenkanBelowKijun4.Text = "تنکان‌سن پایین کیجون‌سن باشد";
-            ichimokuTenkanBelowKijun4.UseVisualStyleBackColor = true;
-            // 
-            // stochRsiFilterGroup4
-            stochRsiFilterGroup4.Controls.Add(stochRsiFilterEnabled4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiRsiPeriod4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiStochPeriod4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiKSmoothing4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiDSmoothing4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiAbove80_4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBelow20_4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBetween20And80_4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiKAboveD4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiKBelowD4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBullishCross4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBearishCross4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBullishCrossBelow20_4);
-            stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
-            stochRsiFilterGroup4.Location = new Point(8, 848);
-            stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
-            stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
-            stochRsiFilterGroup4.Size = new Size(365, 510);
-            stochRsiFilterGroup4.TabIndex = 3;
-            stochRsiFilterGroup4.TabStop = false;
-            stochRsiFilterGroup4.Text = "Stochastic RSI";
-            // stochRsiFilterEnabled4
-            stochRsiFilterEnabled4.AutoSize = true;
-            stochRsiFilterEnabled4.Location = new Point(265, 20);
-            stochRsiFilterEnabled4.Name = "stochRsiFilterEnabled4";
-            stochRsiFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            stochRsiFilterEnabled4.Size = new Size(75, 29);
-            stochRsiFilterEnabled4.TabIndex = 99;
-            stochRsiFilterEnabled4.Text = "فعال";
-            stochRsiFilterEnabled4.UseVisualStyleBackColor = true;
-            stochRsiRsiPeriod4.Location = new Point(285, 65);
-            stochRsiRsiPeriod4.Name = "stochRsiRsiPeriod4";
-            stochRsiRsiPeriod4.Size = new Size(55, 31);
-            stochRsiRsiPeriod4.Text = "13";
-            stochRsiRsiPeriod4.TextAlign = HorizontalAlignment.Center;
-            stochRsiStochPeriod4.Location = new Point(205, 65);
-            stochRsiStochPeriod4.Name = "stochRsiStochPeriod4";
-            stochRsiStochPeriod4.Size = new Size(55, 31);
-            stochRsiStochPeriod4.Text = "8";
-            stochRsiStochPeriod4.TextAlign = HorizontalAlignment.Center;
-            stochRsiKSmoothing4.Location = new Point(125, 65);
-            stochRsiKSmoothing4.Name = "stochRsiKSmoothing4";
-            stochRsiKSmoothing4.Size = new Size(55, 31);
-            stochRsiKSmoothing4.Text = "5";
-            stochRsiKSmoothing4.TextAlign = HorizontalAlignment.Center;
-            stochRsiDSmoothing4.Location = new Point(45, 65);
-            stochRsiDSmoothing4.Name = "stochRsiDSmoothing4";
-            stochRsiDSmoothing4.Size = new Size(55, 31);
-            stochRsiDSmoothing4.Text = "3";
-            stochRsiDSmoothing4.TextAlign = HorizontalAlignment.Center;
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(285, 97), Text = "RSI" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(205, 97), Text = "Stoch" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(125, 97), Text = "%K" });
-            stochRsiFilterGroup4.Controls.Add(new Label { AutoSize = true, Location = new Point(45, 97), Text = "%D" });
-            stochRsiAbove80_4.AutoSize = true;
-            stochRsiAbove80_4.Location = new Point(25, 135);
-            stochRsiAbove80_4.Name = "stochRsiAbove80_4";
-            stochRsiAbove80_4.RightToLeft = RightToLeft.Yes;
-            stochRsiAbove80_4.Size = new Size(330, 29);
-            stochRsiAbove80_4.TabIndex = 0;
-            stochRsiAbove80_4.Text = "Stoch RSI بالای 80 باشد";
-            stochRsiAbove80_4.UseVisualStyleBackColor = true;
-            stochRsiBelow20_4.AutoSize = true;
-            stochRsiBelow20_4.Location = new Point(25, 166);
-            stochRsiBelow20_4.Name = "stochRsiBelow20_4";
-            stochRsiBelow20_4.RightToLeft = RightToLeft.Yes;
-            stochRsiBelow20_4.Size = new Size(330, 29);
-            stochRsiBelow20_4.TabIndex = 1;
-            stochRsiBelow20_4.Text = "Stoch RSI پایین 20 باشد";
-            stochRsiBelow20_4.UseVisualStyleBackColor = true;
-            stochRsiBetween20And80_4.AutoSize = true;
-            stochRsiBetween20And80_4.Location = new Point(25, 197);
-            stochRsiBetween20And80_4.Name = "stochRsiBetween20And80_4";
-            stochRsiBetween20And80_4.RightToLeft = RightToLeft.Yes;
-            stochRsiBetween20And80_4.Size = new Size(330, 29);
-            stochRsiBetween20And80_4.TabIndex = 2;
-            stochRsiBetween20And80_4.Text = "Stoch RSI بین 20 و 80 باشد";
-            stochRsiBetween20And80_4.UseVisualStyleBackColor = true;
-            stochRsiKAboveD4.AutoSize = true;
-            stochRsiKAboveD4.Location = new Point(25, 228);
-            stochRsiKAboveD4.Name = "stochRsiKAboveD4";
-            stochRsiKAboveD4.RightToLeft = RightToLeft.Yes;
-            stochRsiKAboveD4.Size = new Size(330, 29);
-            stochRsiKAboveD4.TabIndex = 3;
-            stochRsiKAboveD4.Text = "خط K بالای خط D باشد";
-            stochRsiKAboveD4.UseVisualStyleBackColor = true;
-            stochRsiKBelowD4.AutoSize = true;
-            stochRsiKBelowD4.Location = new Point(25, 259);
-            stochRsiKBelowD4.Name = "stochRsiKBelowD4";
-            stochRsiKBelowD4.RightToLeft = RightToLeft.Yes;
-            stochRsiKBelowD4.Size = new Size(330, 29);
-            stochRsiKBelowD4.TabIndex = 4;
-            stochRsiKBelowD4.Text = "خط K پایین خط D باشد";
-            stochRsiKBelowD4.UseVisualStyleBackColor = true;
-            stochRsiBullishCross4.AutoSize = true;
-            stochRsiBullishCross4.Location = new Point(25, 290);
-            stochRsiBullishCross4.Name = "stochRsiBullishCross4";
-            stochRsiBullishCross4.RightToLeft = RightToLeft.Yes;
-            stochRsiBullishCross4.Size = new Size(330, 29);
-            stochRsiBullishCross4.TabIndex = 5;
-            stochRsiBullishCross4.Text = "تقاطع صعودی K و D در آخرین کندل";
-            stochRsiBullishCross4.UseVisualStyleBackColor = true;
-            stochRsiBearishCross4.AutoSize = true;
-            stochRsiBearishCross4.Location = new Point(25, 321);
-            stochRsiBearishCross4.Name = "stochRsiBearishCross4";
-            stochRsiBearishCross4.RightToLeft = RightToLeft.Yes;
-            stochRsiBearishCross4.Size = new Size(330, 29);
-            stochRsiBearishCross4.TabIndex = 6;
-            stochRsiBearishCross4.Text = "تقاطع نزولی K و D در آخرین کندل";
-            stochRsiBearishCross4.UseVisualStyleBackColor = true;
-            stochRsiBullishCrossBelow20_4.AutoSize = true;
-            stochRsiBullishCrossBelow20_4.Location = new Point(25, 352);
-            stochRsiBullishCrossBelow20_4.Name = "stochRsiBullishCrossBelow20_4";
-            stochRsiBullishCrossBelow20_4.RightToLeft = RightToLeft.Yes;
-            stochRsiBullishCrossBelow20_4.Size = new Size(330, 29);
-            stochRsiBullishCrossBelow20_4.TabIndex = 7;
-            stochRsiBullishCrossBelow20_4.Text = "تقاطع صعودی در محدوده زیر 20";
-            stochRsiBullishCrossBelow20_4.UseVisualStyleBackColor = true;
-            stochRsiBearishCrossAbove80_4.AutoSize = true;
-            stochRsiBearishCrossAbove80_4.Location = new Point(25, 383);
-            stochRsiBearishCrossAbove80_4.Name = "stochRsiBearishCrossAbove80_4";
-            stochRsiBearishCrossAbove80_4.RightToLeft = RightToLeft.Yes;
-            stochRsiBearishCrossAbove80_4.Size = new Size(330, 29);
-            stochRsiBearishCrossAbove80_4.TabIndex = 8;
-            stochRsiBearishCrossAbove80_4.Text = "تقاطع نزولی در محدوده بالای 80";
-            stochRsiBearishCrossAbove80_4.UseVisualStyleBackColor = true;
-            // filterCountLabel4
-            filterCountLabel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            filterCountLabel4.Location = new Point(8, 1410);
-            filterCountLabel4.Name = "filterCountLabel4";
-            filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(350, 25);
-            filterCountLabel4.TabIndex = 2;
-            filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
-            filterCountLabel4.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // filterApplyButton4
-            // 
-            filterApplyButton4.Location = new Point(250, 1365);
-            filterApplyButton4.Name = "filterApplyButton4";
-            filterApplyButton4.Size = new Size(108, 36);
-            filterApplyButton4.TabIndex = 1;
-            filterApplyButton4.Text = "تایید";
-            filterApplyButton4.UseVisualStyleBackColor = true;
-            // 
-            // clearFiltersButton4
-            // 
-            clearFiltersButton4.Location = new Point(132, 1365);
-            clearFiltersButton4.Name = "clearFiltersButton4";
-            clearFiltersButton4.Size = new Size(108, 36);
-            clearFiltersButton4.TabIndex = 2;
-            clearFiltersButton4.Text = "پاک کردن";
-            clearFiltersButton4.UseVisualStyleBackColor = true;
-            // 
-            // 
             // maFilterGroup3
             // 
             maFilterGroup3.Controls.Add(maFilterEnabled3);
@@ -3169,7 +2711,7 @@ namespace Trade.It
             // maFilterEnabled3
             // 
             maFilterEnabled3.AutoSize = true;
-            maFilterEnabled3.Location = new Point(265, 20);
+            maFilterEnabled3.Location = new Point(270, 30);
             maFilterEnabled3.Name = "maFilterEnabled3";
             maFilterEnabled3.RightToLeft = RightToLeft.Yes;
             maFilterEnabled3.Size = new Size(75, 29);
@@ -3203,7 +2745,6 @@ namespace Trade.It
             maFilterPeriod1_3.Name = "maFilterPeriod1_3";
             maFilterPeriod1_3.Size = new Size(82, 31);
             maFilterPeriod1_3.TabIndex = 0;
-            maFilterPeriod1_3.Text = "";
             maFilterPeriod1_3.TextAlign = HorizontalAlignment.Center;
             // 
             // maFilterPeriod2_3
@@ -3213,7 +2754,6 @@ namespace Trade.It
             maFilterPeriod2_3.Name = "maFilterPeriod2_3";
             maFilterPeriod2_3.Size = new Size(82, 31);
             maFilterPeriod2_3.TabIndex = 0;
-            maFilterPeriod2_3.Text = "";
             maFilterPeriod2_3.TextAlign = HorizontalAlignment.Center;
             // 
             // maFilterMode3
@@ -3262,7 +2802,7 @@ namespace Trade.It
             // rsiFilterEnabled3
             // 
             rsiFilterEnabled3.AutoSize = true;
-            rsiFilterEnabled3.Location = new Point(265, 20);
+            rsiFilterEnabled3.Location = new Point(270, 30);
             rsiFilterEnabled3.Name = "rsiFilterEnabled3";
             rsiFilterEnabled3.RightToLeft = RightToLeft.Yes;
             rsiFilterEnabled3.Size = new Size(75, 29);
@@ -3273,7 +2813,7 @@ namespace Trade.It
             // 
             // rsiPeriodLabel3
             // 
-            rsiPeriodLabel3.Location = new Point(12, 39);
+            rsiPeriodLabel3.Location = new Point(12, 46);
             rsiPeriodLabel3.Name = "rsiPeriodLabel3";
             rsiPeriodLabel3.Size = new Size(65, 24);
             rsiPeriodLabel3.TabIndex = 0;
@@ -3282,7 +2822,7 @@ namespace Trade.It
             // 
             // rsiConditionLabel3
             // 
-            rsiConditionLabel3.Location = new Point(92, 39);
+            rsiConditionLabel3.Location = new Point(92, 46);
             rsiConditionLabel3.Name = "rsiConditionLabel3";
             rsiConditionLabel3.Size = new Size(112, 24);
             rsiConditionLabel3.TabIndex = 0;
@@ -3291,18 +2831,18 @@ namespace Trade.It
             // 
             // rsiMinimumLabel3
             // 
-            rsiMinimumLabel3.Location = new Point(218, 94);
+            rsiMinimumLabel3.Location = new Point(212, 110);
             rsiMinimumLabel3.Name = "rsiMinimumLabel3";
-            rsiMinimumLabel3.Size = new Size(55, 24);
+            rsiMinimumLabel3.Size = new Size(66, 32);
             rsiMinimumLabel3.TabIndex = 0;
             rsiMinimumLabel3.Text = "حداقل";
             rsiMinimumLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // rsiMaximumLabel3
             // 
-            rsiMaximumLabel3.Location = new Point(290, 94);
+            rsiMaximumLabel3.Location = new Point(290, 108);
             rsiMaximumLabel3.Name = "rsiMaximumLabel3";
-            rsiMaximumLabel3.Size = new Size(55, 24);
+            rsiMaximumLabel3.Size = new Size(64, 35);
             rsiMaximumLabel3.TabIndex = 0;
             rsiMaximumLabel3.Text = "حداکثر";
             rsiMaximumLabel3.TextAlign = ContentAlignment.MiddleRight;
@@ -3310,7 +2850,7 @@ namespace Trade.It
             // rsiPeriod3
             // 
             rsiPeriod3.Enabled = false;
-            rsiPeriod3.Location = new Point(12, 66);
+            rsiPeriod3.Location = new Point(12, 73);
             rsiPeriod3.Name = "rsiPeriod3";
             rsiPeriod3.Size = new Size(65, 31);
             rsiPeriod3.TabIndex = 0;
@@ -3323,7 +2863,7 @@ namespace Trade.It
             rsiOperator3.Enabled = false;
             rsiOperator3.FormattingEnabled = true;
             rsiOperator3.Items.AddRange(new object[] { "بین", "کمتر از", "بیشتر از" });
-            rsiOperator3.Location = new Point(92, 66);
+            rsiOperator3.Location = new Point(92, 73);
             rsiOperator3.Name = "rsiOperator3";
             rsiOperator3.RightToLeft = RightToLeft.Yes;
             rsiOperator3.Size = new Size(112, 33);
@@ -3332,7 +2872,7 @@ namespace Trade.It
             // rsiMinimum3
             // 
             rsiMinimum3.Enabled = false;
-            rsiMinimum3.Location = new Point(218, 66);
+            rsiMinimum3.Location = new Point(218, 73);
             rsiMinimum3.Name = "rsiMinimum3";
             rsiMinimum3.Size = new Size(55, 31);
             rsiMinimum3.TabIndex = 0;
@@ -3342,7 +2882,7 @@ namespace Trade.It
             // rsiMaximum3
             // 
             rsiMaximum3.Enabled = false;
-            rsiMaximum3.Location = new Point(290, 66);
+            rsiMaximum3.Location = new Point(290, 73);
             rsiMaximum3.Name = "rsiMaximum3";
             rsiMaximum3.Size = new Size(55, 31);
             rsiMaximum3.TabIndex = 0;
@@ -3363,15 +2903,16 @@ namespace Trade.It
             distanceFilterGroup3.Location = new Point(8, 369);
             distanceFilterGroup3.Name = "distanceFilterGroup3";
             distanceFilterGroup3.RightToLeft = RightToLeft.Yes;
-            distanceFilterGroup3.Size = new Size(365, 175);
+            distanceFilterGroup3.Size = new Size(365, 187);
             distanceFilterGroup3.TabIndex = 2;
             distanceFilterGroup3.TabStop = false;
             distanceFilterGroup3.Text = "فاصله قیمت از سقف و کف اخیر";
+            distanceFilterGroup3.Enter += distanceFilterGroup3_Enter;
             // 
             // distanceFilterEnabled3
             // 
             distanceFilterEnabled3.AutoSize = true;
-            distanceFilterEnabled3.Location = new Point(265, 20);
+            distanceFilterEnabled3.Location = new Point(270, 30);
             distanceFilterEnabled3.Name = "distanceFilterEnabled3";
             distanceFilterEnabled3.RightToLeft = RightToLeft.Yes;
             distanceFilterEnabled3.Size = new Size(75, 29);
@@ -3382,36 +2923,36 @@ namespace Trade.It
             // 
             // distanceHighPeriodLabel3
             // 
-            distanceHighPeriodLabel3.Location = new Point(12, 25);
+            distanceHighPeriodLabel3.Location = new Point(21, 54);
             distanceHighPeriodLabel3.Name = "distanceHighPeriodLabel3";
-            distanceHighPeriodLabel3.Size = new Size(150, 24);
+            distanceHighPeriodLabel3.Size = new Size(101, 24);
             distanceHighPeriodLabel3.TabIndex = 0;
             distanceHighPeriodLabel3.Text = "دوره سقف";
             distanceHighPeriodLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // distanceHighMaxLabel3
             // 
-            distanceHighMaxLabel3.Location = new Point(190, 25);
+            distanceHighMaxLabel3.Location = new Point(142, 54);
             distanceHighMaxLabel3.Name = "distanceHighMaxLabel3";
-            distanceHighMaxLabel3.Size = new Size(155, 24);
+            distanceHighMaxLabel3.Size = new Size(206, 33);
             distanceHighMaxLabel3.TabIndex = 0;
             distanceHighMaxLabel3.Text = "حداقل فاصله از سقف ٪";
             distanceHighMaxLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // distanceLowPeriodLabel3
             // 
-            distanceLowPeriodLabel3.Location = new Point(12, 90);
+            distanceLowPeriodLabel3.Location = new Point(18, 118);
             distanceLowPeriodLabel3.Name = "distanceLowPeriodLabel3";
-            distanceLowPeriodLabel3.Size = new Size(150, 24);
+            distanceLowPeriodLabel3.Size = new Size(82, 24);
             distanceLowPeriodLabel3.TabIndex = 0;
             distanceLowPeriodLabel3.Text = "دوره کف";
             distanceLowPeriodLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // distanceLowMinLabel3
             // 
-            distanceLowMinLabel3.Location = new Point(190, 90);
+            distanceLowMinLabel3.Location = new Point(145, 118);
             distanceLowMinLabel3.Name = "distanceLowMinLabel3";
-            distanceLowMinLabel3.Size = new Size(155, 24);
+            distanceLowMinLabel3.Size = new Size(205, 24);
             distanceLowMinLabel3.TabIndex = 0;
             distanceLowMinLabel3.Text = "حداکثر فاصله از کف ٪";
             distanceLowMinLabel3.TextAlign = ContentAlignment.MiddleRight;
@@ -3419,7 +2960,7 @@ namespace Trade.It
             // distanceHighPeriod3
             // 
             distanceHighPeriod3.Enabled = false;
-            distanceHighPeriod3.Location = new Point(12, 58);
+            distanceHighPeriod3.Location = new Point(21, 87);
             distanceHighPeriod3.Name = "distanceHighPeriod3";
             distanceHighPeriod3.Size = new Size(82, 31);
             distanceHighPeriod3.TabIndex = 0;
@@ -3429,7 +2970,7 @@ namespace Trade.It
             // distanceHighMax3
             // 
             distanceHighMax3.Enabled = false;
-            distanceHighMax3.Location = new Point(190, 58);
+            distanceHighMax3.Location = new Point(199, 87);
             distanceHighMax3.Name = "distanceHighMax3";
             distanceHighMax3.Size = new Size(82, 31);
             distanceHighMax3.TabIndex = 0;
@@ -3439,7 +2980,7 @@ namespace Trade.It
             // distanceLowPeriod3
             // 
             distanceLowPeriod3.Enabled = false;
-            distanceLowPeriod3.Location = new Point(12, 119);
+            distanceLowPeriod3.Location = new Point(18, 147);
             distanceLowPeriod3.Name = "distanceLowPeriod3";
             distanceLowPeriod3.Size = new Size(82, 31);
             distanceLowPeriod3.TabIndex = 0;
@@ -3449,7 +2990,7 @@ namespace Trade.It
             // distanceLowMin3
             // 
             distanceLowMin3.Enabled = false;
-            distanceLowMin3.Location = new Point(190, 119);
+            distanceLowMin3.Location = new Point(196, 147);
             distanceLowMin3.Name = "distanceLowMin3";
             distanceLowMin3.Size = new Size(82, 31);
             distanceLowMin3.TabIndex = 0;
@@ -3476,7 +3017,7 @@ namespace Trade.It
             // volumePriceFilterEnabled3
             // 
             volumePriceFilterEnabled3.AutoSize = true;
-            volumePriceFilterEnabled3.Location = new Point(265, 20);
+            volumePriceFilterEnabled3.Location = new Point(279, 30);
             volumePriceFilterEnabled3.Name = "volumePriceFilterEnabled3";
             volumePriceFilterEnabled3.RightToLeft = RightToLeft.Yes;
             volumePriceFilterEnabled3.Size = new Size(75, 29);
@@ -3487,35 +3028,35 @@ namespace Trade.It
             // 
             // volumePeriodLabel3
             // 
-            volumePeriodLabel3.Location = new Point(12, 39);
+            volumePeriodLabel3.Location = new Point(4, 60);
             volumePeriodLabel3.Name = "volumePeriodLabel3";
-            volumePeriodLabel3.Size = new Size(110, 24);
+            volumePeriodLabel3.Size = new Size(106, 35);
             volumePeriodLabel3.TabIndex = 0;
-            volumePeriodLabel3.Text = "دوره میانگین حجم";
-            volumePeriodLabel3.TextAlign = ContentAlignment.MiddleRight;
+            volumePeriodLabel3.Text = "دوره میانگین";
+            volumePeriodLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // volumeRatioLabel3
             // 
-            volumeRatioLabel3.Location = new Point(132, 39);
+            volumeRatioLabel3.Location = new Point(111, 66);
             volumeRatioLabel3.Name = "volumeRatioLabel3";
-            volumeRatioLabel3.Size = new Size(105, 24);
+            volumeRatioLabel3.Size = new Size(108, 27);
             volumeRatioLabel3.TabIndex = 0;
-            volumeRatioLabel3.Text = "حداقل نسبت حجم";
-            volumeRatioLabel3.TextAlign = ContentAlignment.MiddleRight;
+            volumeRatioLabel3.Text = "حداقل نسبت ";
+            volumeRatioLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // volumeDirectionLabel3
             // 
-            volumeDirectionLabel3.Location = new Point(245, 39);
+            volumeDirectionLabel3.Location = new Point(219, 62);
             volumeDirectionLabel3.Name = "volumeDirectionLabel3";
-            volumeDirectionLabel3.Size = new Size(100, 24);
+            volumeDirectionLabel3.Size = new Size(140, 35);
             volumeDirectionLabel3.TabIndex = 0;
             volumeDirectionLabel3.Text = "جهت تغییر قیمت";
-            volumeDirectionLabel3.TextAlign = ContentAlignment.MiddleRight;
+            volumeDirectionLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // volumePricePeriod3
             // 
             volumePricePeriod3.Enabled = false;
-            volumePricePeriod3.Location = new Point(12, 66);
+            volumePricePeriod3.Location = new Point(12, 100);
             volumePricePeriod3.Name = "volumePricePeriod3";
             volumePricePeriod3.Size = new Size(82, 31);
             volumePricePeriod3.TabIndex = 0;
@@ -3525,7 +3066,7 @@ namespace Trade.It
             // volumePriceRatio3
             // 
             volumePriceRatio3.Enabled = false;
-            volumePriceRatio3.Location = new Point(132, 66);
+            volumePriceRatio3.Location = new Point(120, 100);
             volumePriceRatio3.Name = "volumePriceRatio3";
             volumePriceRatio3.Size = new Size(82, 31);
             volumePriceRatio3.TabIndex = 0;
@@ -3538,7 +3079,7 @@ namespace Trade.It
             volumePriceDirection3.Enabled = false;
             volumePriceDirection3.FormattingEnabled = true;
             volumePriceDirection3.Items.AddRange(new object[] { "مثبت", "منفی", "بدون شرط" });
-            volumePriceDirection3.Location = new Point(245, 66);
+            volumePriceDirection3.Location = new Point(245, 100);
             volumePriceDirection3.Name = "volumePriceDirection3";
             volumePriceDirection3.RightToLeft = RightToLeft.Yes;
             volumePriceDirection3.Size = new Size(100, 33);
@@ -3555,7 +3096,7 @@ namespace Trade.It
             trendStrengthFilterGroup3.Location = new Point(8, 725);
             trendStrengthFilterGroup3.Name = "trendStrengthFilterGroup3";
             trendStrengthFilterGroup3.RightToLeft = RightToLeft.Yes;
-            trendStrengthFilterGroup3.Size = new Size(365, 140);
+            trendStrengthFilterGroup3.Size = new Size(365, 151);
             trendStrengthFilterGroup3.TabIndex = 4;
             trendStrengthFilterGroup3.TabStop = false;
             trendStrengthFilterGroup3.Text = "قدرت روند (ADX)";
@@ -3563,7 +3104,7 @@ namespace Trade.It
             // trendStrengthFilterEnabled3
             // 
             trendStrengthFilterEnabled3.AutoSize = true;
-            trendStrengthFilterEnabled3.Location = new Point(265, 20);
+            trendStrengthFilterEnabled3.Location = new Point(270, 30);
             trendStrengthFilterEnabled3.Name = "trendStrengthFilterEnabled3";
             trendStrengthFilterEnabled3.RightToLeft = RightToLeft.Yes;
             trendStrengthFilterEnabled3.Size = new Size(75, 29);
@@ -3574,18 +3115,18 @@ namespace Trade.It
             // 
             // adxPeriodLabel3
             // 
-            adxPeriodLabel3.Location = new Point(12, 39);
+            adxPeriodLabel3.Location = new Point(12, 27);
             adxPeriodLabel3.Name = "adxPeriodLabel3";
-            adxPeriodLabel3.Size = new Size(150, 24);
+            adxPeriodLabel3.Size = new Size(98, 45);
             adxPeriodLabel3.TabIndex = 0;
             adxPeriodLabel3.Text = "دوره ADX";
             adxPeriodLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // adxMinimumLabel3
             // 
-            adxMinimumLabel3.Location = new Point(190, 39);
+            adxMinimumLabel3.Location = new Point(108, 39);
             adxMinimumLabel3.Name = "adxMinimumLabel3";
-            adxMinimumLabel3.Size = new Size(155, 24);
+            adxMinimumLabel3.Size = new Size(136, 31);
             adxMinimumLabel3.TabIndex = 0;
             adxMinimumLabel3.Text = "حداقل قدرت روند";
             adxMinimumLabel3.TextAlign = ContentAlignment.MiddleRight;
@@ -3593,7 +3134,7 @@ namespace Trade.It
             // adxPeriod3
             // 
             adxPeriod3.Enabled = false;
-            adxPeriod3.Location = new Point(12, 66);
+            adxPeriod3.Location = new Point(12, 75);
             adxPeriod3.Name = "adxPeriod3";
             adxPeriod3.Size = new Size(82, 31);
             adxPeriod3.TabIndex = 0;
@@ -3603,7 +3144,7 @@ namespace Trade.It
             // adxMinimum3
             // 
             adxMinimum3.Enabled = false;
-            adxMinimum3.Location = new Point(190, 66);
+            adxMinimum3.Location = new Point(122, 75);
             adxMinimum3.Name = "adxMinimum3";
             adxMinimum3.Size = new Size(82, 31);
             adxMinimum3.TabIndex = 0;
@@ -3616,7 +3157,7 @@ namespace Trade.It
             adxDirection3.Enabled = false;
             adxDirection3.FormattingEnabled = true;
             adxDirection3.Items.AddRange(new object[] { "صعودی", "نزولی" });
-            adxDirection3.Location = new Point(12, 100);
+            adxDirection3.Location = new Point(12, 110);
             adxDirection3.Name = "adxDirection3";
             adxDirection3.RightToLeft = RightToLeft.Yes;
             adxDirection3.Size = new Size(333, 33);
@@ -3624,9 +3165,9 @@ namespace Trade.It
             // 
             // filterApplyButton3
             // 
-            filterApplyButton3.Location = new Point(270, 882);
+            filterApplyButton3.Location = new Point(198, 882);
             filterApplyButton3.Name = "filterApplyButton3";
-            filterApplyButton3.Size = new Size(100, 34);
+            filterApplyButton3.Size = new Size(82, 34);
             filterApplyButton3.TabIndex = 0;
             filterApplyButton3.Text = "تایید";
             filterApplyButton3.UseVisualStyleBackColor = true;
@@ -3634,7 +3175,7 @@ namespace Trade.It
             // 
             // clearFiltersButton3
             // 
-            clearFiltersButton3.Location = new Point(185, 882);
+            clearFiltersButton3.Location = new Point(113, 882);
             clearFiltersButton3.Name = "clearFiltersButton3";
             clearFiltersButton3.Size = new Size(75, 34);
             clearFiltersButton3.TabIndex = 1;
@@ -3648,7 +3189,519 @@ namespace Trade.It
             filterCountLabel3.Name = "filterCountLabel3";
             filterCountLabel3.Size = new Size(350, 25);
             filterCountLabel3.TabIndex = 2;
-            filterCountLabel3.TextAlign = ContentAlignment.MiddleRight;
+            filterCountLabel3.Text = "---";
+            filterCountLabel3.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // tabPageFilters4
+            // 
+            tabPageFilters4.AutoScroll = true;
+            tabPageFilters4.Controls.Add(stochRsiFilterGroup4);
+            tabPageFilters4.Controls.Add(ichimokuFilterGroup4);
+            tabPageFilters4.Controls.Add(macdFilterGroup4);
+            tabPageFilters4.Controls.Add(aoFilterGroup4);
+            tabPageFilters4.Controls.Add(filterApplyButton4);
+            tabPageFilters4.Controls.Add(clearFiltersButton4);
+            tabPageFilters4.Controls.Add(filterCountLabel4);
+            tabPageFilters4.Location = new Point(4, 34);
+            tabPageFilters4.Name = "tabPageFilters4";
+            tabPageFilters4.Padding = new Padding(8);
+            tabPageFilters4.RightToLeft = RightToLeft.Yes;
+            tabPageFilters4.Size = new Size(387, 911);
+            tabPageFilters4.TabIndex = 5;
+            tabPageFilters4.Text = "فیلتر 4";
+            // 
+            // stochRsiFilterGroup4
+            // 
+            stochRsiFilterGroup4.Controls.Add(stochRsiFilterEnabled4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiRsiPeriod4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiStochPeriod4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiKSmoothing4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiDSmoothing4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiAbove80_4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBelow20_4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBetween20And80_4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiKAboveD4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiKBelowD4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBullishCross4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBearishCross4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBullishCrossBelow20_4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
+            stochRsiFilterGroup4.Location = new Point(8, 768);
+            stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
+            stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
+            stochRsiFilterGroup4.Size = new Size(365, 378);
+            stochRsiFilterGroup4.TabIndex = 3;
+            stochRsiFilterGroup4.TabStop = false;
+            stochRsiFilterGroup4.Text = "Stochastic RSI";
+            // 
+            // stochRsiFilterEnabled4
+            // 
+            stochRsiFilterEnabled4.AutoSize = true;
+            stochRsiFilterEnabled4.Location = new Point(190, 30);
+            stochRsiFilterEnabled4.Name = "stochRsiFilterEnabled4";
+            stochRsiFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            stochRsiFilterEnabled4.Size = new Size(75, 29);
+            stochRsiFilterEnabled4.TabIndex = 99;
+            stochRsiFilterEnabled4.Text = "فعال";
+            stochRsiFilterEnabled4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiRsiPeriod4
+            // 
+            stochRsiRsiPeriod4.Location = new Point(32, 67);
+            stochRsiRsiPeriod4.Name = "stochRsiRsiPeriod4";
+            stochRsiRsiPeriod4.Size = new Size(55, 31);
+            stochRsiRsiPeriod4.TabIndex = 100;
+            stochRsiRsiPeriod4.Text = "13";
+            stochRsiRsiPeriod4.TextAlign = HorizontalAlignment.Center;
+            // 
+            // stochRsiStochPeriod4
+            // 
+            stochRsiStochPeriod4.Location = new Point(107, 67);
+            stochRsiStochPeriod4.Name = "stochRsiStochPeriod4";
+            stochRsiStochPeriod4.Size = new Size(55, 31);
+            stochRsiStochPeriod4.TabIndex = 101;
+            stochRsiStochPeriod4.Text = "8";
+            stochRsiStochPeriod4.TextAlign = HorizontalAlignment.Center;
+            // 
+            // stochRsiKSmoothing4
+            // 
+            stochRsiKSmoothing4.Location = new Point(179, 67);
+            stochRsiKSmoothing4.Name = "stochRsiKSmoothing4";
+            stochRsiKSmoothing4.Size = new Size(55, 31);
+            stochRsiKSmoothing4.TabIndex = 102;
+            stochRsiKSmoothing4.Text = "5";
+            stochRsiKSmoothing4.TextAlign = HorizontalAlignment.Center;
+            // 
+            // stochRsiDSmoothing4
+            // 
+            stochRsiDSmoothing4.Location = new Point(256, 67);
+            stochRsiDSmoothing4.Name = "stochRsiDSmoothing4";
+            stochRsiDSmoothing4.Size = new Size(55, 31);
+            stochRsiDSmoothing4.TabIndex = 103;
+            stochRsiDSmoothing4.Text = "3";
+            stochRsiDSmoothing4.TextAlign = HorizontalAlignment.Center;
+            // 
+            // stochRsiAbove80_4
+            // 
+            stochRsiAbove80_4.AutoSize = true;
+            stochRsiAbove80_4.Location = new Point(133, 104);
+            stochRsiAbove80_4.Name = "stochRsiAbove80_4";
+            stochRsiAbove80_4.RightToLeft = RightToLeft.Yes;
+            stochRsiAbove80_4.Size = new Size(218, 29);
+            stochRsiAbove80_4.TabIndex = 0;
+            stochRsiAbove80_4.Text = "Stoch RSI بالای 80 باشد";
+            stochRsiAbove80_4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBelow20_4
+            // 
+            stochRsiBelow20_4.AutoSize = true;
+            stochRsiBelow20_4.Location = new Point(138, 132);
+            stochRsiBelow20_4.Name = "stochRsiBelow20_4";
+            stochRsiBelow20_4.RightToLeft = RightToLeft.Yes;
+            stochRsiBelow20_4.Size = new Size(213, 29);
+            stochRsiBelow20_4.TabIndex = 1;
+            stochRsiBelow20_4.Text = "Stoch RSI پایین 20 باشد";
+            stochRsiBelow20_4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBetween20And80_4
+            // 
+            stochRsiBetween20And80_4.AutoSize = true;
+            stochRsiBetween20And80_4.Location = new Point(111, 161);
+            stochRsiBetween20And80_4.Name = "stochRsiBetween20And80_4";
+            stochRsiBetween20And80_4.RightToLeft = RightToLeft.Yes;
+            stochRsiBetween20And80_4.Size = new Size(240, 29);
+            stochRsiBetween20And80_4.TabIndex = 2;
+            stochRsiBetween20And80_4.Text = "Stoch RSI بین 20 و 80 باشد";
+            stochRsiBetween20And80_4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiKAboveD4
+            // 
+            stochRsiKAboveD4.AutoSize = true;
+            stochRsiKAboveD4.Location = new Point(143, 191);
+            stochRsiKAboveD4.Name = "stochRsiKAboveD4";
+            stochRsiKAboveD4.RightToLeft = RightToLeft.Yes;
+            stochRsiKAboveD4.Size = new Size(209, 29);
+            stochRsiKAboveD4.TabIndex = 3;
+            stochRsiKAboveD4.Text = "خط K بالای خط D باشد";
+            stochRsiKAboveD4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiKBelowD4
+            // 
+            stochRsiKBelowD4.AutoSize = true;
+            stochRsiKBelowD4.Location = new Point(144, 221);
+            stochRsiKBelowD4.Name = "stochRsiKBelowD4";
+            stochRsiKBelowD4.RightToLeft = RightToLeft.Yes;
+            stochRsiKBelowD4.Size = new Size(208, 29);
+            stochRsiKBelowD4.TabIndex = 4;
+            stochRsiKBelowD4.Text = "خط K پایین خط D باشد";
+            stochRsiKBelowD4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBullishCross4
+            // 
+            stochRsiBullishCross4.AutoSize = true;
+            stochRsiBullishCross4.Location = new Point(42, 251);
+            stochRsiBullishCross4.Name = "stochRsiBullishCross4";
+            stochRsiBullishCross4.RightToLeft = RightToLeft.Yes;
+            stochRsiBullishCross4.Size = new Size(309, 29);
+            stochRsiBullishCross4.TabIndex = 5;
+            stochRsiBullishCross4.Text = "تقاطع صعودی K و D در آخرین کندل";
+            stochRsiBullishCross4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBearishCross4
+            // 
+            stochRsiBearishCross4.AutoSize = true;
+            stochRsiBearishCross4.Location = new Point(63, 283);
+            stochRsiBearishCross4.Name = "stochRsiBearishCross4";
+            stochRsiBearishCross4.RightToLeft = RightToLeft.Yes;
+            stochRsiBearishCross4.Size = new Size(290, 29);
+            stochRsiBearishCross4.TabIndex = 6;
+            stochRsiBearishCross4.Text = "تقاطع نزولی K و D در آخرین کندل";
+            stochRsiBearishCross4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBullishCrossBelow20_4
+            // 
+            stochRsiBullishCrossBelow20_4.AutoSize = true;
+            stochRsiBullishCrossBelow20_4.Location = new Point(69, 312);
+            stochRsiBullishCrossBelow20_4.Name = "stochRsiBullishCrossBelow20_4";
+            stochRsiBullishCrossBelow20_4.RightToLeft = RightToLeft.Yes;
+            stochRsiBullishCrossBelow20_4.Size = new Size(284, 29);
+            stochRsiBullishCrossBelow20_4.TabIndex = 7;
+            stochRsiBullishCrossBelow20_4.Text = "تقاطع صعودی در محدوده زیر 20";
+            stochRsiBullishCrossBelow20_4.UseVisualStyleBackColor = true;
+            // 
+            // stochRsiBearishCrossAbove80_4
+            // 
+            stochRsiBearishCrossAbove80_4.AutoSize = true;
+            stochRsiBearishCrossAbove80_4.Location = new Point(71, 342);
+            stochRsiBearishCrossAbove80_4.Name = "stochRsiBearishCrossAbove80_4";
+            stochRsiBearishCrossAbove80_4.RightToLeft = RightToLeft.Yes;
+            stochRsiBearishCrossAbove80_4.Size = new Size(281, 29);
+            stochRsiBearishCrossAbove80_4.TabIndex = 8;
+            stochRsiBearishCrossAbove80_4.Text = "تقاطع نزولی در محدوده بالای 80";
+            stochRsiBearishCrossAbove80_4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuFilterGroup4
+            // 
+            ichimokuFilterGroup4.Controls.Add(ichimokuFilterEnabled4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceInsideCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveKijun4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowKijun4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuBullishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuBearishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBullishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuFutureBearishCloud4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuTenkanAboveKijun4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
+            ichimokuFilterGroup4.Location = new Point(8, 401);
+            ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
+            ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
+            ichimokuFilterGroup4.Size = new Size(365, 363);
+            ichimokuFilterGroup4.TabIndex = 2;
+            ichimokuFilterGroup4.TabStop = false;
+            ichimokuFilterGroup4.Text = "Ichimoku";
+            // 
+            // ichimokuFilterEnabled4
+            // 
+            ichimokuFilterEnabled4.AutoSize = true;
+            ichimokuFilterEnabled4.Location = new Point(190, 20);
+            ichimokuFilterEnabled4.Name = "ichimokuFilterEnabled4";
+            ichimokuFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            ichimokuFilterEnabled4.Size = new Size(75, 29);
+            ichimokuFilterEnabled4.TabIndex = 99;
+            ichimokuFilterEnabled4.Text = "فعال";
+            ichimokuFilterEnabled4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuPriceAboveCloud4
+            // 
+            ichimokuPriceAboveCloud4.AutoSize = true;
+            ichimokuPriceAboveCloud4.Location = new Point(166, 55);
+            ichimokuPriceAboveCloud4.Name = "ichimokuPriceAboveCloud4";
+            ichimokuPriceAboveCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceAboveCloud4.Size = new Size(186, 29);
+            ichimokuPriceAboveCloud4.TabIndex = 0;
+            ichimokuPriceAboveCloud4.Text = "قیمت بالای ابر باشد";
+            ichimokuPriceAboveCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuPriceInsideCloud4
+            // 
+            ichimokuPriceInsideCloud4.AutoSize = true;
+            ichimokuPriceInsideCloud4.Location = new Point(165, 82);
+            ichimokuPriceInsideCloud4.Name = "ichimokuPriceInsideCloud4";
+            ichimokuPriceInsideCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceInsideCloud4.Size = new Size(187, 29);
+            ichimokuPriceInsideCloud4.TabIndex = 1;
+            ichimokuPriceInsideCloud4.Text = "قیمت داخل ابر باشد";
+            ichimokuPriceInsideCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuPriceBelowCloud4
+            // 
+            ichimokuPriceBelowCloud4.AutoSize = true;
+            ichimokuPriceBelowCloud4.Location = new Point(178, 111);
+            ichimokuPriceBelowCloud4.Name = "ichimokuPriceBelowCloud4";
+            ichimokuPriceBelowCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceBelowCloud4.Size = new Size(174, 29);
+            ichimokuPriceBelowCloud4.TabIndex = 2;
+            ichimokuPriceBelowCloud4.Text = "قیمت زیر ابر باشد";
+            ichimokuPriceBelowCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuPriceAboveKijun4
+            // 
+            ichimokuPriceAboveKijun4.AutoSize = true;
+            ichimokuPriceAboveKijun4.Location = new Point(111, 139);
+            ichimokuPriceAboveKijun4.Name = "ichimokuPriceAboveKijun4";
+            ichimokuPriceAboveKijun4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceAboveKijun4.Size = new Size(241, 29);
+            ichimokuPriceAboveKijun4.TabIndex = 3;
+            ichimokuPriceAboveKijun4.Text = "قیمت بالای کیجون‌سن باشد";
+            ichimokuPriceAboveKijun4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuPriceBelowKijun4
+            // 
+            ichimokuPriceBelowKijun4.AutoSize = true;
+            ichimokuPriceBelowKijun4.Location = new Point(112, 165);
+            ichimokuPriceBelowKijun4.Name = "ichimokuPriceBelowKijun4";
+            ichimokuPriceBelowKijun4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceBelowKijun4.Size = new Size(240, 29);
+            ichimokuPriceBelowKijun4.TabIndex = 4;
+            ichimokuPriceBelowKijun4.Text = "قیمت پایین کیجون‌سن باشد";
+            ichimokuPriceBelowKijun4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuBullishCloud4
+            // 
+            ichimokuBullishCloud4.AutoSize = true;
+            ichimokuBullishCloud4.Location = new Point(143, 192);
+            ichimokuBullishCloud4.Name = "ichimokuBullishCloud4";
+            ichimokuBullishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuBullishCloud4.Size = new Size(209, 29);
+            ichimokuBullishCloud4.TabIndex = 5;
+            ichimokuBullishCloud4.Text = "ابر فعلی صعودی باشد";
+            ichimokuBullishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuBearishCloud4
+            // 
+            ichimokuBearishCloud4.AutoSize = true;
+            ichimokuBearishCloud4.Location = new Point(162, 218);
+            ichimokuBearishCloud4.Name = "ichimokuBearishCloud4";
+            ichimokuBearishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuBearishCloud4.Size = new Size(190, 29);
+            ichimokuBearishCloud4.TabIndex = 6;
+            ichimokuBearishCloud4.Text = "ابر فعلی نزولی باشد";
+            ichimokuBearishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuFutureBullishCloud4
+            // 
+            ichimokuFutureBullishCloud4.AutoSize = true;
+            ichimokuFutureBullishCloud4.Location = new Point(149, 245);
+            ichimokuFutureBullishCloud4.Name = "ichimokuFutureBullishCloud4";
+            ichimokuFutureBullishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuFutureBullishCloud4.Size = new Size(203, 29);
+            ichimokuFutureBullishCloud4.TabIndex = 7;
+            ichimokuFutureBullishCloud4.Text = "ابر آینده صعودی باشد";
+            ichimokuFutureBullishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuFutureBearishCloud4
+            // 
+            ichimokuFutureBearishCloud4.AutoSize = true;
+            ichimokuFutureBearishCloud4.Location = new Point(168, 275);
+            ichimokuFutureBearishCloud4.Name = "ichimokuFutureBearishCloud4";
+            ichimokuFutureBearishCloud4.RightToLeft = RightToLeft.Yes;
+            ichimokuFutureBearishCloud4.Size = new Size(184, 29);
+            ichimokuFutureBearishCloud4.TabIndex = 8;
+            ichimokuFutureBearishCloud4.Text = "ابر آینده نزولی باشد";
+            ichimokuFutureBearishCloud4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuTenkanAboveKijun4
+            // 
+            ichimokuTenkanAboveKijun4.AutoSize = true;
+            ichimokuTenkanAboveKijun4.Location = new Point(89, 303);
+            ichimokuTenkanAboveKijun4.Name = "ichimokuTenkanAboveKijun4";
+            ichimokuTenkanAboveKijun4.RightToLeft = RightToLeft.Yes;
+            ichimokuTenkanAboveKijun4.Size = new Size(263, 29);
+            ichimokuTenkanAboveKijun4.TabIndex = 9;
+            ichimokuTenkanAboveKijun4.Text = "تنکان‌سن بالای کیجون‌سن باشد";
+            ichimokuTenkanAboveKijun4.UseVisualStyleBackColor = true;
+            // 
+            // ichimokuTenkanBelowKijun4
+            // 
+            ichimokuTenkanBelowKijun4.AutoSize = true;
+            ichimokuTenkanBelowKijun4.Location = new Point(90, 331);
+            ichimokuTenkanBelowKijun4.Name = "ichimokuTenkanBelowKijun4";
+            ichimokuTenkanBelowKijun4.RightToLeft = RightToLeft.Yes;
+            ichimokuTenkanBelowKijun4.Size = new Size(262, 29);
+            ichimokuTenkanBelowKijun4.TabIndex = 10;
+            ichimokuTenkanBelowKijun4.Text = "تنکان‌سن پایین کیجون‌سن باشد";
+            ichimokuTenkanBelowKijun4.UseVisualStyleBackColor = true;
+            // 
+            // macdFilterGroup4
+            // 
+            macdFilterGroup4.Controls.Add(macdFilterEnabled4);
+            macdFilterGroup4.Controls.Add(macdRising4);
+            macdFilterGroup4.Controls.Add(macdFalling4);
+            macdFilterGroup4.Controls.Add(macdAboveZero4);
+            macdFilterGroup4.Controls.Add(macdBelowZero4);
+            macdFilterGroup4.Location = new Point(8, 208);
+            macdFilterGroup4.Name = "macdFilterGroup4";
+            macdFilterGroup4.RightToLeft = RightToLeft.Yes;
+            macdFilterGroup4.Size = new Size(365, 188);
+            macdFilterGroup4.TabIndex = 1;
+            macdFilterGroup4.TabStop = false;
+            macdFilterGroup4.Text = "MACD (12, 26, 9)";
+            // 
+            // macdFilterEnabled4
+            // 
+            macdFilterEnabled4.AutoSize = true;
+            macdFilterEnabled4.Location = new Point(190, 30);
+            macdFilterEnabled4.Name = "macdFilterEnabled4";
+            macdFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            macdFilterEnabled4.Size = new Size(75, 29);
+            macdFilterEnabled4.TabIndex = 99;
+            macdFilterEnabled4.Text = "فعال";
+            macdFilterEnabled4.UseVisualStyleBackColor = true;
+            // 
+            // macdRising4
+            // 
+            macdRising4.AutoSize = true;
+            macdRising4.Location = new Point(127, 55);
+            macdRising4.Name = "macdRising4";
+            macdRising4.RightToLeft = RightToLeft.Yes;
+            macdRising4.Size = new Size(225, 29);
+            macdRising4.TabIndex = 0;
+            macdRising4.Text = "آخرین میله صعودی باشد";
+            macdRising4.UseVisualStyleBackColor = true;
+            // 
+            // macdFalling4
+            // 
+            macdFalling4.AutoSize = true;
+            macdFalling4.Location = new Point(146, 87);
+            macdFalling4.Name = "macdFalling4";
+            macdFalling4.RightToLeft = RightToLeft.Yes;
+            macdFalling4.Size = new Size(206, 29);
+            macdFalling4.TabIndex = 1;
+            macdFalling4.Text = "آخرین میله نزولی باشد";
+            macdFalling4.UseVisualStyleBackColor = true;
+            // 
+            // macdAboveZero4
+            // 
+            macdAboveZero4.AutoSize = true;
+            macdAboveZero4.Location = new Point(107, 119);
+            macdAboveZero4.Name = "macdAboveZero4";
+            macdAboveZero4.RightToLeft = RightToLeft.Yes;
+            macdAboveZero4.Size = new Size(245, 29);
+            macdAboveZero4.TabIndex = 2;
+            macdAboveZero4.Text = "میله‌ها بالای خط صفر باشند";
+            macdAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // macdBelowZero4
+            // 
+            macdBelowZero4.AutoSize = true;
+            macdBelowZero4.Location = new Point(108, 154);
+            macdBelowZero4.Name = "macdBelowZero4";
+            macdBelowZero4.RightToLeft = RightToLeft.Yes;
+            macdBelowZero4.Size = new Size(244, 29);
+            macdBelowZero4.TabIndex = 3;
+            macdBelowZero4.Text = "میله‌ها پایین خط صفر باشند";
+            macdBelowZero4.UseVisualStyleBackColor = true;
+            // 
+            // aoFilterGroup4
+            // 
+            aoFilterGroup4.Controls.Add(aoFilterEnabled4);
+            aoFilterGroup4.Controls.Add(aoGreen4);
+            aoFilterGroup4.Controls.Add(aoRed4);
+            aoFilterGroup4.Controls.Add(aoAboveZero4);
+            aoFilterGroup4.Controls.Add(aoBelowZero4);
+            aoFilterGroup4.Location = new Point(8, 8);
+            aoFilterGroup4.Name = "aoFilterGroup4";
+            aoFilterGroup4.RightToLeft = RightToLeft.Yes;
+            aoFilterGroup4.Size = new Size(365, 193);
+            aoFilterGroup4.TabIndex = 0;
+            aoFilterGroup4.TabStop = false;
+            aoFilterGroup4.Text = "AO";
+            // 
+            // aoFilterEnabled4
+            // 
+            aoFilterEnabled4.AutoSize = true;
+            aoFilterEnabled4.Location = new Point(190, 20);
+            aoFilterEnabled4.Name = "aoFilterEnabled4";
+            aoFilterEnabled4.RightToLeft = RightToLeft.Yes;
+            aoFilterEnabled4.Size = new Size(75, 29);
+            aoFilterEnabled4.TabIndex = 99;
+            aoFilterEnabled4.Text = "فعال";
+            aoFilterEnabled4.UseVisualStyleBackColor = true;
+            // 
+            // aoGreen4
+            // 
+            aoGreen4.AutoSize = true;
+            aoGreen4.Location = new Point(139, 55);
+            aoGreen4.Name = "aoGreen4";
+            aoGreen4.RightToLeft = RightToLeft.Yes;
+            aoGreen4.Size = new Size(212, 29);
+            aoGreen4.TabIndex = 0;
+            aoGreen4.Text = "میله اندیکاتور سبز باشد";
+            aoGreen4.UseVisualStyleBackColor = true;
+            // 
+            // aoRed4
+            // 
+            aoRed4.AutoSize = true;
+            aoRed4.Location = new Point(134, 90);
+            aoRed4.Name = "aoRed4";
+            aoRed4.RightToLeft = RightToLeft.Yes;
+            aoRed4.Size = new Size(217, 29);
+            aoRed4.TabIndex = 1;
+            aoRed4.Text = "میله اندیکاتور قرمز باشد";
+            aoRed4.UseVisualStyleBackColor = true;
+            // 
+            // aoAboveZero4
+            // 
+            aoAboveZero4.AutoSize = true;
+            aoAboveZero4.Location = new Point(82, 125);
+            aoAboveZero4.Name = "aoAboveZero4";
+            aoAboveZero4.RightToLeft = RightToLeft.Yes;
+            aoAboveZero4.Size = new Size(269, 29);
+            aoAboveZero4.TabIndex = 2;
+            aoAboveZero4.Text = "مقدار اندیکاتور بالای صفر باشد";
+            aoAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // aoBelowZero4
+            // 
+            aoBelowZero4.AutoSize = true;
+            aoBelowZero4.Location = new Point(83, 154);
+            aoBelowZero4.Name = "aoBelowZero4";
+            aoBelowZero4.RightToLeft = RightToLeft.Yes;
+            aoBelowZero4.Size = new Size(268, 29);
+            aoBelowZero4.TabIndex = 3;
+            aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
+            aoBelowZero4.UseVisualStyleBackColor = true;
+            // 
+            // filterApplyButton4
+            // 
+            filterApplyButton4.Location = new Point(202, 1152);
+            filterApplyButton4.Name = "filterApplyButton4";
+            filterApplyButton4.Size = new Size(75, 36);
+            filterApplyButton4.TabIndex = 1;
+            filterApplyButton4.Text = "تایید";
+            filterApplyButton4.UseVisualStyleBackColor = true;
+            // 
+            // clearFiltersButton4
+            // 
+            clearFiltersButton4.Location = new Point(119, 1152);
+            clearFiltersButton4.Name = "clearFiltersButton4";
+            clearFiltersButton4.Size = new Size(73, 36);
+            clearFiltersButton4.TabIndex = 2;
+            clearFiltersButton4.Text = "پاک";
+            clearFiltersButton4.UseVisualStyleBackColor = true;
+            // 
+            // filterCountLabel4
+            // 
+            filterCountLabel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            filterCountLabel4.Location = new Point(41, 1191);
+            filterCountLabel4.Name = "filterCountLabel4";
+            filterCountLabel4.RightToLeft = RightToLeft.Yes;
+            filterCountLabel4.Size = new Size(232, 31);
+            filterCountLabel4.TabIndex = 2;
+            filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
+            filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // marketsTabPage
             // 
@@ -3700,28 +3753,28 @@ namespace Trade.It
             // marketSearchTextBox
             // 
             marketSearchTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            marketSearchTextBox.Location = new Point(8, 8);
+            marketSearchTextBox.Location = new Point(8, 22);
             marketSearchTextBox.Name = "marketSearchTextBox";
             marketSearchTextBox.PlaceholderText = "جست‌وجوی نام صنعت...";
             marketSearchTextBox.RightToLeft = RightToLeft.Yes;
-            marketSearchTextBox.Size = new Size(266, 27);
+            marketSearchTextBox.Size = new Size(266, 31);
             marketSearchTextBox.TabIndex = 5;
             // 
             // marketFilterTreeView
             // 
             marketFilterTreeView.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             marketFilterTreeView.CheckBoxes = true;
-            marketFilterTreeView.Location = new Point(8, 43);
+            marketFilterTreeView.Location = new Point(8, 68);
             marketFilterTreeView.Name = "marketFilterTreeView";
             marketFilterTreeView.RightToLeft = RightToLeft.Yes;
             marketFilterTreeView.RightToLeftLayout = true;
-            marketFilterTreeView.Size = new Size(266, 253);
+            marketFilterTreeView.Size = new Size(266, 411);
             marketFilterTreeView.TabIndex = 6;
             // 
             // label13
             // 
             label13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label13.Location = new Point(276, 150);
+            label13.Location = new Point(276, 68);
             label13.Name = "label13";
             label13.Size = new Size(102, 29);
             label13.TabIndex = 0;
@@ -4046,11 +4099,13 @@ namespace Trade.It
             // 
             fullScreenChartButton.Active = false;
             fullScreenChartButton.FlatStyle = FlatStyle.Flat;
+            fullScreenChartButton.ForeColor = SystemColors.ControlText;
             fullScreenChartButton.Image = (Image)resources.GetObject("fullScreenChartButton.Image");
             fullScreenChartButton.Location = new Point(595, 7);
             fullScreenChartButton.Name = "fullScreenChartButton";
             fullScreenChartButton.Size = new Size(106, 34);
             fullScreenChartButton.TabIndex = 10;
+            fullScreenChartButton.UseVisualStyleBackColor = true;
             // 
             // marketTypeComboBox
             // 
@@ -4186,15 +4241,6 @@ namespace Trade.It
             comparison2Group1.ResumeLayout(false);
             comparison2Group1.PerformLayout();
             tabPageFilters3.ResumeLayout(false);
-            tabPageFilters4.ResumeLayout(false);
-            aoFilterGroup4.ResumeLayout(false);
-            aoFilterGroup4.PerformLayout();
-            macdFilterGroup4.ResumeLayout(false);
-            macdFilterGroup4.PerformLayout();
-            ichimokuFilterGroup4.ResumeLayout(false);
-            ichimokuFilterGroup4.PerformLayout();
-            stochRsiFilterGroup4.ResumeLayout(false);
-            stochRsiFilterGroup4.PerformLayout();
             maFilterGroup3.ResumeLayout(false);
             maFilterGroup3.PerformLayout();
             rsiFilterGroup3.ResumeLayout(false);
@@ -4205,7 +4251,17 @@ namespace Trade.It
             volumePriceFilterGroup3.PerformLayout();
             trendStrengthFilterGroup3.ResumeLayout(false);
             trendStrengthFilterGroup3.PerformLayout();
+            tabPageFilters4.ResumeLayout(false);
+            stochRsiFilterGroup4.ResumeLayout(false);
+            stochRsiFilterGroup4.PerformLayout();
+            ichimokuFilterGroup4.ResumeLayout(false);
+            ichimokuFilterGroup4.PerformLayout();
+            macdFilterGroup4.ResumeLayout(false);
+            macdFilterGroup4.PerformLayout();
+            aoFilterGroup4.ResumeLayout(false);
+            aoFilterGroup4.PerformLayout();
             marketsTabPage.ResumeLayout(false);
+            marketsTabPage.PerformLayout();
             chartPanel.ResumeLayout(false);
             chartTabControl.ResumeLayout(false);
             chartTabPage.ResumeLayout(false);
@@ -4223,11 +4279,6 @@ namespace Trade.It
         private Button codalButton;
         private Button symbolsPrintButton;
         private Button symbolsExcelButton;
-        private DataGridViewTextBoxColumn rowColumn;
-        private DataGridViewTextBoxColumn symbolColumn;
-        private DataGridViewTextBoxColumn lastTradeColumn;
-        private DataGridViewCheckBoxColumn selectColumn;
-        private DataGridViewTextBoxColumn volumeColumn;
         private GroupBox comparisonGroup7;
         private TextBox comparisonSecondTextBox2;
         private TextBox comparisonFirstTextBox2;
@@ -4272,5 +4323,10 @@ namespace Trade.It
         private Label label5;
         private Label label1;
         private TextBox textBox2;
+        private DataGridViewTextBoxColumn rowColumn;
+        private DataGridViewTextBoxColumn symbolColumn;
+        private DataGridViewTextBoxColumn lastTradeColumn;
+        private DataGridViewCheckBoxColumn selectColumn;
+        private DataGridViewTextBoxColumn volumeColumn;
     }
 }
