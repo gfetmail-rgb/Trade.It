@@ -2122,10 +2122,19 @@ namespace Trade.It
             int filterIndex, GroupBox group, Button applyButton, Button clearButton, bool hasStocks)
         {
             var isApplied = filter2GroupApplied[filterIndex - 1];
-            group.Enabled = hasStocks && !isApplied;
+            var inputsEnabled = hasStocks && !isApplied;
+
+            // Keep the action buttons usable while the filter's input controls are locked.
+            group.Enabled = hasStocks;
+            foreach (Control control in group.Controls)
+            {
+                if (!ReferenceEquals(control, applyButton) && !ReferenceEquals(control, clearButton))
+                    control.Enabled = inputsEnabled;
+            }
+
             applyButton.Text = isApplied ? "خاموش" : "تایید";
             applyButton.Enabled = hasStocks;
-            clearButton.Enabled = hasStocks && !isApplied;
+            clearButton.Enabled = inputsEnabled;
         }
 
         private string GetLatestTradeDateText(PortfolioDefinition definition, string symbol)

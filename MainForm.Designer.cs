@@ -2084,7 +2084,7 @@ namespace Trade.It
             filterCountLabel2.TabIndex = 11;
             filterCountLabel2.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel2.TextAlign = ContentAlignment.MiddleCenter;
-remove footer setup            // 
+            // 
             // comparisonRangeGroup4
             // 
             comparisonRangeGroup4.Controls.Add(comparisonRangeFirstComboBox4);
