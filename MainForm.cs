@@ -1728,8 +1728,6 @@ namespace Trade.It
                 return;
 
             var stateIndex = filterIndex - 1;
-            if (filter2GroupApplied[stateIndex])
-                return;
 
             var group = filterIndex switch
             {
@@ -1756,6 +1754,10 @@ namespace Trade.It
             {
                 resettingFilters = false;
             }
+
+            // Clearing a group also deactivates that group, without touching other active groups.
+            filter2GroupApplied[stateIndex] = false;
+            filters2Applied = filter2GroupApplied.Any(isApplied => isApplied);
 
             UpdateFilterControlAvailability();
             ApplyTradingStatusFilterWithWaitCursor();
@@ -2134,7 +2136,7 @@ namespace Trade.It
 
             applyButton.Text = isApplied ? "خاموش" : "تایید";
             applyButton.Enabled = hasStocks;
-            clearButton.Enabled = inputsEnabled;
+            clearButton.Enabled = hasStocks;
         }
 
         private string GetLatestTradeDateText(PortfolioDefinition definition, string symbol)
