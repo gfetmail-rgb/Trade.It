@@ -47,6 +47,8 @@ namespace Trade.It
                 if (ReadPositiveInt(maFilterPeriod2_3, "میانگین متحرک، دوره بلند", out var second) &&
                     first > 0 && first >= second)
                     errors.Add("دوره کوتاه باید از دوره بلند کوچک‌تر باشد.");
+                if (maFilterMode3.SelectedIndex < 0 || maPriceMode3.SelectedIndex < 0)
+                    errors.Add("شرط میانگین متحرک را انتخاب کنید.");
             }
 
             if (onlyGroup == null || onlyGroup.Value == 1)
