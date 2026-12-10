@@ -126,19 +126,19 @@ namespace Trade.It
             SetMarketFiltersLocked(false);
 
             clearFiltersButton.Click += ClearFiltersButton_Click;
-            comparison2ApplyButton1.Click += (_, _) => ToggleFilter2Group(1);
+            comparison2ApplyButton1.Click += (_, _) => ApplyFilter2Group(1);
             comparison2ClearButton1.Click += (_, _) => ClearFilter2Group(1);
-            comparison2ApplyButton2.Click += (_, _) => ToggleFilter2Group(2);
+            comparison2ApplyButton2.Click += (_, _) => ApplyFilter2Group(2);
             comparison2ClearButton2.Click += (_, _) => ClearFilter2Group(2);
-            comparison2ApplyButton3.Click += (_, _) => ToggleFilter2Group(3);
+            comparison2ApplyButton3.Click += (_, _) => ApplyFilter2Group(3);
             comparison2ClearButton3.Click += (_, _) => ClearFilter2Group(3);
-            comparisonRangeApplyButton1.Click += (_, _) => ToggleFilter2Group(4);
+            comparisonRangeApplyButton1.Click += (_, _) => ApplyFilter2Group(4);
             comparisonRangeClearButton1.Click += (_, _) => ClearFilter2Group(4);
-            comparisonRangeApplyButton2.Click += (_, _) => ToggleFilter2Group(5);
+            comparisonRangeApplyButton2.Click += (_, _) => ApplyFilter2Group(5);
             comparisonRangeClearButton2.Click += (_, _) => ClearFilter2Group(5);
-            comparisonRangeApplyButton3.Click += (_, _) => ToggleFilter2Group(6);
+            comparisonRangeApplyButton3.Click += (_, _) => ApplyFilter2Group(6);
             comparisonRangeClearButton3.Click += (_, _) => ClearFilter2Group(6);
-            comparisonRangeApplyButton4.Click += (_, _) => ToggleFilter2Group(7);
+            comparisonRangeApplyButton4.Click += (_, _) => ApplyFilter2Group(7);
             comparisonRangeClearButton4.Click += (_, _) => ClearFilter2Group(7);
             filterApplyButton.Click += FilterApplyButton_Click;
             maApplyButton3.Click += (_, _) => ApplyFilter3Group(0);
@@ -1717,17 +1717,17 @@ namespace Trade.It
             ApplyTradingStatusFilterWithWaitCursor();
         }
 
-        private void ToggleFilter2Group(int filterIndex)
+        private void ApplyFilter2Group(int filterIndex)
         {
             if (filterIndex < 1 || filterIndex > filter2GroupApplied.Length)
                 return;
 
             var stateIndex = filterIndex - 1;
-            if (!filter2GroupApplied[stateIndex] && !ValidateFilterInputs(true, filterIndex))
+            if (!ValidateFilterInputs(true, filterIndex))
                 return;
 
             ClearDisplayedChartIfAny();
-            filter2GroupApplied[stateIndex] = !filter2GroupApplied[stateIndex];
+            filter2GroupApplied[stateIndex] = true;
             filters2Applied = filter2GroupApplied.Any(isApplied => isApplied);
 
             ApplyTradingStatusFilterWithWaitCursor();
@@ -2137,7 +2137,7 @@ namespace Trade.It
                     control.Enabled = inputsEnabled;
             }
 
-            applyButton.Text = isApplied ? "خاموش" : "تایید";
+            applyButton.Text = "تایید";
             applyButton.Enabled = hasStocks;
             clearButton.Enabled = hasStocks;
         }
