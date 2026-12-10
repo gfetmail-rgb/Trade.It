@@ -140,18 +140,14 @@ namespace Trade.It
             comparisonRangeClearButton3.Click += (_, _) => ClearFilter2Group(6);
             comparisonRangeApplyButton4.Click += (_, _) => ToggleFilter2Group(7);
             comparisonRangeClearButton4.Click += (_, _) => ClearFilter2Group(7);
-            aoFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
-            macdFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
-            ichimokuFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
-            stochRsiFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             filterApplyButton.Click += FilterApplyButton_Click;
-            aoApplyButton4.Click += (_, _) => ToggleFilter4Group(0);
+            aoApplyButton4.Click += (_, _) => ApplyFilter4Group(0);
             aoClearButton4.Click += (_, _) => ClearFilter4Group(0);
-            macdApplyButton4.Click += (_, _) => ToggleFilter4Group(1);
+            macdApplyButton4.Click += (_, _) => ApplyFilter4Group(1);
             macdClearButton4.Click += (_, _) => ClearFilter4Group(1);
-            ichimokuApplyButton4.Click += (_, _) => ToggleFilter4Group(2);
+            ichimokuApplyButton4.Click += (_, _) => ApplyFilter4Group(2);
             ichimokuClearButton4.Click += (_, _) => ClearFilter4Group(2);
-            stochRsiApplyButton4.Click += (_, _) => ToggleFilter4Group(3);
+            stochRsiApplyButton4.Click += (_, _) => ApplyFilter4Group(3);
             stochRsiClearButton4.Click += (_, _) => ClearFilter4Group(3);
 
             marketClearButton.Click += (_, _) =>

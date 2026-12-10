@@ -553,7 +553,6 @@ namespace Trade.It
             filterCountLabel3 = new Label();
             tabPageFilters4 = new TabPage();
             stochRsiFilterGroup4 = new GroupBox();
-            stochRsiFilterEnabled4 = new CheckBox();
             stochRsiRsiPeriod4 = new TextBox();
             stochRsiStochPeriod4 = new TextBox();
             stochRsiKSmoothing4 = new TextBox();
@@ -568,7 +567,6 @@ namespace Trade.It
             stochRsiBullishCrossBelow20_4 = new CheckBox();
             stochRsiBearishCrossAbove80_4 = new CheckBox();
             ichimokuFilterGroup4 = new GroupBox();
-            ichimokuFilterEnabled4 = new CheckBox();
             ichimokuPriceAboveCloud4 = new CheckBox();
             ichimokuPriceInsideCloud4 = new CheckBox();
             ichimokuPriceBelowCloud4 = new CheckBox();
@@ -581,13 +579,11 @@ namespace Trade.It
             ichimokuTenkanAboveKijun4 = new CheckBox();
             ichimokuTenkanBelowKijun4 = new CheckBox();
             macdFilterGroup4 = new GroupBox();
-            macdFilterEnabled4 = new CheckBox();
             macdRising4 = new CheckBox();
             macdFalling4 = new CheckBox();
             macdAboveZero4 = new CheckBox();
             macdBelowZero4 = new CheckBox();
             aoFilterGroup4 = new GroupBox();
-            aoFilterEnabled4 = new CheckBox();
             aoGreen4 = new CheckBox();
             aoRed4 = new CheckBox();
             aoAboveZero4 = new CheckBox();
@@ -3307,7 +3303,6 @@ namespace Trade.It
             // 
             // stochRsiFilterGroup4
             // 
-            stochRsiFilterGroup4.Controls.Add(stochRsiFilterEnabled4);
             stochRsiFilterGroup4.Controls.Add(stochRsiRsiPeriod4);
             stochRsiFilterGroup4.Controls.Add(stochRsiStochPeriod4);
             stochRsiFilterGroup4.Controls.Add(stochRsiKSmoothing4);
@@ -3333,14 +3328,6 @@ namespace Trade.It
             // 
             // stochRsiFilterEnabled4
             // 
-            stochRsiFilterEnabled4.AutoSize = true;
-            stochRsiFilterEnabled4.Location = new Point(190, 30);
-            stochRsiFilterEnabled4.Name = "stochRsiFilterEnabled4";
-            stochRsiFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            stochRsiFilterEnabled4.Size = new Size(75, 29);
-            stochRsiFilterEnabled4.TabIndex = 99;
-            stochRsiFilterEnabled4.Text = "فعال";
-            stochRsiFilterEnabled4.UseVisualStyleBackColor = true;
             // 
             // stochRsiRsiPeriod4
             // 
@@ -3479,7 +3466,6 @@ namespace Trade.It
             // 
             // ichimokuFilterGroup4
             // 
-            ichimokuFilterGroup4.Controls.Add(ichimokuFilterEnabled4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceInsideCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowCloud4);
@@ -3503,14 +3489,6 @@ namespace Trade.It
             // 
             // ichimokuFilterEnabled4
             // 
-            ichimokuFilterEnabled4.AutoSize = true;
-            ichimokuFilterEnabled4.Location = new Point(190, 20);
-            ichimokuFilterEnabled4.Name = "ichimokuFilterEnabled4";
-            ichimokuFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterEnabled4.Size = new Size(75, 29);
-            ichimokuFilterEnabled4.TabIndex = 99;
-            ichimokuFilterEnabled4.Text = "فعال";
-            ichimokuFilterEnabled4.UseVisualStyleBackColor = true;
             // 
             // ichimokuPriceAboveCloud4
             // 
@@ -3635,7 +3613,6 @@ namespace Trade.It
             // 
             // macdFilterGroup4
             // 
-            macdFilterGroup4.Controls.Add(macdFilterEnabled4);
             macdFilterGroup4.Controls.Add(macdRising4);
             macdFilterGroup4.Controls.Add(macdFalling4);
             macdFilterGroup4.Controls.Add(macdAboveZero4);
@@ -3652,14 +3629,6 @@ namespace Trade.It
             // 
             // macdFilterEnabled4
             // 
-            macdFilterEnabled4.AutoSize = true;
-            macdFilterEnabled4.Location = new Point(190, 30);
-            macdFilterEnabled4.Name = "macdFilterEnabled4";
-            macdFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            macdFilterEnabled4.Size = new Size(75, 29);
-            macdFilterEnabled4.TabIndex = 99;
-            macdFilterEnabled4.Text = "فعال";
-            macdFilterEnabled4.UseVisualStyleBackColor = true;
             // 
             // macdRising4
             // 
@@ -3707,7 +3676,6 @@ namespace Trade.It
             // 
             // aoFilterGroup4
             // 
-            aoFilterGroup4.Controls.Add(aoFilterEnabled4);
             aoFilterGroup4.Controls.Add(aoGreen4);
             aoFilterGroup4.Controls.Add(aoRed4);
             aoFilterGroup4.Controls.Add(aoAboveZero4);
@@ -3724,14 +3692,6 @@ namespace Trade.It
             // 
             // aoFilterEnabled4
             // 
-            aoFilterEnabled4.AutoSize = true;
-            aoFilterEnabled4.Location = new Point(190, 20);
-            aoFilterEnabled4.Name = "aoFilterEnabled4";
-            aoFilterEnabled4.RightToLeft = RightToLeft.Yes;
-            aoFilterEnabled4.Size = new Size(75, 29);
-            aoFilterEnabled4.TabIndex = 99;
-            aoFilterEnabled4.Text = "فعال";
-            aoFilterEnabled4.UseVisualStyleBackColor = true;
             // 
             // aoGreen4
             // 
