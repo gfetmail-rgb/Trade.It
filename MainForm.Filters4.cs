@@ -97,8 +97,6 @@ namespace Trade.It
 
             ClearDisplayedChartIfAny();
             filter4GroupApplied[filterIndex] = !filter4GroupApplied[filterIndex];
-            filters4Applied = filter4GroupApplied.Any(isApplied => isApplied);
-
             ApplyTradingStatusFilterWithWaitCursor();
             UpdateFilterControlAvailability();
         }
@@ -207,7 +205,6 @@ namespace Trade.It
             }
 
             filter4GroupApplied[filterIndex] = false;
-            filters4Applied = filter4GroupApplied.Any(isApplied => isApplied);
             UpdateFilterControlAvailability();
             ApplyTradingStatusFilterWithWaitCursor();
         }

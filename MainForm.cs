@@ -61,7 +61,6 @@ namespace Trade.It
         private bool filtersApplied;
         private bool filters2Applied;
         private readonly bool[] filter2GroupApplied = new bool[7];
-        private bool filters4Applied;
         private readonly bool[] filter4GroupApplied = new bool[4];
         private int latestTradeDateLoadVersion;
         private Button filterApplyButton;
@@ -942,7 +941,6 @@ namespace Trade.It
             Array.Fill(filter2GroupApplied, false);
             filters3Applied = false;
             Array.Fill(filter4GroupApplied, false);
-            filters4Applied = false;
             // با تغییر سبد، فیلتر بازار غیرفعال می‌شود؛ اما انتخاب‌های درخت بازار حفظ می‌شوند.
             marketFiltersEnabled = false;
             marketApplyButton.Text = "تایید";
