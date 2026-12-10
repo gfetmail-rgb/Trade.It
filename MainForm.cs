@@ -1887,8 +1887,7 @@ namespace Trade.It
 
             // Today's trading status requires an explicit positive or negative choice.
             if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 0) &&
-                tradingStatusGroup.Enabled && (onlyFirstTabFilterIndex == 0 || !statusAllRadio.Checked && !statusPositiveRadio.Checked && !statusNegativeRadio.Checked ||
-                onlyFirstTabFilterIndex == 0 && statusAllRadio.Checked))
+                tradingStatusGroup.Enabled && !statusPositiveRadio.Checked && !statusNegativeRadio.Checked)
                 AddError("فیلتر وضعیت معامله امروز: گزینه «دارد» یا «ندارد» را انتخاب کنید.", statusPositiveRadio);
 
             // Name filter: either both controls are empty, or both are valid.
