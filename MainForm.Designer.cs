@@ -592,8 +592,14 @@ namespace Trade.It
             aoRed4 = new CheckBox();
             aoAboveZero4 = new CheckBox();
             aoBelowZero4 = new CheckBox();
-            filterApplyButton4 = new Button();
-            clearFiltersButton4 = new Button();
+            aoApplyButton4 = new Button();
+            aoClearButton4 = new Button();
+            macdApplyButton4 = new Button();
+            macdClearButton4 = new Button();
+            ichimokuApplyButton4 = new Button();
+            ichimokuClearButton4 = new Button();
+            stochRsiApplyButton4 = new Button();
+            stochRsiClearButton4 = new Button();
             filterCountLabel4 = new Label();
             marketsTabPage = new TabPage();
             marketCountLabel = new Label();
@@ -3290,8 +3296,6 @@ namespace Trade.It
             tabPageFilters4.Controls.Add(ichimokuFilterGroup4);
             tabPageFilters4.Controls.Add(macdFilterGroup4);
             tabPageFilters4.Controls.Add(aoFilterGroup4);
-            tabPageFilters4.Controls.Add(filterApplyButton4);
-            tabPageFilters4.Controls.Add(clearFiltersButton4);
             tabPageFilters4.Controls.Add(filterCountLabel4);
             tabPageFilters4.Location = new Point(4, 34);
             tabPageFilters4.Name = "tabPageFilters4";
@@ -3317,6 +3321,8 @@ namespace Trade.It
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCross4);
             stochRsiFilterGroup4.Controls.Add(stochRsiBullishCrossBelow20_4);
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiApplyButton4);
+            stochRsiFilterGroup4.Controls.Add(stochRsiClearButton4);
             stochRsiFilterGroup4.Location = new Point(8, 768);
             stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
             stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
@@ -3485,6 +3491,8 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuFutureBearishCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanAboveKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuApplyButton4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuClearButton4);
             ichimokuFilterGroup4.Location = new Point(8, 401);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
@@ -3632,6 +3640,8 @@ namespace Trade.It
             macdFilterGroup4.Controls.Add(macdFalling4);
             macdFilterGroup4.Controls.Add(macdAboveZero4);
             macdFilterGroup4.Controls.Add(macdBelowZero4);
+            macdFilterGroup4.Controls.Add(macdApplyButton4);
+            macdFilterGroup4.Controls.Add(macdClearButton4);
             macdFilterGroup4.Location = new Point(8, 208);
             macdFilterGroup4.Name = "macdFilterGroup4";
             macdFilterGroup4.RightToLeft = RightToLeft.Yes;
@@ -3702,6 +3712,8 @@ namespace Trade.It
             aoFilterGroup4.Controls.Add(aoRed4);
             aoFilterGroup4.Controls.Add(aoAboveZero4);
             aoFilterGroup4.Controls.Add(aoBelowZero4);
+            aoFilterGroup4.Controls.Add(aoApplyButton4);
+            aoFilterGroup4.Controls.Add(aoClearButton4);
             aoFilterGroup4.Location = new Point(8, 8);
             aoFilterGroup4.Name = "aoFilterGroup4";
             aoFilterGroup4.RightToLeft = RightToLeft.Yes;
@@ -3765,24 +3777,55 @@ namespace Trade.It
             aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
             aoBelowZero4.UseVisualStyleBackColor = true;
             // 
-            // filterApplyButton4
-            // 
-            filterApplyButton4.Location = new Point(202, 1152);
-            filterApplyButton4.Name = "filterApplyButton4";
-            filterApplyButton4.Size = new Size(75, 36);
-            filterApplyButton4.TabIndex = 1;
-            filterApplyButton4.Text = "تایید";
-            filterApplyButton4.UseVisualStyleBackColor = true;
-            // 
-            // clearFiltersButton4
-            // 
-            clearFiltersButton4.Location = new Point(119, 1152);
-            clearFiltersButton4.Name = "clearFiltersButton4";
-            clearFiltersButton4.Size = new Size(73, 36);
-            clearFiltersButton4.TabIndex = 2;
-            clearFiltersButton4.Text = "پاک";
-            clearFiltersButton4.UseVisualStyleBackColor = true;
-            // 
+            // Action buttons for each independent tab-4 filter group.
+            aoApplyButton4.Location = new Point(8, 18);
+            aoApplyButton4.Name = "aoApplyButton4";
+            aoApplyButton4.Size = new Size(52, 25);
+            aoApplyButton4.TabIndex = 100;
+            aoApplyButton4.Text = "تایید";
+            aoApplyButton4.UseVisualStyleBackColor = true;
+            aoClearButton4.Location = new Point(64, 18);
+            aoClearButton4.Name = "aoClearButton4";
+            aoClearButton4.Size = new Size(52, 25);
+            aoClearButton4.TabIndex = 101;
+            aoClearButton4.Text = "پاک";
+            aoClearButton4.UseVisualStyleBackColor = true;
+            macdApplyButton4.Location = new Point(8, 18);
+            macdApplyButton4.Name = "macdApplyButton4";
+            macdApplyButton4.Size = new Size(52, 25);
+            macdApplyButton4.TabIndex = 100;
+            macdApplyButton4.Text = "تایید";
+            macdApplyButton4.UseVisualStyleBackColor = true;
+            macdClearButton4.Location = new Point(64, 18);
+            macdClearButton4.Name = "macdClearButton4";
+            macdClearButton4.Size = new Size(52, 25);
+            macdClearButton4.TabIndex = 101;
+            macdClearButton4.Text = "پاک";
+            macdClearButton4.UseVisualStyleBackColor = true;
+            ichimokuApplyButton4.Location = new Point(8, 18);
+            ichimokuApplyButton4.Name = "ichimokuApplyButton4";
+            ichimokuApplyButton4.Size = new Size(52, 25);
+            ichimokuApplyButton4.TabIndex = 100;
+            ichimokuApplyButton4.Text = "تایید";
+            ichimokuApplyButton4.UseVisualStyleBackColor = true;
+            ichimokuClearButton4.Location = new Point(64, 18);
+            ichimokuClearButton4.Name = "ichimokuClearButton4";
+            ichimokuClearButton4.Size = new Size(52, 25);
+            ichimokuClearButton4.TabIndex = 101;
+            ichimokuClearButton4.Text = "پاک";
+            ichimokuClearButton4.UseVisualStyleBackColor = true;
+            stochRsiApplyButton4.Location = new Point(8, 20);
+            stochRsiApplyButton4.Name = "stochRsiApplyButton4";
+            stochRsiApplyButton4.Size = new Size(52, 25);
+            stochRsiApplyButton4.TabIndex = 100;
+            stochRsiApplyButton4.Text = "تایید";
+            stochRsiApplyButton4.UseVisualStyleBackColor = true;
+            stochRsiClearButton4.Location = new Point(64, 20);
+            stochRsiClearButton4.Name = "stochRsiClearButton4";
+            stochRsiClearButton4.Size = new Size(52, 25);
+            stochRsiClearButton4.TabIndex = 101;
+            stochRsiClearButton4.Text = "پاک";
+            stochRsiClearButton4.UseVisualStyleBackColor = true;
             // filterCountLabel4
             // 
             filterCountLabel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;

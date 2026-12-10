@@ -43,42 +43,173 @@ namespace Trade.It
         private CheckBox stochRsiBearishCross4 = null!;
         private CheckBox stochRsiBullishCrossBelow20_4 = null!;
         private CheckBox stochRsiBearishCrossAbove80_4 = null!;
-        private Button filterApplyButton4 = null!;
-        private Button clearFiltersButton4 = null!;
+        private Button aoApplyButton4 = null!;
+        private Button aoClearButton4 = null!;
+        private Button macdApplyButton4 = null!;
+        private Button macdClearButton4 = null!;
+        private Button ichimokuApplyButton4 = null!;
+        private Button ichimokuClearButton4 = null!;
+        private Button stochRsiApplyButton4 = null!;
+        private Button stochRsiClearButton4 = null!;
 
         private void UpdateFilter4GroupControlAvailability()
         {
-            SetGroupControlsEnabled(aoFilterGroup4, aoFilterEnabled4);
-            SetGroupControlsEnabled(macdFilterGroup4, macdFilterEnabled4);
-            SetGroupControlsEnabled(ichimokuFilterGroup4, ichimokuFilterEnabled4);
-            SetGroupControlsEnabled(stochRsiFilterGroup4, stochRsiFilterEnabled4);
+            ConfigureFilter4GroupControls(aoFilterGroup4, aoFilterEnabled4,
+                aoApplyButton4, aoClearButton4, filter4GroupApplied[0]);
+            ConfigureFilter4GroupControls(macdFilterGroup4, macdFilterEnabled4,
+                macdApplyButton4, macdClearButton4, filter4GroupApplied[1]);
+            ConfigureFilter4GroupControls(ichimokuFilterGroup4, ichimokuFilterEnabled4,
+                ichimokuApplyButton4, ichimokuClearButton4, filter4GroupApplied[2]);
+            ConfigureFilter4GroupControls(stochRsiFilterGroup4, stochRsiFilterEnabled4,
+                stochRsiApplyButton4, stochRsiClearButton4, filter4GroupApplied[3]);
         }
 
-        private static void SetGroupControlsEnabled(GroupBox group, CheckBox enabledCheckBox)
+        private static void ConfigureFilter4GroupControls(
+            GroupBox group, CheckBox enabledCheckBox, Button applyButton, Button clearButton, bool isApplied)
         {
+            var canEdit = group.Enabled && !isApplied;
             foreach (Control control in group.Controls)
             {
-                if (!ReferenceEquals(control, enabledCheckBox))
-                    control.Enabled = group.Enabled && enabledCheckBox.Checked;
+                if (ReferenceEquals(control, applyButton) || ReferenceEquals(control, clearButton))
+                {
+                    control.Enabled = group.Enabled;
+                }
+                else if (ReferenceEquals(control, enabledCheckBox))
+                {
+                    control.Enabled = canEdit;
+                }
+                else
+                {
+                    control.Enabled = canEdit && enabledCheckBox.Checked;
+                }
             }
+
+            applyButton.Text = isApplied ? "خاموش" : "تایید";
         }
 
-        private void ClearFiltersButton4_Click(object? sender, EventArgs e)
+        private void ToggleFilter4Group(int filterIndex)
         {
-            if (filters4Applied)
+            if (filterIndex < 0 || filterIndex >= filter4GroupApplied.Length)
                 return;
 
-            aoFilterEnabled4.Checked = false;
-            aoGreen4.Checked = false;
-            aoRed4.Checked = false;
-            aoAboveZero4.Checked = false;
-            aoBelowZero4.Checked = false;
-            ClearMacdControls4();
-            ClearIchimokuControls4();
-            ClearStochRsiControls4();
+            if (!filter4GroupApplied[filterIndex] && !ValidateFilter4Group(filterIndex))
+                return;
+
+            ClearDisplayedChartIfAny();
+            filter4GroupApplied[filterIndex] = !filter4GroupApplied[filterIndex];
+            filters4Applied = filter4GroupApplied.Any(isApplied => isApplied);
 
             ApplyTradingStatusFilterWithWaitCursor();
             UpdateFilterControlAvailability();
+        }
+
+        private bool ValidateFilter4Group(int filterIndex)
+        {
+            bool enabled;
+            bool hasConditions;
+            string groupName;
+            Control focusControl;
+
+            switch (filterIndex)
+            {
+                case 0:
+                    enabled = aoFilterEnabled4.Checked;
+                    hasConditions = aoGreen4.Checked || aoRed4.Checked || aoAboveZero4.Checked || aoBelowZero4.Checked;
+                    groupName = "AO";
+                    focusControl = aoFilterEnabled4;
+                    break;
+                case 1:
+                    enabled = macdFilterEnabled4.Checked;
+                    hasConditions = macdRising4.Checked || macdFalling4.Checked ||
+                        macdAboveZero4.Checked || macdBelowZero4.Checked;
+                    groupName = "MACD";
+                    focusControl = macdFilterEnabled4;
+                    break;
+                case 2:
+                    enabled = ichimokuFilterEnabled4.Checked;
+                    hasConditions = ichimokuPriceAboveCloud4.Checked || ichimokuPriceInsideCloud4.Checked ||
+                        ichimokuPriceBelowCloud4.Checked || ichimokuPriceAboveKijun4.Checked ||
+                        ichimokuPriceBelowKijun4.Checked || ichimokuBullishCloud4.Checked ||
+                        ichimokuBearishCloud4.Checked || ichimokuFutureBullishCloud4.Checked ||
+                        ichimokuFutureBearishCloud4.Checked || ichimokuTenkanAboveKijun4.Checked ||
+                        ichimokuTenkanBelowKijun4.Checked;
+                    groupName = "Ichimoku";
+                    focusControl = ichimokuFilterEnabled4;
+                    break;
+                case 3:
+                    enabled = stochRsiFilterEnabled4.Checked;
+                    hasConditions = stochRsiAbove80_4.Checked || stochRsiBelow20_4.Checked ||
+                        stochRsiBetween20And80_4.Checked || stochRsiKAboveD4.Checked ||
+                        stochRsiKBelowD4.Checked || stochRsiBullishCross4.Checked ||
+                        stochRsiBearishCross4.Checked || stochRsiBullishCrossBelow20_4.Checked ||
+                        stochRsiBearishCrossAbove80_4.Checked;
+                    groupName = "Stochastic RSI";
+                    focusControl = stochRsiFilterEnabled4;
+                    break;
+                default:
+                    return false;
+            }
+
+            if (!enabled)
+            {
+                MessageBox.Show(this, $"برای فعال‌کردن فیلتر {groupName} ابتدا گزینه «فعال» را علامت بزنید.",
+                    "فیلتر ناقص", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                focusControl.Focus();
+                return false;
+            }
+
+            if (!hasConditions)
+            {
+                MessageBox.Show(this, $"در فیلتر {groupName} هیچ شرطی انتخاب نشده است.",
+                    "فیلتر ناقص", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                focusControl.Focus();
+                return false;
+            }
+
+            if (filterIndex == 3 && !ValidateStochRsiInputs4())
+                return false;
+
+            return true;
+        }
+
+        private void ClearFilter4Group(int filterIndex)
+        {
+            if (filterIndex < 0 || filterIndex >= filter4GroupApplied.Length)
+                return;
+
+            ClearDisplayedChartIfAny();
+            resettingFilters = true;
+            try
+            {
+                switch (filterIndex)
+                {
+                    case 0:
+                        aoFilterEnabled4.Checked = false;
+                        aoGreen4.Checked = false;
+                        aoRed4.Checked = false;
+                        aoAboveZero4.Checked = false;
+                        aoBelowZero4.Checked = false;
+                        break;
+                    case 1:
+                        ClearMacdControls4();
+                        break;
+                    case 2:
+                        ClearIchimokuControls4();
+                        break;
+                    case 3:
+                        ClearStochRsiControls4();
+                        break;
+                }
+            }
+            finally
+            {
+                resettingFilters = false;
+            }
+
+            filter4GroupApplied[filterIndex] = false;
+            filters4Applied = filter4GroupApplied.Any(isApplied => isApplied);
+            UpdateFilterControlAvailability();
+            ApplyTradingStatusFilterWithWaitCursor();
         }
 
         private void ClearMacdControls4()

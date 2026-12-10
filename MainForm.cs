@@ -62,6 +62,7 @@ namespace Trade.It
         private bool filters2Applied;
         private readonly bool[] filter2GroupApplied = new bool[7];
         private bool filters4Applied;
+        private readonly bool[] filter4GroupApplied = new bool[4];
         private int latestTradeDateLoadVersion;
         private Button filterApplyButton;
         private TextBox textBox1;
@@ -145,8 +146,14 @@ namespace Trade.It
             ichimokuFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             stochRsiFilterEnabled4.CheckedChanged += (_, _) => UpdateFilter4GroupControlAvailability();
             filterApplyButton.Click += FilterApplyButton_Click;
-            filterApplyButton4.Click += FilterApplyButton_Click;
-            clearFiltersButton4.Click += ClearFiltersButton4_Click;
+            aoApplyButton4.Click += (_, _) => ToggleFilter4Group(0);
+            aoClearButton4.Click += (_, _) => ClearFilter4Group(0);
+            macdApplyButton4.Click += (_, _) => ToggleFilter4Group(1);
+            macdClearButton4.Click += (_, _) => ClearFilter4Group(1);
+            ichimokuApplyButton4.Click += (_, _) => ToggleFilter4Group(2);
+            ichimokuClearButton4.Click += (_, _) => ClearFilter4Group(2);
+            stochRsiApplyButton4.Click += (_, _) => ToggleFilter4Group(3);
+            stochRsiClearButton4.Click += (_, _) => ClearFilter4Group(3);
 
             marketClearButton.Click += (_, _) =>
             {
@@ -934,6 +941,7 @@ namespace Trade.It
             filters2Applied = false;
             Array.Fill(filter2GroupApplied, false);
             filters3Applied = false;
+            Array.Fill(filter4GroupApplied, false);
             filters4Applied = false;
             // با تغییر سبد، فیلتر بازار غیرفعال می‌شود؛ اما انتخاب‌های درخت بازار حفظ می‌شوند.
             marketFiltersEnabled = false;
@@ -2001,23 +2009,18 @@ namespace Trade.It
 
         private void FilterApplyButton_Click(object? sender, EventArgs e)
         {
-            var isFourthTab = ReferenceEquals(sender, filterApplyButton4);
             var isThirdTab = ReferenceEquals(sender, filterApplyButton3);
-            var isApplied = isFourthTab ? filters4Applied : isThirdTab ? filters3Applied : filtersApplied;
+            var isApplied = isThirdTab ? filters3Applied : filtersApplied;
             if (!isApplied)
             {
                 if (isThirdTab && !ValidateFilters3Inputs())
                     return;
-                if (isFourthTab && !ValidateStochRsiInputs4())
-                    return;
-                if (!isThirdTab && !isFourthTab && !ValidateFilterInputs(false))
+                if (!isThirdTab && !ValidateFilterInputs(false))
                     return;
             }
 
             ClearDisplayedChartIfAny();
-            if (isFourthTab)
-                filters4Applied = !filters4Applied;
-            else if (isThirdTab)
+            if (isThirdTab)
                 filters3Applied = !filters3Applied;
             else
                 filtersApplied = !filtersApplied;
@@ -2095,20 +2098,16 @@ namespace Trade.It
             distanceFilterGroup3.Enabled = filters3Enabled && hasHighLow;
             volumePriceFilterGroup3.Enabled = filters3Enabled && hasVolume && hasClose;
             trendStrengthFilterGroup3.Enabled = filters3Enabled && hasHighLow;
-            aoFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
-            macdFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
-            ichimokuFilterGroup4.Enabled = hasStocks && !filters4Applied && hasHighLow;
-            stochRsiFilterGroup4.Enabled = hasStocks && !filters4Applied && hasClose;
+            aoFilterGroup4.Enabled = hasStocks && hasHighLow;
+            macdFilterGroup4.Enabled = hasStocks && hasClose;
+            ichimokuFilterGroup4.Enabled = hasStocks && hasHighLow;
+            stochRsiFilterGroup4.Enabled = hasStocks && hasClose;
             UpdateFilter4GroupControlAvailability();
 
             filterApplyButton.Text = filtersApplied ? "خاموش" : "تایید";
             filterApplyButton.Enabled = hasStocks;
             filterApplyButton3.Text = filters3Applied ? "خاموش" : "تایید";
             filterApplyButton3.Enabled = hasStocks;
-            filterApplyButton4.Text = filters4Applied ? "خاموش" : "تایید";
-            filterApplyButton4.Enabled = hasStocks;
-            clearFiltersButton4.Enabled = hasStocks && !filters4Applied;
-
             // «پاک کردن» فقط زمانی مجاز است که فیلترها خاموش باشند.
             clearFiltersButton.Enabled = hasStocks && !filtersApplied;
             clearFiltersButton3.Enabled = hasStocks && !filters3Applied;
@@ -2361,16 +2360,16 @@ namespace Trade.It
             if (filters3Applied)
                 filtered = ApplyFilters3(filtered, definition, filterContext);
 
-            if (filters4Applied)
+            if (filter4GroupApplied[0])
                 filtered = ApplyFilters4(filtered, definition, filterContext);
 
-            if (filters4Applied)
+            if (filter4GroupApplied[1])
                 filtered = ApplyMacdFilters4(filtered, definition, filterContext);
 
-            if (filters4Applied)
+            if (filter4GroupApplied[2])
                 filtered = ApplyIchimokuFilters4(filtered, definition, filterContext);
 
-            if (filters4Applied)
+            if (filter4GroupApplied[3])
                 filtered = ApplyStochRsiFilters4(filtered, definition, filterContext);
 
             var result = filtered.ToList();
