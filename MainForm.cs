@@ -141,6 +141,16 @@ namespace Trade.It
             comparisonRangeApplyButton4.Click += (_, _) => ToggleFilter2Group(7);
             comparisonRangeClearButton4.Click += (_, _) => ClearFilter2Group(7);
             filterApplyButton.Click += FilterApplyButton_Click;
+            maApplyButton3.Click += (_, _) => ApplyFilter3Group(0);
+            maClearButton3.Click += (_, _) => ClearFilter3Group(0);
+            rsiApplyButton3.Click += (_, _) => ApplyFilter3Group(1);
+            rsiClearButton3.Click += (_, _) => ClearFilter3Group(1);
+            distanceApplyButton3.Click += (_, _) => ApplyFilter3Group(2);
+            distanceClearButton3.Click += (_, _) => ClearFilter3Group(2);
+            volumePriceApplyButton3.Click += (_, _) => ApplyFilter3Group(3);
+            volumePriceClearButton3.Click += (_, _) => ClearFilter3Group(3);
+            trendStrengthApplyButton3.Click += (_, _) => ApplyFilter3Group(4);
+            trendStrengthClearButton3.Click += (_, _) => ClearFilter3Group(4);
             aoApplyButton4.Click += (_, _) => ApplyFilter4Group(0);
             aoClearButton4.Click += (_, _) => ClearFilter4Group(0);
             macdApplyButton4.Click += (_, _) => ApplyFilter4Group(1);
@@ -935,7 +945,7 @@ namespace Trade.It
             filtersApplied = false;
             filters2Applied = false;
             Array.Fill(filter2GroupApplied, false);
-            filters3Applied = false;
+            DeactivateFilter3Groups();
             Array.Fill(filter4GroupApplied, false);
             // با تغییر سبد، فیلتر بازار غیرفعال می‌شود؛ اما انتخاب‌های درخت بازار حفظ می‌شوند.
             marketFiltersEnabled = false;
@@ -2071,7 +2081,6 @@ namespace Trade.It
             volumeColumn.Visible = HasVolumeColumn(definition);
 
             var filtersEnabled = hasStocks && !filtersApplied;
-            var filters3Enabled = hasStocks && !filters3Applied;
             tradingStatusGroup.Enabled = filtersEnabled && hasDate;
             pastDaysGroup.Enabled = filtersEnabled && hasDate;
             volumeRatioGroup.Enabled = filtersEnabled && hasVolume;
@@ -2087,11 +2096,12 @@ namespace Trade.It
             ConfigureFilter2Group(6, comparisonRangeGroup3, comparisonRangeApplyButton3, comparisonRangeClearButton3, hasStocks);
             ConfigureFilter2Group(7, comparisonRangeGroup4, comparisonRangeApplyButton4, comparisonRangeClearButton4, hasStocks);
             ohlcChangeFilterGroup.Enabled = filtersEnabled;
-            maFilterGroup3.Enabled = filters3Enabled && hasClose;
-            rsiFilterGroup3.Enabled = filters3Enabled && hasClose;
-            distanceFilterGroup3.Enabled = filters3Enabled && hasHighLow;
-            volumePriceFilterGroup3.Enabled = filters3Enabled && hasVolume && hasClose;
-            trendStrengthFilterGroup3.Enabled = filters3Enabled && hasHighLow;
+            maFilterGroup3.Enabled = hasStocks && hasClose;
+            rsiFilterGroup3.Enabled = hasStocks && hasClose;
+            distanceFilterGroup3.Enabled = hasStocks && hasHighLow;
+            volumePriceFilterGroup3.Enabled = hasStocks && hasVolume && hasClose;
+            trendStrengthFilterGroup3.Enabled = hasStocks && hasHighLow;
+            UpdateFilter3GroupControlAvailability();
             aoFilterGroup4.Enabled = hasStocks && hasHighLow;
             macdFilterGroup4.Enabled = hasStocks && hasClose;
             ichimokuFilterGroup4.Enabled = hasStocks && hasHighLow;

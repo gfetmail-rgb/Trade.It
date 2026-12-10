@@ -506,6 +506,8 @@ namespace Trade.It
             comparison2LabelPrice1 = new Label();
             tabPageFilters3 = new TabPage();
             maFilterGroup3 = new GroupBox();
+            maApplyButton3 = new Button();
+            maClearButton3 = new Button();
             maFilterEnabled3 = new CheckBox();
             maPeriod1Label3 = new Label();
             maPeriod2Label3 = new Label();
@@ -514,6 +516,8 @@ namespace Trade.It
             maFilterMode3 = new ComboBox();
             maPriceMode3 = new ComboBox();
             rsiFilterGroup3 = new GroupBox();
+            rsiApplyButton3 = new Button();
+            rsiClearButton3 = new Button();
             rsiFilterEnabled3 = new CheckBox();
             rsiPeriodLabel3 = new Label();
             rsiConditionLabel3 = new Label();
@@ -524,6 +528,8 @@ namespace Trade.It
             rsiMinimum3 = new TextBox();
             rsiMaximum3 = new TextBox();
             distanceFilterGroup3 = new GroupBox();
+            distanceApplyButton3 = new Button();
+            distanceClearButton3 = new Button();
             distanceFilterEnabled3 = new CheckBox();
             distanceHighPeriodLabel3 = new Label();
             distanceHighMaxLabel3 = new Label();
@@ -534,6 +540,8 @@ namespace Trade.It
             distanceLowPeriod3 = new TextBox();
             distanceLowMin3 = new TextBox();
             volumePriceFilterGroup3 = new GroupBox();
+            volumePriceApplyButton3 = new Button();
+            volumePriceClearButton3 = new Button();
             volumePriceFilterEnabled3 = new CheckBox();
             volumePeriodLabel3 = new Label();
             volumeRatioLabel3 = new Label();
@@ -542,6 +550,8 @@ namespace Trade.It
             volumePriceRatio3 = new TextBox();
             volumePriceDirection3 = new ComboBox();
             trendStrengthFilterGroup3 = new GroupBox();
+            trendStrengthApplyButton3 = new Button();
+            trendStrengthClearButton3 = new Button();
             trendStrengthFilterEnabled3 = new CheckBox();
             adxPeriodLabel3 = new Label();
             adxMinimumLabel3 = new Label();
@@ -2777,8 +2787,6 @@ namespace Trade.It
             tabPageFilters3.Controls.Add(distanceFilterGroup3);
             tabPageFilters3.Controls.Add(volumePriceFilterGroup3);
             tabPageFilters3.Controls.Add(trendStrengthFilterGroup3);
-            tabPageFilters3.Controls.Add(filterApplyButton3);
-            tabPageFilters3.Controls.Add(clearFiltersButton3);
             tabPageFilters3.Controls.Add(filterCountLabel3);
             tabPageFilters3.Location = new Point(4, 34);
             tabPageFilters3.Name = "tabPageFilters3";
@@ -2790,8 +2798,9 @@ namespace Trade.It
             // 
             // maFilterGroup3
             // 
-            maFilterGroup3.Controls.Add(maFilterEnabled3);
             maFilterGroup3.Controls.Add(maPeriod1Label3);
+            maFilterGroup3.Controls.Add(maApplyButton3);
+            maFilterGroup3.Controls.Add(maClearButton3);
             maFilterGroup3.Controls.Add(maPeriod2Label3);
             maFilterGroup3.Controls.Add(maFilterPeriod1_3);
             maFilterGroup3.Controls.Add(maFilterPeriod2_3);
@@ -2807,15 +2816,6 @@ namespace Trade.It
             // 
             // maFilterEnabled3
             // 
-            maFilterEnabled3.AutoSize = true;
-            maFilterEnabled3.Location = new Point(270, 30);
-            maFilterEnabled3.Name = "maFilterEnabled3";
-            maFilterEnabled3.RightToLeft = RightToLeft.Yes;
-            maFilterEnabled3.Size = new Size(75, 29);
-            maFilterEnabled3.TabIndex = 0;
-            maFilterEnabled3.Text = "فعال";
-            maFilterEnabled3.UseVisualStyleBackColor = true;
-            maFilterEnabled3.CheckedChanged += maFilterEnabled3_CheckedChanged;
             // 
             // maPeriod1Label3
             // 
@@ -2879,8 +2879,9 @@ namespace Trade.It
             // 
             // rsiFilterGroup3
             // 
-            rsiFilterGroup3.Controls.Add(rsiFilterEnabled3);
             rsiFilterGroup3.Controls.Add(rsiPeriodLabel3);
+            rsiFilterGroup3.Controls.Add(rsiApplyButton3);
+            rsiFilterGroup3.Controls.Add(rsiClearButton3);
             rsiFilterGroup3.Controls.Add(rsiConditionLabel3);
             rsiFilterGroup3.Controls.Add(rsiMinimumLabel3);
             rsiFilterGroup3.Controls.Add(rsiMaximumLabel3);
@@ -2898,15 +2899,6 @@ namespace Trade.It
             // 
             // rsiFilterEnabled3
             // 
-            rsiFilterEnabled3.AutoSize = true;
-            rsiFilterEnabled3.Location = new Point(270, 30);
-            rsiFilterEnabled3.Name = "rsiFilterEnabled3";
-            rsiFilterEnabled3.RightToLeft = RightToLeft.Yes;
-            rsiFilterEnabled3.Size = new Size(75, 29);
-            rsiFilterEnabled3.TabIndex = 0;
-            rsiFilterEnabled3.Text = "فعال";
-            rsiFilterEnabled3.UseVisualStyleBackColor = true;
-            rsiFilterEnabled3.CheckedChanged += rsiFilterEnabled3_CheckedChanged;
             // 
             // rsiPeriodLabel3
             // 
@@ -2988,8 +2980,9 @@ namespace Trade.It
             // 
             // distanceFilterGroup3
             // 
-            distanceFilterGroup3.Controls.Add(distanceFilterEnabled3);
             distanceFilterGroup3.Controls.Add(distanceHighPeriodLabel3);
+            distanceFilterGroup3.Controls.Add(distanceApplyButton3);
+            distanceFilterGroup3.Controls.Add(distanceClearButton3);
             distanceFilterGroup3.Controls.Add(distanceHighMaxLabel3);
             distanceFilterGroup3.Controls.Add(distanceLowPeriodLabel3);
             distanceFilterGroup3.Controls.Add(distanceLowMinLabel3);
@@ -3008,15 +3001,6 @@ namespace Trade.It
             // 
             // distanceFilterEnabled3
             // 
-            distanceFilterEnabled3.AutoSize = true;
-            distanceFilterEnabled3.Location = new Point(270, 30);
-            distanceFilterEnabled3.Name = "distanceFilterEnabled3";
-            distanceFilterEnabled3.RightToLeft = RightToLeft.Yes;
-            distanceFilterEnabled3.Size = new Size(75, 29);
-            distanceFilterEnabled3.TabIndex = 0;
-            distanceFilterEnabled3.Text = "فعال";
-            distanceFilterEnabled3.UseVisualStyleBackColor = true;
-            distanceFilterEnabled3.CheckedChanged += distanceFilterEnabled3_CheckedChanged;
             // 
             // distanceHighPeriodLabel3
             // 
@@ -3096,8 +3080,9 @@ namespace Trade.It
             // 
             // volumePriceFilterGroup3
             // 
-            volumePriceFilterGroup3.Controls.Add(volumePriceFilterEnabled3);
             volumePriceFilterGroup3.Controls.Add(volumePeriodLabel3);
+            volumePriceFilterGroup3.Controls.Add(volumePriceApplyButton3);
+            volumePriceFilterGroup3.Controls.Add(volumePriceClearButton3);
             volumePriceFilterGroup3.Controls.Add(volumeRatioLabel3);
             volumePriceFilterGroup3.Controls.Add(volumeDirectionLabel3);
             volumePriceFilterGroup3.Controls.Add(volumePricePeriod3);
@@ -3113,15 +3098,6 @@ namespace Trade.It
             // 
             // volumePriceFilterEnabled3
             // 
-            volumePriceFilterEnabled3.AutoSize = true;
-            volumePriceFilterEnabled3.Location = new Point(279, 30);
-            volumePriceFilterEnabled3.Name = "volumePriceFilterEnabled3";
-            volumePriceFilterEnabled3.RightToLeft = RightToLeft.Yes;
-            volumePriceFilterEnabled3.Size = new Size(75, 29);
-            volumePriceFilterEnabled3.TabIndex = 0;
-            volumePriceFilterEnabled3.Text = "فعال";
-            volumePriceFilterEnabled3.UseVisualStyleBackColor = true;
-            volumePriceFilterEnabled3.CheckedChanged += volumePriceFilterEnabled3_CheckedChanged;
             // 
             // volumePeriodLabel3
             // 
@@ -3184,8 +3160,9 @@ namespace Trade.It
             // 
             // trendStrengthFilterGroup3
             // 
-            trendStrengthFilterGroup3.Controls.Add(trendStrengthFilterEnabled3);
             trendStrengthFilterGroup3.Controls.Add(adxPeriodLabel3);
+            trendStrengthFilterGroup3.Controls.Add(trendStrengthApplyButton3);
+            trendStrengthFilterGroup3.Controls.Add(trendStrengthClearButton3);
             trendStrengthFilterGroup3.Controls.Add(adxMinimumLabel3);
             trendStrengthFilterGroup3.Controls.Add(adxPeriod3);
             trendStrengthFilterGroup3.Controls.Add(adxMinimum3);
@@ -3200,15 +3177,6 @@ namespace Trade.It
             // 
             // trendStrengthFilterEnabled3
             // 
-            trendStrengthFilterEnabled3.AutoSize = true;
-            trendStrengthFilterEnabled3.Location = new Point(270, 30);
-            trendStrengthFilterEnabled3.Name = "trendStrengthFilterEnabled3";
-            trendStrengthFilterEnabled3.RightToLeft = RightToLeft.Yes;
-            trendStrengthFilterEnabled3.Size = new Size(75, 29);
-            trendStrengthFilterEnabled3.TabIndex = 0;
-            trendStrengthFilterEnabled3.Text = "فعال";
-            trendStrengthFilterEnabled3.UseVisualStyleBackColor = true;
-            trendStrengthFilterEnabled3.CheckedChanged += trendStrengthFilterEnabled3_CheckedChanged;
             // 
             // adxPeriodLabel3
             // 
@@ -3260,6 +3228,57 @@ namespace Trade.It
             adxDirection3.Size = new Size(333, 33);
             adxDirection3.TabIndex = 0;
             // 
+            // Independent action buttons for each tab-3 filter group.
+            maApplyButton3.Location = new Point(8, 18);
+            maApplyButton3.Name = "maApplyButton3";
+            maApplyButton3.Size = new Size(52, 25);
+            maApplyButton3.Text = "تایید";
+            maApplyButton3.UseVisualStyleBackColor = true;
+            maClearButton3.Location = new Point(64, 18);
+            maClearButton3.Name = "maClearButton3";
+            maClearButton3.Size = new Size(52, 25);
+            maClearButton3.Text = "پاک";
+            maClearButton3.UseVisualStyleBackColor = true;
+            rsiApplyButton3.Location = new Point(8, 18);
+            rsiApplyButton3.Name = "rsiApplyButton3";
+            rsiApplyButton3.Size = new Size(52, 25);
+            rsiApplyButton3.Text = "تایید";
+            rsiApplyButton3.UseVisualStyleBackColor = true;
+            rsiClearButton3.Location = new Point(64, 18);
+            rsiClearButton3.Name = "rsiClearButton3";
+            rsiClearButton3.Size = new Size(52, 25);
+            rsiClearButton3.Text = "پاک";
+            rsiClearButton3.UseVisualStyleBackColor = true;
+            distanceApplyButton3.Location = new Point(8, 18);
+            distanceApplyButton3.Name = "distanceApplyButton3";
+            distanceApplyButton3.Size = new Size(52, 25);
+            distanceApplyButton3.Text = "تایید";
+            distanceApplyButton3.UseVisualStyleBackColor = true;
+            distanceClearButton3.Location = new Point(64, 18);
+            distanceClearButton3.Name = "distanceClearButton3";
+            distanceClearButton3.Size = new Size(52, 25);
+            distanceClearButton3.Text = "پاک";
+            distanceClearButton3.UseVisualStyleBackColor = true;
+            volumePriceApplyButton3.Location = new Point(8, 18);
+            volumePriceApplyButton3.Name = "volumePriceApplyButton3";
+            volumePriceApplyButton3.Size = new Size(52, 25);
+            volumePriceApplyButton3.Text = "تایید";
+            volumePriceApplyButton3.UseVisualStyleBackColor = true;
+            volumePriceClearButton3.Location = new Point(64, 18);
+            volumePriceClearButton3.Name = "volumePriceClearButton3";
+            volumePriceClearButton3.Size = new Size(52, 25);
+            volumePriceClearButton3.Text = "پاک";
+            volumePriceClearButton3.UseVisualStyleBackColor = true;
+            trendStrengthApplyButton3.Location = new Point(250, 18);
+            trendStrengthApplyButton3.Name = "trendStrengthApplyButton3";
+            trendStrengthApplyButton3.Size = new Size(52, 25);
+            trendStrengthApplyButton3.Text = "تایید";
+            trendStrengthApplyButton3.UseVisualStyleBackColor = true;
+            trendStrengthClearButton3.Location = new Point(306, 18);
+            trendStrengthClearButton3.Name = "trendStrengthClearButton3";
+            trendStrengthClearButton3.Size = new Size(52, 25);
+            trendStrengthClearButton3.Text = "پاک";
+            trendStrengthClearButton3.UseVisualStyleBackColor = true;
             // filterApplyButton3
             // 
             filterApplyButton3.Location = new Point(198, 882);
@@ -3268,7 +3287,6 @@ namespace Trade.It
             filterApplyButton3.TabIndex = 0;
             filterApplyButton3.Text = "تایید";
             filterApplyButton3.UseVisualStyleBackColor = true;
-            filterApplyButton3.Click += FilterApplyButton_Click;
             // 
             // clearFiltersButton3
             // 
@@ -3278,7 +3296,6 @@ namespace Trade.It
             clearFiltersButton3.TabIndex = 1;
             clearFiltersButton3.Text = "پاک";
             clearFiltersButton3.UseVisualStyleBackColor = true;
-            clearFiltersButton3.Click += ClearFiltersButton_Click;
             // 
             // filterCountLabel3
             // 

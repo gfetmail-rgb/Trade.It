@@ -5,8 +5,19 @@ namespace Trade.It
     public partial class MainForm
     {
         private bool filters3Applied;
+        private readonly bool[] filter3GroupApplied = new bool[5];
+        private Button maApplyButton3 = null!;
+        private Button maClearButton3 = null!;
+        private Button rsiApplyButton3 = null!;
+        private Button rsiClearButton3 = null!;
+        private Button distanceApplyButton3 = null!;
+        private Button distanceClearButton3 = null!;
+        private Button volumePriceApplyButton3 = null!;
+        private Button volumePriceClearButton3 = null!;
+        private Button trendStrengthApplyButton3 = null!;
+        private Button trendStrengthClearButton3 = null!;
 
-        private bool ValidateFilters3Inputs()
+        private bool ValidateFilters3Inputs(int? onlyGroup = null)
         {
             var errors = new List<string>();
 
@@ -30,7 +41,7 @@ namespace Trade.It
                 return false;
             }
 
-            if (maFilterEnabled3.Checked)
+            if (onlyGroup == null || onlyGroup.Value == 0)
             {
                 ReadPositiveInt(maFilterPeriod1_3, "میانگین متحرک، دوره اول", out var first);
                 if (ReadPositiveInt(maFilterPeriod2_3, "میانگین متحرک، دوره بلند", out var second) &&
@@ -38,16 +49,18 @@ namespace Trade.It
                     errors.Add("دوره کوتاه باید از دوره بلند کوچک‌تر باشد.");
             }
 
-            if (rsiFilterEnabled3.Checked)
+            if (onlyGroup == null || onlyGroup.Value == 1)
             {
                 ReadPositiveInt(rsiPeriod3, "RSI، دوره", out _);
                 var validMin = ReadNonNegative(rsiMinimum3, "RSI، حد پایین", out var min);
                 var validMax = ReadNonNegative(rsiMaximum3, "RSI، حد بالا", out var max);
                 if (validMin && validMax && (min > 100 || max > 100 || min > max))
                     errors.Add("مقادیر RSI باید بین صفر تا ۱۰۰ باشند و حد پایین از حد بالا بیشتر نباشد.");
+                if (rsiOperator3.SelectedIndex < 0)
+                    errors.Add("شرط RSI را انتخاب کنید.");
             }
 
-            if (distanceFilterEnabled3.Checked)
+            if (onlyGroup == null || onlyGroup.Value == 2)
             {
                 ReadPositiveInt(distanceHighPeriod3, "فاصله از سقف، دوره", out _);
                 ReadNonNegative(distanceHighMax3, "حداقل فاصله از سقف", out _);
@@ -55,19 +68,23 @@ namespace Trade.It
                 ReadNonNegative(distanceLowMin3, "حداکثر فاصله از کف", out _);
             }
 
-            if (volumePriceFilterEnabled3.Checked)
+            if (onlyGroup == null || onlyGroup.Value == 3)
             {
                 ReadPositiveInt(volumePricePeriod3, "افزایش حجم، دوره میانگین", out _);
                 var validRatio = ReadNonNegative(volumePriceRatio3, "افزایش حجم، نسبت حداقل", out var ratio);
                 if (validRatio && ratio <= 0)
                     errors.Add("نسبت حجم باید بزرگ‌تر از صفر باشد.");
+                if (volumePriceDirection3.SelectedIndex < 0)
+                    errors.Add("جهت تغییر قیمت را انتخاب کنید.");
             }
 
-            if (trendStrengthFilterEnabled3.Checked)
+            if (onlyGroup == null || onlyGroup.Value == 4)
             {
                 ReadPositiveInt(adxPeriod3, "ADX، دوره", out _);
                 if (!ReadNonNegative(adxMinimum3, "ADX، حداقل قدرت روند", out var adx) || adx > 100)
                     errors.Add("حداقل ADX باید بین صفر تا ۱۰۰ باشد.");
+                if (adxDirection3.SelectedIndex < 0)
+                    errors.Add("جهت روند ADX را انتخاب کنید.");
             }
 
             if (errors.Count == 0)
@@ -464,11 +481,7 @@ namespace Trade.It
 
         private void ResetFilters3()
         {
-            maFilterEnabled3.Checked = false;
-            rsiFilterEnabled3.Checked = false;
-            distanceFilterEnabled3.Checked = false;
-            volumePriceFilterEnabled3.Checked = false;
-            trendStrengthFilterEnabled3.Checked = false;
+            DeactivateFilter3Groups();
 
             maFilterMode3.SelectedIndex = 0;
             maPriceMode3.SelectedIndex = 3;
@@ -488,6 +501,117 @@ namespace Trade.It
             adxPeriod3.Text = "14";
             adxMinimum3.Text = "20";
             adxDirection3.SelectedIndex = 0;
+        }
+
+        private void DeactivateFilter3Groups()
+        {
+            Array.Fill(filter3GroupApplied, false);
+            filters3Applied = false;
+            maFilterEnabled3.Checked = false;
+            rsiFilterEnabled3.Checked = false;
+            distanceFilterEnabled3.Checked = false;
+            volumePriceFilterEnabled3.Checked = false;
+            trendStrengthFilterEnabled3.Checked = false;
+        }
+
+        private void UpdateFilter3GroupControlAvailability()
+        {
+            ConfigureFilter3GroupControls(maFilterGroup3, maApplyButton3, maClearButton3, filter3GroupApplied[0]);
+            ConfigureFilter3GroupControls(rsiFilterGroup3, rsiApplyButton3, rsiClearButton3, filter3GroupApplied[1]);
+            ConfigureFilter3GroupControls(distanceFilterGroup3, distanceApplyButton3, distanceClearButton3, filter3GroupApplied[2]);
+            ConfigureFilter3GroupControls(volumePriceFilterGroup3, volumePriceApplyButton3, volumePriceClearButton3, filter3GroupApplied[3]);
+            ConfigureFilter3GroupControls(trendStrengthFilterGroup3, trendStrengthApplyButton3, trendStrengthClearButton3, filter3GroupApplied[4]);
+        }
+
+        private static void ConfigureFilter3GroupControls(GroupBox group, Button applyButton, Button clearButton, bool isApplied)
+        {
+            var canEdit = group.Enabled && !isApplied;
+            foreach (Control control in group.Controls)
+            {
+                if (ReferenceEquals(control, applyButton) || ReferenceEquals(control, clearButton))
+                    control.Enabled = group.Enabled;
+                else
+                    control.Enabled = canEdit;
+            }
+            applyButton.Text = "تایید";
+        }
+
+        private void ApplyFilter3Group(int filterIndex)
+        {
+            if (filterIndex < 0 || filterIndex >= filter3GroupApplied.Length ||
+                !ValidateFilters3Inputs(filterIndex))
+                return;
+
+            ClearDisplayedChartIfAny();
+            switch (filterIndex)
+            {
+                case 0: maFilterEnabled3.Checked = true; break;
+                case 1: rsiFilterEnabled3.Checked = true; break;
+                case 2: distanceFilterEnabled3.Checked = true; break;
+                case 3: volumePriceFilterEnabled3.Checked = true; break;
+                case 4: trendStrengthFilterEnabled3.Checked = true; break;
+            }
+            filter3GroupApplied[filterIndex] = true;
+            filters3Applied = filter3GroupApplied.Any(isApplied => isApplied);
+            ApplyTradingStatusFilterWithWaitCursor();
+            UpdateFilterControlAvailability();
+        }
+
+        private void ClearFilter3Group(int filterIndex)
+        {
+            if (filterIndex < 0 || filterIndex >= filter3GroupApplied.Length)
+                return;
+
+            ClearDisplayedChartIfAny();
+            resettingFilters = true;
+            try
+            {
+                switch (filterIndex)
+                {
+                    case 0:
+                        maFilterEnabled3.Checked = false;
+                        maFilterMode3.SelectedIndex = 0;
+                        maPriceMode3.SelectedIndex = 3;
+                        maFilterPeriod1_3.Text = "20";
+                        maFilterPeriod2_3.Text = "50";
+                        break;
+                    case 1:
+                        rsiFilterEnabled3.Checked = false;
+                        rsiPeriod3.Text = "14";
+                        rsiOperator3.SelectedIndex = 0;
+                        rsiMinimum3.Text = "40";
+                        rsiMaximum3.Text = "70";
+                        break;
+                    case 2:
+                        distanceFilterEnabled3.Checked = false;
+                        distanceHighPeriod3.Text = "20";
+                        distanceHighMax3.Text = "8";
+                        distanceLowPeriod3.Text = "20";
+                        distanceLowMin3.Text = "2";
+                        break;
+                    case 3:
+                        volumePriceFilterEnabled3.Checked = false;
+                        volumePricePeriod3.Text = "20";
+                        volumePriceRatio3.Text = "1.3";
+                        volumePriceDirection3.SelectedIndex = 0;
+                        break;
+                    case 4:
+                        trendStrengthFilterEnabled3.Checked = false;
+                        adxPeriod3.Text = "14";
+                        adxMinimum3.Text = "20";
+                        adxDirection3.SelectedIndex = 0;
+                        break;
+                }
+            }
+            finally
+            {
+                resettingFilters = false;
+            }
+
+            filter3GroupApplied[filterIndex] = false;
+            filters3Applied = filter3GroupApplied.Any(isApplied => isApplied);
+            UpdateFilterControlAvailability();
+            ApplyTradingStatusFilterWithWaitCursor();
         }
 
         private void UpdateFilters3Count(string text)
