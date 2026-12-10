@@ -169,7 +169,6 @@ namespace Trade.It
             noDateAxisLabel.MouseDown += NoDateAxisLabel_MouseDown;
             MouseMove += NoDateAxis_MouseMove;
             Resize += NoDateAxis_Resize;
-            Resize += (_, _) => SyncOnFuMoradiButtons();
         }
 
         public void SetData(IEnumerable<TradingChartPoint> data, string? symbol = null, string? timeFrame = null, bool dataIsOrdered = false)
@@ -179,9 +178,6 @@ namespace Trade.It
             chartTimeFrame = timeFrame?.Trim() ?? string.Empty;
             points.Clear();
             points.AddRange(dataIsOrdered ? data : data.OrderBy(x => x.Date));
-            onFuMoradiAnchorIndex = points.Count > 0 ? points.Count - 1 : -1;
-            onFuMoradiCachedAnchorIndex = -1;
-            onFuMoradiForecast.Clear();
             InvalidateIchimokuCache();
             InvalidateBollingerCache();
             InvalidateObvCache();
@@ -463,8 +459,6 @@ namespace Trade.It
                 VolumePanelRatio = volumePanelRatio,
                 VolumePanelVisible = volumePanelVisible,
                 Indicators = indicators.Select(indicator => indicator.Clone()).ToList(),
-                OnFuMoradiAutoMode = onFuMoradiAutoMode,
-                OnFuMoradiHasOptimizedParameters = onFuMoradiHasOptimizedParameters
             };
 
             foreach (var drawing in drawings)
@@ -811,21 +805,12 @@ namespace Trade.It
                 indicators.Clear();
                 foreach (var savedIndicator in document.Indicators)
                 {
-                    if (savedIndicator != null)
+                    if (savedIndicator != null && Enum.IsDefined(typeof(ChartIndicatorType), savedIndicator.Type))
                         indicators.Add(savedIndicator.Clone());
                 }
 
                 selectedIndicatorIndex = -1;
-                var hasOnFuMoradi = indicators.Any(indicator => indicator.Type == ChartIndicatorType.OnFuMoradi);
-                onFuMoradiAutoMode = hasOnFuMoradi && document.OnFuMoradiAutoMode;
-                onFuMoradiHasOptimizedParameters = hasOnFuMoradi && document.OnFuMoradiHasOptimizedParameters;
-                onFuMoradiAnchorIndex = -1;
-                onFuMoradiCachedAnchorIndex = -1;
-                onFuMoradiCachedIndicatorIndex = -1;
-                onFuMoradiForecast.Clear();
-
                 SyncPriceIndicatorButtons();
-                SyncOnFuMoradiButtons();
             }
 
             if (restoreView)
@@ -898,9 +883,6 @@ namespace Trade.It
             testEndIndex = -1;
             testAnchorIndex = -1;
             testAnchorScreenX = 0f;
-            onFuMoradiAnchorIndex = enabled ? -1 : (points.Count > 0 ? points.Count - 1 : -1);
-            onFuMoradiCachedAnchorIndex = -1;
-            onFuMoradiForecast.Clear();
 
             // با ورود/خروج از حالت تست، هیچ وضعیت نیمه‌کاره‌ای از
             // ورودی ماوس نباید به رسم ابزارهای معمولی منتقل شود.
@@ -938,11 +920,6 @@ namespace Trade.It
 
             testEndIndex = nextEnd;
             testAnchorIndex = testEndIndex;
-            if (IsOnFuMoradiActive)
-            {
-                onFuMoradiAnchorIndex = testEndIndex;
-                onFuMoradiCachedAnchorIndex = -1;
-            }
             KeepTestAnchorFixed();
             crosshairIndex = -1;
             Invalidate();
@@ -1069,11 +1046,6 @@ namespace Trade.It
             // را یک کندل به چپ/راست جابه‌جا می‌کند.
             testEndIndex = Math.Clamp(firstIndex + relativeIndex, 0, points.Count - 1);
             testAnchorIndex = testEndIndex;
-            if (IsOnFuMoradiActive)
-            {
-                onFuMoradiAnchorIndex = testEndIndex;
-                onFuMoradiCachedAnchorIndex = -1;
-            }
             testAnchorScreenX = location.X;
             testStartSelected = true;
             KeepTestAnchorFixed();
@@ -1732,8 +1704,6 @@ namespace Trade.It
             }
             if (points.Count > 1)
             {
-                onFuMoradiMouseDownPoint = e.Location;
-                onFuMoradiClickCandidate = IsOnFuMoradiActive && IsInsidePlot(e.Location);
                 panning = true;
                 panStartPoint = e.Location;
                 panStartFirstIndex = firstIndex;
@@ -2210,18 +2180,6 @@ namespace Trade.It
             }
             if (panning && Capture && points.Count > 1)
             {
-                if (onFuMoradiClickCandidate)
-                {
-                    var dragSize = SystemInformation.DragSize;
-                    var clickDx = Math.Abs(e.X - onFuMoradiMouseDownPoint.X);
-                    var clickDy = Math.Abs(e.Y - onFuMoradiMouseDownPoint.Y);
-                    if (clickDx < Math.Max(1, dragSize.Width / 2) &&
-                        clickDy < Math.Max(1, dragSize.Height / 2))
-                        return;
-
-                    onFuMoradiClickCandidate = false;
-                }
-
                 var dx = e.X - panStartPoint.X;
                 var dy = e.Y - panStartPoint.Y;
                 var step = Math.Max(1.0, GetPlotRectangle().Width / (double)Math.Max(1, visibleCount));
@@ -2286,18 +2244,6 @@ namespace Trade.It
                     AnalysisChanged?.Invoke(this, EventArgs.Empty);
                     return;
                 }
-                if (onFuMoradiClickCandidate)
-                {
-                    var dragSize = SystemInformation.DragSize;
-                    var clickDx = Math.Abs(e.X - onFuMoradiMouseDownPoint.X);
-                    var clickDy = Math.Abs(e.Y - onFuMoradiMouseDownPoint.Y);
-                    var isClick = clickDx < Math.Max(1, dragSize.Width / 2) &&
-                                  clickDy < Math.Max(1, dragSize.Height / 2);
-                    onFuMoradiClickCandidate = false;
-                    if (isClick)
-                        SelectOnFuMoradiAnchor(e.Location);
-                }
-
                 if (horizontalAxisDrag || verticalAxisDrag || panning)
                 {
                     horizontalAxisDrag = false; verticalAxisDrag = false; panning = false; Capture = false; Cursor = Cursors.Default; Invalidate();

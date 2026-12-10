@@ -3,15 +3,12 @@ namespace Trade.It
     public partial class MainForm
     {
         private TradingChartControl? indicatorContextChart;
-        private static int onFuMoradiClickSequence;
-        private int currentOnFuMoradiClickSequence;
 
         private static int indicatorMenuRuntimeInitializationCount;
 
         private void InitializeIndicatorMenuRuntime()
         {
             var initialization = System.Threading.Interlocked.Increment(ref indicatorMenuRuntimeInitializationCount);
-            System.Diagnostics.Debug.WriteLine($"[OnFuMoradiInit] InitializeIndicatorMenuRuntime Count={initialization}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}, Stack={Environment.StackTrace}");
             indicatorBollingerMenuItem.Text = "Bollinger Bands";
             indicatorDonchianMenuItem.Text = "Donchian Channel";
             indicatorMaMenuItem.Click += (_, _) => AddMovingAverageToActiveChart();
@@ -28,25 +25,6 @@ namespace Trade.It
             indicatorVwapMenuItem.Click += (_, _) => AddVwapToActiveChart();
             indicatorDonchianMenuItem.Click += (_, _) => AddDonchianToActiveChart();
             indicatorAwesomeOscillatorMenuItem.Click += (_, _) => AddAwesomeOscillatorToActiveChart();
-            indicatorOnFuMoradiMenuItem.MouseDown += (_, e) =>
-            {
-                System.Diagnostics.Debug.WriteLine($"[OnFuMoradiInput] MOUSE_DOWN Button={e.Button}, Clicks={e.Clicks}, X={e.X}, Y={e.Y}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
-            };
-            indicatorOnFuMoradiMenuItem.MouseUp += (_, e) =>
-            {
-                System.Diagnostics.Debug.WriteLine($"[OnFuMoradiInput] MOUSE_UP Button={e.Button}, Clicks={e.Clicks}, X={e.X}, Y={e.Y}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
-            };
-            indicatorOnFuMoradiMenuItem.DoubleClick += (_, _) =>
-            {
-                System.Diagnostics.Debug.WriteLine($"[OnFuMoradiInput] DOUBLE_CLICK MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
-            };
-            indicatorOnFuMoradiMenuItem.Click += (_, _) =>
-            {
-                var sequence = System.Threading.Interlocked.Increment(ref onFuMoradiClickSequence);
-                currentOnFuMoradiClickSequence = sequence;
-                System.Diagnostics.Debug.WriteLine($"[OnFuMoradiTrace] MENU_CLICK Seq={sequence}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
-                AddOnFuMoradiToActiveChart();
-            };
             indicatorClearMenuItem.Click += (_, _) => ClearOverlayIndicatorsFromActiveChart();
             indicatorClearLowerMenuItem.Click += (_, _) => ClearLowerPanelIndicatorsFromActiveChart();
 
@@ -164,21 +142,6 @@ namespace Trade.It
             chart.AddAwesomeOscillator();
         }
 
-        private void AddOnFuMoradiToActiveChart()
-        {
-            System.Diagnostics.Debug.WriteLine($"[OnFuMoradiTrace] ADD_HANDLER Seq={currentOnFuMoradiClickSequence}, MainForm={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)}, Thread={Environment.CurrentManagedThreadId}, Tick={Environment.TickCount64}");
-            var chart = GetActiveChart();
-            if (chart == null || chart.Points.Count == 0 ||
-                !string.IsNullOrWhiteSpace(chart.ChartTimeFrame))
-            {
-                MessageBox.Show(this, "OnFuMoradi فقط روی چارت معمولی نماد قابل استفاده است؛ در تحلیل چندتایم‌فریمی در دسترس نیست.",
-                    "OnFuMoradi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            chart.ToggleOnFuMoradi();
-        }
-
         private void AddDonchianToActiveChart()
         {
             var chart = GetActiveChart();
@@ -278,25 +241,7 @@ namespace Trade.It
             if (index < 0 || index >= chart.Indicators.Count)
                 return;
 
-            if (chart.Indicators[index].Type == ChartIndicatorType.OnFuMoradi)
-            {
-                using var dialog = new OnFuMoradiSettingsForm(chart.Indicators[index]);
-                if (dialog.ShowDialog(this) == DialogResult.OK &&
-                    !chart.TryApplyOnFuMoradiManualSettings(
-                        index,
-                        dialog.TrendWeight,
-                        dialog.MomentumWeight,
-                        dialog.MeanReversionWeight,
-                        dialog.VolatilityLimit,
-                        dialog.WickPatternWeight,
-                        dialog.ForecastCandleCount,
-                        out var error))
-                {
-                    MessageBox.Show(this, $"ذخیره تنظیمات OnFuMoradi انجام نشد: {error}",
-                        "OnFuMoradi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-            else if (chart.Indicators[index].Type == ChartIndicatorType.StochasticRelativeStrengthIndex)
+            if (chart.Indicators[index].Type == ChartIndicatorType.StochasticRelativeStrengthIndex)
             {
                 using var dialog = new StochasticRsiSettingsForm(chart.Indicators[index], chart.Points.Count);
                 if (dialog.ShowDialog(this) == DialogResult.OK)
@@ -444,8 +389,7 @@ namespace Trade.It
                     x.Type == ChartIndicatorType.Ichimoku ||
                     x.Type == ChartIndicatorType.BollingerBands ||
                     x.Type == ChartIndicatorType.VolumeWeightedAveragePrice ||
-                    x.Type == ChartIndicatorType.DonchianChannel ||
-                    x.Type == ChartIndicatorType.OnFuMoradi));
+                    x.Type == ChartIndicatorType.DonchianChannel));
         }
 
         private void ClearLowerPanelIndicatorsFromActiveChart()

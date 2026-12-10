@@ -12,11 +12,9 @@ namespace Trade.It
             SyncPriceIndicatorButtons();
             e.Graphics.Clear(BackColor);
             base.OnPaint(e);
-            System.Diagnostics.Debug.WriteLine($"[OnFuMoradi] OnPaint entered: Instance={onFuMoradiInstanceId}, Symbol={chartSymbol}, Points={points.Count}, Active={IsOnFuMoradiActive}, Indicators={indicators.Count}, Types={string.Join(",", indicators.Select(x => x.Type.ToString()))}, Size={Width}x{Height}");
             if (points.Count == 0)
             {
-                System.Diagnostics.Debug.WriteLine("[OnFuMoradi] OnPaint skipped: no points");
-                return;
+                    return;
             }
 
             var plot = GetPlotRectangle();
@@ -24,8 +22,7 @@ namespace Trade.It
             var visible = points.Skip(firstIndex).Take(Math.Max(1, naturalEndIndex - firstIndex)).ToList();
             if (visible.Count == 0)
             {
-                System.Diagnostics.Debug.WriteLine("[OnFuMoradi] OnPaint skipped: visible list is empty");
-                return;
+                    return;
             }
 
             // Test Mode فقط تعداد کندل‌های نمایش‌داده‌شده را محدود می‌کند؛
@@ -41,9 +38,6 @@ namespace Trade.It
                 ? visible
                 : visible.Take(displayedCount).ToList();
             GetVerticalRange(scaledVisible, out var min, out var max);
-            System.Diagnostics.Debug.WriteLine($"[OnFuMoradi] Before forecast expansion: FirstIndex={firstIndex}, VisibleCount={visibleCount}, DisplayedCount={displayedCount}, Min={min}, Max={max}");
-            ExpandPriceRangeForOnFuMoradi(ref min, ref max);
-            System.Diagnostics.Debug.WriteLine($"[OnFuMoradi] After forecast expansion: ForecastCandles={onFuMoradiForecast.Count}, Min={min}, Max={max}");
 
             using var gridPen = new Pen(LineAppearanceSettings.GridColor, LineAppearanceSettings.GridLineWidth) { DashStyle = LineAppearanceSettings.GridLineStyle };
             using var axisPen = new Pen(Color.FromArgb(150, 150, 150), 1);
@@ -143,8 +137,6 @@ namespace Trade.It
                     }
                 }
             }
-
-            RenderOnFuMoradiForecast(e.Graphics, plot, layoutCount, min, max, displayedCount, step, initialOffset);
 
             DrawIndicators(e.Graphics, plot, layoutCount, min, max, displayedCount, step, initialOffset);
 

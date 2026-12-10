@@ -25,8 +25,6 @@ namespace Trade.It
         public bool VolumePanelVisible { get; set; } = true;
         // null means a legacy file that predates indicator persistence; an empty list is an intentional empty layout.
         public List<ChartIndicator>? Indicators { get; set; }
-        public bool OnFuMoradiAutoMode { get; set; }
-        public bool OnFuMoradiHasOptimizedParameters { get; set; }
         public List<ChartAnalysisDrawing> Drawings { get; set; } = new();
         public List<ChartAnalysisDrawing> AdvancedDrawings { get; set; } = new();
         public List<ChartAnalysisDrawing> ExtraDrawings { get; set; } = new();

@@ -21,7 +21,6 @@ namespace Trade.It
         private System.Windows.Forms.ToolStripMenuItem indicatorVwapMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorDonchianMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorAwesomeOscillatorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem indicatorOnFuMoradiMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorClearMenuItem;
         private System.Windows.Forms.ToolStripMenuItem indicatorClearLowerMenuItem;
         private System.Windows.Forms.ContextMenuStrip indicatorContextMenuStrip;
@@ -319,7 +318,6 @@ namespace Trade.It
             indicatorStochasticRsiMenuItem = new ToolStripMenuItem();
             indicatorMacdMenuItem = new ToolStripMenuItem();
             indicatorAwesomeOscillatorMenuItem = new ToolStripMenuItem();
-            indicatorOnFuMoradiMenuItem = new ToolStripMenuItem();
             indicatorAtrMenuItem = new ToolStripMenuItem();
             indicatorAdxMenuItem = new ToolStripMenuItem();
             indicatorObvMenuItem = new ToolStripMenuItem();
@@ -978,7 +976,7 @@ namespace Trade.It
             // 
             // indicatorsMenuItem
             // 
-            indicatorsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { indicatorMaMenuItem, indicatorEmaMenuItem, indicatorIchimokuMenuItem, indicatorBollingerMenuItem, indicatorDonchianMenuItem, indicatorRsiMenuItem, indicatorStochasticMenuItem, indicatorStochasticRsiMenuItem, indicatorMacdMenuItem, indicatorAwesomeOscillatorMenuItem, indicatorOnFuMoradiMenuItem, indicatorAtrMenuItem, indicatorAdxMenuItem, indicatorObvMenuItem, indicatorVwapMenuItem, indicatorClearMenuItem, indicatorClearLowerMenuItem });
+            indicatorsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { indicatorMaMenuItem, indicatorEmaMenuItem, indicatorIchimokuMenuItem, indicatorBollingerMenuItem, indicatorDonchianMenuItem, indicatorRsiMenuItem, indicatorStochasticMenuItem, indicatorStochasticRsiMenuItem, indicatorMacdMenuItem, indicatorAwesomeOscillatorMenuItem, indicatorAtrMenuItem, indicatorAdxMenuItem, indicatorObvMenuItem, indicatorVwapMenuItem, indicatorClearMenuItem, indicatorClearLowerMenuItem });
             indicatorsMenuItem.Name = "indicatorsMenuItem";
             indicatorsMenuItem.Size = new Size(106, 29);
             indicatorsMenuItem.Text = "اندیکاتورها";
@@ -1042,13 +1040,6 @@ namespace Trade.It
             indicatorAwesomeOscillatorMenuItem.Name = "indicatorAwesomeOscillatorMenuItem";
             indicatorAwesomeOscillatorMenuItem.Size = new Size(327, 34);
             indicatorAwesomeOscillatorMenuItem.Text = "Awesome Oscillator";
-            // 
-            // indicatorOnFuMoradiMenuItem
-            // 
-            indicatorOnFuMoradiMenuItem.Name = "indicatorOnFuMoradiMenuItem";
-            indicatorOnFuMoradiMenuItem.Size = new Size(327, 34);
-            indicatorOnFuMoradiMenuItem.Text = "OnFuMoradi";
-            // 
             // indicatorAtrMenuItem
             // 
             indicatorAtrMenuItem.Name = "indicatorAtrMenuItem";
