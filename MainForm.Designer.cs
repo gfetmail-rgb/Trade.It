@@ -373,6 +373,8 @@ namespace Trade.It
             tabPage2 = new TabPage();
             textBox2 = new TextBox();
             groupBox3 = new GroupBox();
+            comparisonApplyButton3 = new Button();
+            comparisonClearButton3 = new Button();
             label7 = new Label();
             comparisonSecondTextBox3 = new TextBox();
             label8 = new Label();
@@ -385,6 +387,8 @@ namespace Trade.It
             filterApplyButton = new Button();
             filterCountLabel = new Label();
             ohlcChangeFilterGroup = new GroupBox();
+            ohlcApplyButton1 = new Button();
+            ohlcClearButton1 = new Button();
             label14 = new Label();
             ohlcChangeFieldLabel = new Label();
             ohlcChangeFieldComboBox = new ComboBox();
@@ -394,6 +398,8 @@ namespace Trade.It
             ohlcChangePercentTextBox = new TextBox();
             ohlcChangeDirectionComboBox = new ComboBox();
             comparisonGroup8 = new GroupBox();
+            comparisonApplyButton2 = new Button();
+            comparisonClearButton2 = new Button();
             label18 = new Label();
             label15 = new Label();
             comparisonSecondTextBox1 = new TextBox();
@@ -403,6 +409,8 @@ namespace Trade.It
             comparisonOperatorComboBox1 = new ComboBox();
             comparisonSecondComboBox2 = new ComboBox();
             comparisonGroup7 = new GroupBox();
+            comparisonApplyButton1 = new Button();
+            comparisonClearButton1 = new Button();
             label5 = new Label();
             label1 = new Label();
             comparisonSecondTextBox2 = new TextBox();
@@ -412,20 +420,28 @@ namespace Trade.It
             comparisonOperatorComboBox2 = new ComboBox();
             comparisonSecondComboBox1 = new ComboBox();
             pastDaysGroup = new GroupBox();
+            pastDaysApplyButton1 = new Button();
+            pastDaysClearButton1 = new Button();
             label4 = new Label();
             label3 = new Label();
             pastDaysTextBox = new TextBox();
             pastDaysStatusComboBox = new ComboBox();
             label5_7 = new Label();
             volumeRatioGroup = new GroupBox();
+            volumeApplyButton1 = new Button();
+            volumeClearButton1 = new Button();
             label2 = new Label();
             volumeRatioOperatorComboBox = new ComboBox();
             textBox1 = new TextBox();
             volumeRatioTextBox = new TextBox();
             nameFilterGroup = new GroupBox();
+            nameApplyButton1 = new Button();
+            nameClearButton1 = new Button();
             nameComboBox = new ComboBox();
             nameTextBox = new TextBox();
             tradingStatusGroup = new GroupBox();
+            statusApplyButton1 = new Button();
+            statusClearButton1 = new Button();
             statusAllRadio = new RadioButton();
             statusPositiveRadio = new RadioButton();
             statusNegativeRadio = new RadioButton();
@@ -1465,8 +1481,6 @@ namespace Trade.It
             // 
             tabPage2.Controls.Add(textBox2);
             tabPage2.Controls.Add(groupBox3);
-            tabPage2.Controls.Add(clearFiltersButton);
-            tabPage2.Controls.Add(filterApplyButton);
             tabPage2.Controls.Add(filterCountLabel);
             tabPage2.Controls.Add(ohlcChangeFilterGroup);
             tabPage2.Controls.Add(comparisonGroup8);
@@ -1501,6 +1515,8 @@ namespace Trade.It
             // groupBox3
             // 
             groupBox3.Controls.Add(label7);
+            groupBox3.Controls.Add(comparisonApplyButton3);
+            groupBox3.Controls.Add(comparisonClearButton3);
             groupBox3.Controls.Add(comparisonSecondTextBox3);
             groupBox3.Controls.Add(label8);
             groupBox3.Controls.Add(comparisonFirstTextBox3);
@@ -1591,6 +1607,87 @@ namespace Trade.It
             comparisonSecondComboBox3.Size = new Size(75, 33);
             comparisonSecondComboBox3.TabIndex = 8;
             // 
+            // Independent action buttons for tab-1 filter groups.
+            statusApplyButton1.Location = new Point(8, 8);
+            statusApplyButton1.Name = "statusApplyButton1";
+            statusApplyButton1.Size = new Size(52, 25);
+            statusApplyButton1.Text = "تایید";
+            statusApplyButton1.UseVisualStyleBackColor = true;
+            statusClearButton1.Location = new Point(64, 8);
+            statusClearButton1.Name = "statusClearButton1";
+            statusClearButton1.Size = new Size(52, 25);
+            statusClearButton1.Text = "پاک";
+            statusClearButton1.UseVisualStyleBackColor = true;
+            nameApplyButton1.Location = new Point(8, 8);
+            nameApplyButton1.Name = "nameApplyButton1";
+            nameApplyButton1.Size = new Size(52, 25);
+            nameApplyButton1.Text = "تایید";
+            nameApplyButton1.UseVisualStyleBackColor = true;
+            nameClearButton1.Location = new Point(64, 8);
+            nameClearButton1.Name = "nameClearButton1";
+            nameClearButton1.Size = new Size(52, 25);
+            nameClearButton1.Text = "پاک";
+            nameClearButton1.UseVisualStyleBackColor = true;
+            volumeApplyButton1.Location = new Point(8, 8);
+            volumeApplyButton1.Name = "volumeApplyButton1";
+            volumeApplyButton1.Size = new Size(52, 25);
+            volumeApplyButton1.Text = "تایید";
+            volumeApplyButton1.UseVisualStyleBackColor = true;
+            volumeClearButton1.Location = new Point(64, 8);
+            volumeClearButton1.Name = "volumeClearButton1";
+            volumeClearButton1.Size = new Size(52, 25);
+            volumeClearButton1.Text = "پاک";
+            volumeClearButton1.UseVisualStyleBackColor = true;
+            pastDaysApplyButton1.Location = new Point(8, 8);
+            pastDaysApplyButton1.Name = "pastDaysApplyButton1";
+            pastDaysApplyButton1.Size = new Size(52, 25);
+            pastDaysApplyButton1.Text = "تایید";
+            pastDaysApplyButton1.UseVisualStyleBackColor = true;
+            pastDaysClearButton1.Location = new Point(64, 8);
+            pastDaysClearButton1.Name = "pastDaysClearButton1";
+            pastDaysClearButton1.Size = new Size(52, 25);
+            pastDaysClearButton1.Text = "پاک";
+            pastDaysClearButton1.UseVisualStyleBackColor = true;
+            comparisonApplyButton1.Location = new Point(8, 8);
+            comparisonApplyButton1.Name = "comparisonApplyButton1";
+            comparisonApplyButton1.Size = new Size(52, 25);
+            comparisonApplyButton1.Text = "تایید";
+            comparisonApplyButton1.UseVisualStyleBackColor = true;
+            comparisonClearButton1.Location = new Point(64, 8);
+            comparisonClearButton1.Name = "comparisonClearButton1";
+            comparisonClearButton1.Size = new Size(52, 25);
+            comparisonClearButton1.Text = "پاک";
+            comparisonClearButton1.UseVisualStyleBackColor = true;
+            comparisonApplyButton2.Location = new Point(8, 8);
+            comparisonApplyButton2.Name = "comparisonApplyButton2";
+            comparisonApplyButton2.Size = new Size(52, 25);
+            comparisonApplyButton2.Text = "تایید";
+            comparisonApplyButton2.UseVisualStyleBackColor = true;
+            comparisonClearButton2.Location = new Point(64, 8);
+            comparisonClearButton2.Name = "comparisonClearButton2";
+            comparisonClearButton2.Size = new Size(52, 25);
+            comparisonClearButton2.Text = "پاک";
+            comparisonClearButton2.UseVisualStyleBackColor = true;
+            comparisonApplyButton3.Location = new Point(8, 8);
+            comparisonApplyButton3.Name = "comparisonApplyButton3";
+            comparisonApplyButton3.Size = new Size(52, 25);
+            comparisonApplyButton3.Text = "تایید";
+            comparisonApplyButton3.UseVisualStyleBackColor = true;
+            comparisonClearButton3.Location = new Point(64, 8);
+            comparisonClearButton3.Name = "comparisonClearButton3";
+            comparisonClearButton3.Size = new Size(52, 25);
+            comparisonClearButton3.Text = "پاک";
+            comparisonClearButton3.UseVisualStyleBackColor = true;
+            ohlcApplyButton1.Location = new Point(8, 8);
+            ohlcApplyButton1.Name = "ohlcApplyButton1";
+            ohlcApplyButton1.Size = new Size(52, 25);
+            ohlcApplyButton1.Text = "تایید";
+            ohlcApplyButton1.UseVisualStyleBackColor = true;
+            ohlcClearButton1.Location = new Point(64, 8);
+            ohlcClearButton1.Name = "ohlcClearButton1";
+            ohlcClearButton1.Size = new Size(52, 25);
+            ohlcClearButton1.Text = "پاک";
+            ohlcClearButton1.UseVisualStyleBackColor = true;
             // clearFiltersButton
             // 
             clearFiltersButton.Location = new Point(8, 868);
@@ -1625,6 +1722,8 @@ namespace Trade.It
             // ohlcChangeFilterGroup
             // 
             ohlcChangeFilterGroup.Controls.Add(label14);
+            ohlcChangeFilterGroup.Controls.Add(ohlcApplyButton1);
+            ohlcChangeFilterGroup.Controls.Add(ohlcClearButton1);
             ohlcChangeFilterGroup.Controls.Add(ohlcChangeFieldLabel);
             ohlcChangeFilterGroup.Controls.Add(ohlcChangeFieldComboBox);
             ohlcChangeFilterGroup.Controls.Add(ohlcChangeDaysLabel);
@@ -1717,6 +1816,8 @@ namespace Trade.It
             // comparisonGroup8
             // 
             comparisonGroup8.Controls.Add(label18);
+            comparisonGroup8.Controls.Add(comparisonApplyButton2);
+            comparisonGroup8.Controls.Add(comparisonClearButton2);
             comparisonGroup8.Controls.Add(label15);
             comparisonGroup8.Controls.Add(comparisonSecondTextBox1);
             comparisonGroup8.Controls.Add(comparisonFirstTextBox1);
@@ -1810,6 +1911,8 @@ namespace Trade.It
             // comparisonGroup7
             // 
             comparisonGroup7.Controls.Add(label5);
+            comparisonGroup7.Controls.Add(comparisonApplyButton1);
+            comparisonGroup7.Controls.Add(comparisonClearButton1);
             comparisonGroup7.Controls.Add(label1);
             comparisonGroup7.Controls.Add(comparisonSecondTextBox2);
             comparisonGroup7.Controls.Add(comparisonFirstTextBox2);
@@ -1903,6 +2006,8 @@ namespace Trade.It
             // pastDaysGroup
             // 
             pastDaysGroup.Controls.Add(label4);
+            pastDaysGroup.Controls.Add(pastDaysApplyButton1);
+            pastDaysGroup.Controls.Add(pastDaysClearButton1);
             pastDaysGroup.Controls.Add(label3);
             pastDaysGroup.Controls.Add(pastDaysTextBox);
             pastDaysGroup.Controls.Add(pastDaysStatusComboBox);
@@ -1960,6 +2065,8 @@ namespace Trade.It
             // volumeRatioGroup
             // 
             volumeRatioGroup.Controls.Add(label2);
+            volumeRatioGroup.Controls.Add(volumeApplyButton1);
+            volumeRatioGroup.Controls.Add(volumeClearButton1);
             volumeRatioGroup.Controls.Add(volumeRatioOperatorComboBox);
             volumeRatioGroup.Controls.Add(textBox1);
             volumeRatioGroup.Controls.Add(volumeRatioTextBox);
@@ -2007,6 +2114,8 @@ namespace Trade.It
             // nameFilterGroup
             // 
             nameFilterGroup.Controls.Add(nameComboBox);
+            nameFilterGroup.Controls.Add(nameApplyButton1);
+            nameFilterGroup.Controls.Add(nameClearButton1);
             nameFilterGroup.Controls.Add(nameTextBox);
             nameFilterGroup.Dock = DockStyle.Top;
             nameFilterGroup.Location = new Point(8, 111);
@@ -2036,6 +2145,8 @@ namespace Trade.It
             // tradingStatusGroup
             // 
             tradingStatusGroup.Controls.Add(statusAllRadio);
+            tradingStatusGroup.Controls.Add(statusApplyButton1);
+            tradingStatusGroup.Controls.Add(statusClearButton1);
             tradingStatusGroup.Controls.Add(statusPositiveRadio);
             tradingStatusGroup.Controls.Add(statusNegativeRadio);
             tradingStatusGroup.Dock = DockStyle.Top;

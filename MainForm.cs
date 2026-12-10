@@ -59,6 +59,23 @@ namespace Trade.It
         private bool comparisonFilterEventsAttached;
         private bool ohlcChangeFilterEventsAttached;
         private bool filtersApplied;
+        private readonly bool[] filter1GroupApplied = new bool[8];
+        private Button statusApplyButton1 = null!;
+        private Button statusClearButton1 = null!;
+        private Button nameApplyButton1 = null!;
+        private Button nameClearButton1 = null!;
+        private Button volumeApplyButton1 = null!;
+        private Button volumeClearButton1 = null!;
+        private Button pastDaysApplyButton1 = null!;
+        private Button pastDaysClearButton1 = null!;
+        private Button comparisonApplyButton1 = null!;
+        private Button comparisonClearButton1 = null!;
+        private Button comparisonApplyButton2 = null!;
+        private Button comparisonClearButton2 = null!;
+        private Button comparisonApplyButton3 = null!;
+        private Button comparisonClearButton3 = null!;
+        private Button ohlcApplyButton1 = null!;
+        private Button ohlcClearButton1 = null!;
         private bool filters2Applied;
         private readonly bool[] filter2GroupApplied = new bool[7];
         private readonly bool[] filter4GroupApplied = new bool[4];
@@ -125,7 +142,6 @@ namespace Trade.It
 
             SetMarketFiltersLocked(false);
 
-            clearFiltersButton.Click += ClearFiltersButton_Click;
             comparison2ApplyButton1.Click += (_, _) => ApplyFilter2Group(1);
             comparison2ClearButton1.Click += (_, _) => ClearFilter2Group(1);
             comparison2ApplyButton2.Click += (_, _) => ApplyFilter2Group(2);
@@ -140,7 +156,6 @@ namespace Trade.It
             comparisonRangeClearButton3.Click += (_, _) => ClearFilter2Group(6);
             comparisonRangeApplyButton4.Click += (_, _) => ApplyFilter2Group(7);
             comparisonRangeClearButton4.Click += (_, _) => ClearFilter2Group(7);
-            filterApplyButton.Click += FilterApplyButton_Click;
             maApplyButton3.Click += (_, _) => ApplyFilter3Group(0);
             maClearButton3.Click += (_, _) => ClearFilter3Group(0);
             rsiApplyButton3.Click += (_, _) => ApplyFilter3Group(1);
@@ -151,6 +166,22 @@ namespace Trade.It
             volumePriceClearButton3.Click += (_, _) => ClearFilter3Group(3);
             trendStrengthApplyButton3.Click += (_, _) => ApplyFilter3Group(4);
             trendStrengthClearButton3.Click += (_, _) => ClearFilter3Group(4);
+            statusApplyButton1.Click += (_, _) => ApplyFilter1Group(0);
+            statusClearButton1.Click += (_, _) => ClearFilter1Group(0);
+            nameApplyButton1.Click += (_, _) => ApplyFilter1Group(1);
+            nameClearButton1.Click += (_, _) => ClearFilter1Group(1);
+            volumeApplyButton1.Click += (_, _) => ApplyFilter1Group(2);
+            volumeClearButton1.Click += (_, _) => ClearFilter1Group(2);
+            pastDaysApplyButton1.Click += (_, _) => ApplyFilter1Group(3);
+            pastDaysClearButton1.Click += (_, _) => ClearFilter1Group(3);
+            comparisonApplyButton1.Click += (_, _) => ApplyFilter1Group(4);
+            comparisonClearButton1.Click += (_, _) => ClearFilter1Group(4);
+            comparisonApplyButton2.Click += (_, _) => ApplyFilter1Group(5);
+            comparisonClearButton2.Click += (_, _) => ClearFilter1Group(5);
+            comparisonApplyButton3.Click += (_, _) => ApplyFilter1Group(6);
+            comparisonClearButton3.Click += (_, _) => ClearFilter1Group(6);
+            ohlcApplyButton1.Click += (_, _) => ApplyFilter1Group(7);
+            ohlcClearButton1.Click += (_, _) => ClearFilter1Group(7);
             aoApplyButton4.Click += (_, _) => ApplyFilter4Group(0);
             aoClearButton4.Click += (_, _) => ClearFilter4Group(0);
             macdApplyButton4.Click += (_, _) => ApplyFilter4Group(1);
@@ -943,6 +974,7 @@ namespace Trade.It
             // با تغییر سبد، فقط وضعیت اعمال فیلترها خاموش می‌شود؛
             // مقادیر و انتخاب‌های داخل کنترل‌های فیلتر حفظ می‌شوند.
             filtersApplied = false;
+            Array.Fill(filter1GroupApplied, false);
             filters2Applied = false;
             Array.Fill(filter2GroupApplied, false);
             DeactivateFilter3Groups();
@@ -1824,7 +1856,7 @@ namespace Trade.It
             UpdateFilterControlAvailability();
         }
 
-        private bool ValidateFilterInputs(bool validateSecondTab, int? onlySecondTabFilterIndex = null)
+        private bool ValidateFilterInputs(bool validateSecondTab, int? onlySecondTabFilterIndex = null, int? onlyFirstTabFilterIndex = null)
         {
             var errors = new List<string>();
             Control? firstInvalid = null;
@@ -1853,10 +1885,17 @@ namespace Trade.It
                 return op is ">" or "<" or "=" or "!=" or ">=" or "<=";
             }
 
+            // Today's trading status requires an explicit positive or negative choice.
+            if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 0) &&
+                tradingStatusGroup.Enabled && (onlyFirstTabFilterIndex == 0 || !statusAllRadio.Checked && !statusPositiveRadio.Checked && !statusNegativeRadio.Checked ||
+                onlyFirstTabFilterIndex == 0 && statusAllRadio.Checked))
+                AddError("فیلتر وضعیت معامله امروز: گزینه «دارد» یا «ندارد» را انتخاب کنید.", statusPositiveRadio);
+
             // Name filter: either both controls are empty, or both are valid.
             var hasNameText = HasValue(nameTextBox);
             var hasNameMode = HasSelection(nameComboBox);
-            if (!validateSecondTab && nameFilterGroup.Enabled && hasNameText != hasNameMode)
+            if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 1) &&
+                nameFilterGroup.Enabled && (hasNameText != hasNameMode || onlyFirstTabFilterIndex == 1))
             {
                 if (!hasNameText) AddError("فیلتر نام: کادر نام نماد پر نشده است.", nameTextBox);
                 else AddError("فیلتر نام: نوع جست‌وجو را انتخاب کنید.", nameComboBox);
@@ -1866,7 +1905,8 @@ namespace Trade.It
             var hasVolumeThreshold = HasValue(volumeRatioTextBox);
             var hasVolumeDays = HasValue(textBox1);
             var hasVolumeOperator = HasSelection(volumeRatioOperatorComboBox);
-            if (!validateSecondTab && volumeRatioGroup.Enabled && (hasVolumeThreshold || hasVolumeDays || hasVolumeOperator))
+            if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 2) &&
+                volumeRatioGroup.Enabled && (hasVolumeThreshold || hasVolumeDays || hasVolumeOperator || onlyFirstTabFilterIndex == 2))
             {
                 if (!hasVolumeThreshold)
                     AddError("فیلتر نسبت حجم: مقدار نسبت حجم وارد نشده است.", volumeRatioTextBox);
@@ -1887,7 +1927,8 @@ namespace Trade.It
             // Past-days activity filter.
             var hasPastDays = HasValue(pastDaysTextBox);
             var hasPastDaysMode = HasSelection(pastDaysStatusComboBox);
-            if (!validateSecondTab && pastDaysGroup.Enabled && (hasPastDays || hasPastDaysMode))
+            if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 3) &&
+                pastDaysGroup.Enabled && (hasPastDays || hasPastDaysMode || onlyFirstTabFilterIndex == 3))
             {
                 if (!hasPastDays)
                     AddError("فیلتر سابقه معامله: تعداد روزها وارد نشده است.", pastDaysTextBox);
@@ -1901,23 +1942,24 @@ namespace Trade.It
             // The three OHLC comparison filters.
             var comparisons = new[]
             {
-                (First: comparisonFirstComboBox1, Operator: comparisonOperatorComboBox2, Second: comparisonSecondComboBox1, FirstOffset: comparisonFirstTextBox2, SecondOffset: comparisonSecondTextBox2, GroupEnabled: comparisonGroup7.Enabled, Label: "فیلتر مقایسه ۱", Filter2Index: (int?)null),
-                (First: comparisonFirstComboBox2, Operator: comparisonOperatorComboBox1, Second: comparisonSecondComboBox2, FirstOffset: comparisonFirstTextBox1, SecondOffset: comparisonSecondTextBox1, GroupEnabled: comparisonGroup8.Enabled, Label: "فیلتر مقایسه ۲", Filter2Index: (int?)null),
-                (First: comparisonFirstComboBox3, Operator: comparisonOperatorComboBox3, Second: comparisonSecondComboBox3, FirstOffset: comparisonFirstTextBox3, SecondOffset: comparisonSecondTextBox3, GroupEnabled: groupBox3.Enabled, Label: "فیلتر مقایسه ۳", Filter2Index: (int?)null),
-                (First: comparison2FirstComboBox1, Operator: comparison2OperatorComboBox1, Second: comparison2SecondComboBox1, FirstOffset: comparison2FirstOffsetTextBox1, SecondOffset: comparison2SecondOffsetTextBox1, GroupEnabled: comparison2Group1.Enabled, Label: "فیلتر مقایسه ۴", Filter2Index: (int?)1),
-                (First: comparison2FirstComboBox2, Operator: comparison2OperatorComboBox2, Second: comparison2SecondComboBox2, FirstOffset: comparison2FirstOffsetTextBox2, SecondOffset: comparison2SecondOffsetTextBox2, GroupEnabled: comparison2Group2.Enabled, Label: "فیلتر مقایسه ۵", Filter2Index: (int?)2),
-                (First: comparison2FirstComboBox3, Operator: comparison2OperatorComboBox3, Second: comparison2SecondComboBox3, FirstOffset: comparison2FirstOffsetTextBox3, SecondOffset: comparison2SecondOffsetTextBox3, GroupEnabled: comparison2Group3.Enabled, Label: "فیلتر مقایسه ۶", Filter2Index: (int?)3)
+                (First: comparisonFirstComboBox1, Operator: comparisonOperatorComboBox2, Second: comparisonSecondComboBox1, FirstOffset: comparisonFirstTextBox2, SecondOffset: comparisonSecondTextBox2, GroupEnabled: comparisonGroup7.Enabled, Label: "فیلتر مقایسه ۱", Filter2Index: (int?)null, FirstTabIndex: (int?)4),
+                (First: comparisonFirstComboBox2, Operator: comparisonOperatorComboBox1, Second: comparisonSecondComboBox2, FirstOffset: comparisonFirstTextBox1, SecondOffset: comparisonSecondTextBox1, GroupEnabled: comparisonGroup8.Enabled, Label: "فیلتر مقایسه ۲", Filter2Index: (int?)null, FirstTabIndex: (int?)5),
+                (First: comparisonFirstComboBox3, Operator: comparisonOperatorComboBox3, Second: comparisonSecondComboBox3, FirstOffset: comparisonFirstTextBox3, SecondOffset: comparisonSecondTextBox3, GroupEnabled: groupBox3.Enabled, Label: "فیلتر مقایسه ۳", Filter2Index: (int?)null, FirstTabIndex: (int?)6),
+                (First: comparison2FirstComboBox1, Operator: comparison2OperatorComboBox1, Second: comparison2SecondComboBox1, FirstOffset: comparison2FirstOffsetTextBox1, SecondOffset: comparison2SecondOffsetTextBox1, GroupEnabled: comparison2Group1.Enabled, Label: "فیلتر مقایسه ۴", Filter2Index: (int?)1, FirstTabIndex: (int?)null),
+                (First: comparison2FirstComboBox2, Operator: comparison2OperatorComboBox2, Second: comparison2SecondComboBox2, FirstOffset: comparison2FirstOffsetTextBox2, SecondOffset: comparison2SecondOffsetTextBox2, GroupEnabled: comparison2Group2.Enabled, Label: "فیلتر مقایسه ۵", Filter2Index: (int?)2, FirstTabIndex: (int?)null),
+                (First: comparison2FirstComboBox3, Operator: comparison2OperatorComboBox3, Second: comparison2SecondComboBox3, FirstOffset: comparison2FirstOffsetTextBox3, SecondOffset: comparison2SecondOffsetTextBox3, GroupEnabled: comparison2Group3.Enabled, Label: "فیلتر مقایسه ۶", Filter2Index: (int?)3, FirstTabIndex: (int?)null)
             };
 
             foreach (var filter in comparisons)
             {
                 var belongsToSecondTab = filter.Filter2Index.HasValue;
                 if (belongsToSecondTab != validateSecondTab || !filter.GroupEnabled ||
-                    (onlySecondTabFilterIndex.HasValue && filter.Filter2Index != onlySecondTabFilterIndex))
+                    (onlySecondTabFilterIndex.HasValue && filter.Filter2Index != onlySecondTabFilterIndex) ||
+                    (onlyFirstTabFilterIndex.HasValue && filter.FirstTabIndex != onlyFirstTabFilterIndex))
                     continue;
                 var active = HasComparisonSelection(filter.First) || HasComparisonSelection(filter.Operator) || HasComparisonSelection(filter.Second)
                     || HasValue(filter.FirstOffset) || HasValue(filter.SecondOffset);
-                if (!active && !onlySecondTabFilterIndex.HasValue) continue;
+                if (!active && !onlySecondTabFilterIndex.HasValue && !onlyFirstTabFilterIndex.HasValue) continue;
 
                 if (!HasComparisonSelection(filter.First))
                     AddError($"{filter.Label}: قیمت اول انتخاب نشده است.", filter.First);
@@ -1976,7 +2018,8 @@ namespace Trade.It
             var hasChangeDays = HasValue(ohlcChangeDaysTextBox);
             var hasChangePercent = HasValue(ohlcChangePercentTextBox);
             var hasChangeOperator = HasSelection(ohlcChangeDirectionComboBox);
-            if (!validateSecondTab && ohlcChangeFilterGroup.Enabled && (hasChangeField || hasChangeDays || hasChangePercent || hasChangeOperator))
+            if (!validateSecondTab && (onlyFirstTabFilterIndex == null || onlyFirstTabFilterIndex == 7) &&
+                ohlcChangeFilterGroup.Enabled && (hasChangeField || hasChangeDays || hasChangePercent || hasChangeOperator || onlyFirstTabFilterIndex == 7))
             {
                 if (!hasChangeField || string.IsNullOrEmpty(NormalizeOhlcChangeField(ohlcChangeFieldComboBox.SelectedItem?.ToString())))
                     AddError("فیلتر تغییر قیمت: نوع قیمت (اولین/بیشترین/کمترین/آخرین) انتخاب نشده است.", ohlcChangeFieldComboBox);
@@ -2080,14 +2123,13 @@ namespace Trade.It
                 GetMappingColumn(definition, "کمترین") > 0;
             volumeColumn.Visible = HasVolumeColumn(definition);
 
-            var filtersEnabled = hasStocks && !filtersApplied;
-            tradingStatusGroup.Enabled = filtersEnabled && hasDate;
-            pastDaysGroup.Enabled = filtersEnabled && hasDate;
-            volumeRatioGroup.Enabled = filtersEnabled && hasVolume;
-            nameFilterGroup.Enabled = filtersEnabled;
-            comparisonGroup7.Enabled = filtersEnabled;
-            comparisonGroup8.Enabled = filtersEnabled;
-            groupBox3.Enabled = filtersEnabled;
+            tradingStatusGroup.Enabled = hasStocks && hasDate;
+            pastDaysGroup.Enabled = hasStocks && hasDate;
+            volumeRatioGroup.Enabled = hasStocks && hasVolume;
+            nameFilterGroup.Enabled = hasStocks;
+            comparisonGroup7.Enabled = hasStocks;
+            comparisonGroup8.Enabled = hasStocks;
+            groupBox3.Enabled = hasStocks;
             ConfigureFilter2Group(1, comparison2Group1, comparison2ApplyButton1, comparison2ClearButton1, hasStocks);
             ConfigureFilter2Group(2, comparison2Group2, comparison2ApplyButton2, comparison2ClearButton2, hasStocks);
             ConfigureFilter2Group(3, comparison2Group3, comparison2ApplyButton3, comparison2ClearButton3, hasStocks);
@@ -2095,7 +2137,8 @@ namespace Trade.It
             ConfigureFilter2Group(5, comparisonRangeGroup2, comparisonRangeApplyButton2, comparisonRangeClearButton2, hasStocks);
             ConfigureFilter2Group(6, comparisonRangeGroup3, comparisonRangeApplyButton3, comparisonRangeClearButton3, hasStocks);
             ConfigureFilter2Group(7, comparisonRangeGroup4, comparisonRangeApplyButton4, comparisonRangeClearButton4, hasStocks);
-            ohlcChangeFilterGroup.Enabled = filtersEnabled;
+            ohlcChangeFilterGroup.Enabled = hasStocks;
+            UpdateFilter1GroupControlAvailability();
             maFilterGroup3.Enabled = hasStocks && hasClose;
             rsiFilterGroup3.Enabled = hasStocks && hasClose;
             distanceFilterGroup3.Enabled = hasStocks && hasHighLow;
@@ -2121,6 +2164,90 @@ namespace Trade.It
                 statusAllRadio.Checked = true;
                 pastDaysStatusComboBox.SelectedIndex = -1;
             }
+        }
+
+        private void ApplyFilter1Group(int filterIndex)
+        {
+            if (filterIndex < 0 || filterIndex >= filter1GroupApplied.Length ||
+                !ValidateFilterInputs(false, null, filterIndex))
+                return;
+
+            ClearDisplayedChartIfAny();
+            filter1GroupApplied[filterIndex] = true;
+            filtersApplied = filter1GroupApplied.Any(isApplied => isApplied);
+            ApplyTradingStatusFilterWithWaitCursor();
+            UpdateFilterControlAvailability();
+        }
+
+        private void ClearFilter1Group(int filterIndex)
+        {
+            if (filterIndex < 0 || filterIndex >= filter1GroupApplied.Length)
+                return;
+
+            ClearDisplayedChartIfAny();
+            resettingFilters = true;
+            try
+            {
+                switch (filterIndex)
+                {
+                    case 0:
+                        statusAllRadio.Checked = true;
+                        statusPositiveRadio.Checked = false;
+                        statusNegativeRadio.Checked = false;
+                        break;
+                    case 1:
+                        nameComboBox.SelectedIndex = -1;
+                        nameTextBox.Clear();
+                        break;
+                    case 2:
+                        volumeRatioTextBox.Clear();
+                        textBox1.Clear();
+                        volumeRatioOperatorComboBox.SelectedIndex = -1;
+                        break;
+                    case 3:
+                        pastDaysTextBox.Clear();
+                        pastDaysStatusComboBox.SelectedIndex = -1;
+                        break;
+                    case 4: ResetFilterControls(comparisonGroup7); break;
+                    case 5: ResetFilterControls(comparisonGroup8); break;
+                    case 6: ResetFilterControls(groupBox3); break;
+                    case 7: ResetFilterControls(ohlcChangeFilterGroup); break;
+                }
+            }
+            finally
+            {
+                resettingFilters = false;
+            }
+
+            filter1GroupApplied[filterIndex] = false;
+            filtersApplied = filter1GroupApplied.Any(isApplied => isApplied);
+            UpdateFilterControlAvailability();
+            ApplyTradingStatusFilterWithWaitCursor();
+        }
+
+        private void UpdateFilter1GroupControlAvailability()
+        {
+            ConfigureFilter1Group(tradingStatusGroup, statusApplyButton1, statusClearButton1, filter1GroupApplied[0]);
+            ConfigureFilter1Group(nameFilterGroup, nameApplyButton1, nameClearButton1, filter1GroupApplied[1]);
+            ConfigureFilter1Group(volumeRatioGroup, volumeApplyButton1, volumeClearButton1, filter1GroupApplied[2]);
+            ConfigureFilter1Group(pastDaysGroup, pastDaysApplyButton1, pastDaysClearButton1, filter1GroupApplied[3]);
+            ConfigureFilter1Group(comparisonGroup7, comparisonApplyButton1, comparisonClearButton1, filter1GroupApplied[4]);
+            ConfigureFilter1Group(comparisonGroup8, comparisonApplyButton2, comparisonClearButton2, filter1GroupApplied[5]);
+            ConfigureFilter1Group(groupBox3, comparisonApplyButton3, comparisonClearButton3, filter1GroupApplied[6]);
+            ConfigureFilter1Group(ohlcChangeFilterGroup, ohlcApplyButton1, ohlcClearButton1, filter1GroupApplied[7]);
+        }
+
+        private static void ConfigureFilter1Group(GroupBox group, Button applyButton, Button clearButton, bool isApplied)
+        {
+            var canEdit = group.Enabled && !isApplied;
+            foreach (Control control in group.Controls)
+            {
+                if (ReferenceEquals(control, applyButton) || ReferenceEquals(control, clearButton))
+                    control.Enabled = group.Enabled;
+                else
+                    control.Enabled = canEdit;
+            }
+            applyButton.Text = "تایید";
         }
 
         private void ConfigureFilter2Group(
@@ -2312,37 +2439,39 @@ namespace Trade.It
             IEnumerable<string> filtered = symbols;
             filtered = ApplyMainSymbolNameSearch(filtered);
 
-            if (filtersApplied)
+            if (filter1GroupApplied[0] && HasDateColumn(definition) && !statusAllRadio.Checked)
             {
-                if (HasDateColumn(definition) && !statusAllRadio.Checked)
-                {
-                    var todaySymbols = GetSymbolsTradedOnDate(definition, symbols, DateTime.Today.Date);
-                    var showTraded = statusPositiveRadio.Checked;
-                    filtered = filtered.Where(symbol => showTraded == todaySymbols.Contains(symbol));
-                }
-
+                var todaySymbols = GetSymbolsTradedOnDate(definition, symbols, DateTime.Today.Date);
+                var showTraded = statusPositiveRadio.Checked;
+                filtered = filtered.Where(symbol => showTraded == todaySymbols.Contains(symbol));
+            }
+            if (filter1GroupApplied[1])
                 filtered = ApplyNameFilter(filtered);
+            if (filter1GroupApplied[2])
                 filtered = ApplyVolumeRatioFilter(filtered, definition, filterContext);
+            if (filter1GroupApplied[3])
                 filtered = ApplyPastDaysFilter(filtered, definition, filterContext);
+            if (filter1GroupApplied[4])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2);
+            if (filter1GroupApplied[5])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1);
+            if (filter1GroupApplied[6])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3);
 
-                if (IsOhlcChangeFilterActive())
+            if (filter1GroupApplied[7] && IsOhlcChangeFilterActive())
+            {
+                var field = NormalizeOhlcChangeField(ohlcChangeFieldComboBox.SelectedItem?.ToString());
+                var nText = NormalizeTradingDigits(ohlcChangeDaysTextBox.Text).Trim();
+                var percentText = NormalizeTradingDigits(ohlcChangePercentTextBox.Text).Trim();
+                var op = GetOhlcChangeOperator();
+                if (!string.IsNullOrEmpty(field) &&
+                    int.TryParse(nText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n) && n > 0 &&
+                    double.TryParse(percentText, NumberStyles.Float, CultureInfo.InvariantCulture, out var percent) &&
+                    double.IsFinite(percent) && !string.IsNullOrWhiteSpace(op))
                 {
-                    var field = NormalizeOhlcChangeField(ohlcChangeFieldComboBox.SelectedItem?.ToString());
-                    var nText = NormalizeTradingDigits(ohlcChangeDaysTextBox.Text).Trim();
-                    var percentText = NormalizeTradingDigits(ohlcChangePercentTextBox.Text).Trim();
-                    var op = GetOhlcChangeOperator();
-                    if (!string.IsNullOrEmpty(field) &&
-                        int.TryParse(nText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n) && n > 0 &&
-                        double.TryParse(percentText, NumberStyles.Float, CultureInfo.InvariantCulture, out var percent) &&
-                        double.IsFinite(percent) && !string.IsNullOrWhiteSpace(op))
-                    {
-                        filtered = filtered.Where(symbol =>
-                            TryGetOhlcChange(definition, symbol, field, n, filterContext, out var changePercent) &&
-                            CompareNumeric(changePercent, percent, op));
-                    }
+                    filtered = filtered.Where(symbol =>
+                        TryGetOhlcChange(definition, symbol, field, n, filterContext, out var changePercent) &&
+                        CompareNumeric(changePercent, percent, op));
                 }
             }
 
@@ -3343,7 +3472,7 @@ namespace Trade.It
             UpdateOhlcChangeFilterAvailability();
         }
 
-        private void UpdateOhlcChangeFilterAvailability() => ohlcChangeFilterGroup.Enabled = true;
+        private void UpdateOhlcChangeFilterAvailability() => UpdateFilterControlAvailability();
 
         private void ApplyOhlcChangeFilterToGridWithWaitCursor()
         {
