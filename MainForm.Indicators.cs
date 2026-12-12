@@ -31,6 +31,8 @@ namespace Trade.It
             indicatorContextMenuStrip.Opening += IndicatorContextMenuStrip_Opening;
             indicatorDeleteMenuItem.Click += (_, _) => DeleteContextIndicator();
             indicatorSettingsMenuItem.Click += (_, _) => OpenIndicatorSettings();
+
+            InitializeIndicatorTemplateMenuItems();
         }
 
         private void AddMovingAverageToActiveChart()
