@@ -59,15 +59,15 @@ namespace Trade.It
 
             volumePanelVisible = restoreVolumePanel;
             lowerPanelsHidden = template.LowerPanelsHidden;
-            volumePanelRatio = Math.Clamp(template.VolumePanelRatio, 0.10, 0.45);
-            rsiPanelRatio = Math.Clamp(template.RsiPanelRatio, 0.06, 0.45);
-            macdPanelRatio = Math.Clamp(template.MacdPanelRatio, 0.06, 0.45);
-            awesomeOscillatorPanelRatio = Math.Clamp(template.AwesomeOscillatorPanelRatio, 0.06, 0.45);
-            stochasticPanelRatio = Math.Clamp(template.StochasticPanelRatio, 0.06, 0.45);
-            stochasticRsiPanelRatio = Math.Clamp(template.StochasticRsiPanelRatio, 0.06, 0.45);
-            atrPanelRatio = Math.Clamp(template.AtrPanelRatio, 0.06, 0.45);
-            adxPanelRatio = Math.Clamp(template.AdxPanelRatio, 0.06, 0.45);
-            obvPanelRatio = Math.Clamp(template.ObvPanelRatio, 0.06, 0.45);
+            volumePanelRatio = ClampTemplateRatio(template.VolumePanelRatio, 0.10, 0.10);
+            rsiPanelRatio = ClampTemplateRatio(template.RsiPanelRatio, 0.06, 0.10);
+            macdPanelRatio = ClampTemplateRatio(template.MacdPanelRatio, 0.06, 0.10);
+            awesomeOscillatorPanelRatio = ClampTemplateRatio(template.AwesomeOscillatorPanelRatio, 0.06, 0.10);
+            stochasticPanelRatio = ClampTemplateRatio(template.StochasticPanelRatio, 0.06, 0.10);
+            stochasticRsiPanelRatio = ClampTemplateRatio(template.StochasticRsiPanelRatio, 0.06, 0.10);
+            atrPanelRatio = ClampTemplateRatio(template.AtrPanelRatio, 0.06, 0.10);
+            adxPanelRatio = ClampTemplateRatio(template.AdxPanelRatio, 0.06, 0.10);
+            obvPanelRatio = ClampTemplateRatio(template.ObvPanelRatio, 0.06, 0.10);
 
             InvalidateIchimokuCache();
             InvalidateMacdCache();
@@ -98,48 +98,89 @@ namespace Trade.It
             var count = points.Count;
             var requiredBars = 2;
 
+            bool Positive(params int[] values) => values.All(value => value > 0);
             switch (indicator.Type)
             {
                 case ChartIndicatorType.MovingAverage:
                 case ChartIndicatorType.ExponentialMovingAverage:
                 case ChartIndicatorType.BollingerBands:
                 case ChartIndicatorType.DonchianChannel:
+                    if (!Positive(indicator.Period) ||
+                        (indicator.Type == ChartIndicatorType.BollingerBands &&
+                         (!double.IsFinite(indicator.BollingerStdDev) || indicator.BollingerStdDev <= 0)))
+                    {
+                        reason = "پارامترهای دوره یا انحراف معیار معتبر نیستند.";
+                        return false;
+                    }
                     requiredBars = Math.Max(2, indicator.Period);
                     break;
 
                 case ChartIndicatorType.RelativeStrengthIndex:
+                    if (!Positive(indicator.Period))
+                    {
+                        reason = "دوره RSI معتبر نیست.";
+                        return false;
+                    }
                     requiredBars = Math.Max(2, indicator.Period + 1);
                     break;
 
                 case ChartIndicatorType.MovingAverageConvergenceDivergence:
+                    if (!Positive(indicator.MacdFastPeriod, indicator.MacdSlowPeriod, indicator.MacdSignalPeriod))
+                    {
+                        reason = "پارامترهای MACD معتبر نیستند.";
+                        return false;
+                    }
                     requiredBars = Math.Max(indicator.MacdFastPeriod, indicator.MacdSlowPeriod) +
-                                   Math.Max(1, indicator.MacdSignalPeriod);
+                                   indicator.MacdSignalPeriod;
                     break;
 
                 case ChartIndicatorType.Stochastic:
-                    requiredBars = Math.Max(2, indicator.Period) +
-                                   Math.Max(1, indicator.StochasticKPeriod) +
-                                   Math.Max(1, indicator.StochasticDPeriod) - 2;
+                    if (!Positive(indicator.Period, indicator.StochasticKPeriod, indicator.StochasticDPeriod))
+                    {
+                        reason = "پارامترهای Stochastic معتبر نیستند.";
+                        return false;
+                    }
+                    requiredBars = indicator.Period + indicator.StochasticKPeriod + indicator.StochasticDPeriod - 2;
                     break;
 
                 case ChartIndicatorType.StochasticRelativeStrengthIndex:
-                    requiredBars = Math.Max(2, indicator.StochasticRsiRsiPeriod) +
-                                   Math.Max(2, indicator.StochasticRsiPeriod) +
-                                   Math.Max(1, indicator.StochasticRsiKPeriod) +
-                                   Math.Max(1, indicator.StochasticRsiDPeriod) - 3;
+                    if (!Positive(indicator.StochasticRsiRsiPeriod, indicator.StochasticRsiPeriod,
+                                  indicator.StochasticRsiKPeriod, indicator.StochasticRsiDPeriod))
+                    {
+                        reason = "پارامترهای Stochastic RSI معتبر نیستند.";
+                        return false;
+                    }
+                    requiredBars = indicator.StochasticRsiRsiPeriod + indicator.StochasticRsiPeriod +
+                                   indicator.StochasticRsiKPeriod + indicator.StochasticRsiDPeriod - 3;
                     break;
 
                 case ChartIndicatorType.AverageTrueRange:
                 case ChartIndicatorType.AverageDirectionalIndex:
+                    if (!Positive(indicator.Period))
+                    {
+                        reason = "دوره اندیکاتور معتبر نیست.";
+                        return false;
+                    }
                     requiredBars = Math.Max(2, indicator.Period + 1);
                     break;
 
                 case ChartIndicatorType.AwesomeOscillator:
+                    if (!Positive(indicator.AwesomeOscillatorFastPeriod, indicator.AwesomeOscillatorSlowPeriod))
+                    {
+                        reason = "پارامترهای Awesome Oscillator معتبر نیستند.";
+                        return false;
+                    }
                     requiredBars = Math.Max(indicator.AwesomeOscillatorFastPeriod,
                                              indicator.AwesomeOscillatorSlowPeriod);
                     break;
 
                 case ChartIndicatorType.Ichimoku:
+                    if (!Positive(indicator.IchimokuTenkanPeriod, indicator.IchimokuKijunPeriod,
+                                  indicator.IchimokuSpanBPeriod, indicator.IchimokuDisplacement))
+                    {
+                        reason = "پارامترهای ایچیموکو معتبر نیستند.";
+                        return false;
+                    }
                     requiredBars = Math.Max(indicator.IchimokuTenkanPeriod,
                                     Math.Max(indicator.IchimokuKijunPeriod, indicator.IchimokuSpanBPeriod));
                     break;
@@ -167,6 +208,9 @@ namespace Trade.It
 
             return true;
         }
+
+        private static double ClampTemplateRatio(double value, double minimum, double fallback) =>
+            Math.Clamp(double.IsFinite(value) ? value : fallback, minimum, 0.45);
 
         private static string GetTemplateIndicatorName(ChartIndicator indicator)
         {
