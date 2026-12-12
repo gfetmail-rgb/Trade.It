@@ -57,7 +57,7 @@ namespace Trade.It
         private static string GetSafeFileName(string name)
         {
             var invalid = Path.GetInvalidFileNameChars();
-            var safe = string.Concat(name.Trim().Select(c => invalid.Contains(c) || c == '/' || c == '\\\\' ? '_' : c));
+            var safe = string.Concat(name.Trim().Select(c => invalid.Contains(c) || c == '/' || c == '\\' ? '_' : c));
             return safe.Trim().TrimEnd('.');
         }
 
