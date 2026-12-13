@@ -151,7 +151,7 @@ namespace Trade.It
             var volumeColumn = GetMappingColumn(definition, "حجم");
             if (volumeColumn <= 0 || string.IsNullOrWhiteSpace(definition.DataPath) ||
                 !Directory.Exists(definition.DataPath))
-                return Enumerable.Empty<string>();
+                yield break;
 
             var tolerance = 1e-10 * Math.Max(1.0, Math.Abs(threshold));
             foreach (var symbol in symbols)
