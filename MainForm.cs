@@ -59,7 +59,7 @@ namespace Trade.It
         private bool comparisonFilterEventsAttached;
         private bool ohlcChangeFilterEventsAttached;
         private bool filtersApplied;
-        private readonly bool[] filter1GroupApplied = new bool[8];
+        private readonly bool[] filter1GroupApplied = new bool[9];
         private Button statusApplyButton1 = null!;
         private Button statusClearButton1 = null!;
         private Button nameApplyButton1 = null!;
@@ -93,6 +93,7 @@ namespace Trade.It
         public MainForm()
         {
             InitializeComponent();
+            InitializeCandleVolumeRatioFilterUi();
 
             // Runtime-only icon state registration; keep InitializeComponent designer-safe.
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
@@ -2133,6 +2134,7 @@ namespace Trade.It
             tradingStatusGroup.Enabled = hasStocks && hasDate;
             pastDaysGroup.Enabled = hasStocks && hasDate;
             volumeRatioGroup.Enabled = hasStocks && hasVolume;
+            candleVolumeRatioGroup1.Enabled = hasStocks && hasVolume;
             nameFilterGroup.Enabled = hasStocks;
             comparisonGroup7.Enabled = hasStocks;
             comparisonGroup8.Enabled = hasStocks;
@@ -2175,9 +2177,18 @@ namespace Trade.It
 
         private void ApplyFilter1Group(int filterIndex)
         {
-            if (filterIndex < 0 || filterIndex >= filter1GroupApplied.Length ||
-                !ValidateFilterInputs(false, null, filterIndex))
+            if (filterIndex < 0 || filterIndex >= filter1GroupApplied.Length)
                 return;
+
+            if (filterIndex == 8)
+            {
+                if (!ValidateCandleVolumeRatioFilter())
+                    return;
+            }
+            else if (!ValidateFilterInputs(false, null, filterIndex))
+            {
+                return;
+            }
 
             ClearDisplayedChartIfAny();
             filter1GroupApplied[filterIndex] = true;
@@ -2219,6 +2230,11 @@ namespace Trade.It
                     case 5: ResetFilterControls(comparisonGroup8); break;
                     case 6: ResetFilterControls(groupBox3); break;
                     case 7: ResetFilterControls(ohlcChangeFilterGroup); break;
+                    case 8:
+                        candleVolumeReferenceOffset1.Text = string.Empty;
+                        candleVolumeRatioThreshold1.Text = string.Empty;
+                        candleVolumeRatioOperator1.SelectedIndex = -1;
+                        break;
                 }
             }
             finally
@@ -2237,6 +2253,7 @@ namespace Trade.It
             ConfigureFilter1Group(tradingStatusGroup, statusApplyButton1, statusClearButton1, filter1GroupApplied[0]);
             ConfigureFilter1Group(nameFilterGroup, nameApplyButton1, nameClearButton1, filter1GroupApplied[1]);
             ConfigureFilter1Group(volumeRatioGroup, volumeApplyButton1, volumeClearButton1, filter1GroupApplied[2]);
+            ConfigureFilter1Group(candleVolumeRatioGroup1, candleVolumeRatioApply1, candleVolumeRatioClear1, filter1GroupApplied[8]);
             ConfigureFilter1Group(pastDaysGroup, pastDaysApplyButton1, pastDaysClearButton1, filter1GroupApplied[3]);
             ConfigureFilter1Group(comparisonGroup7, comparisonApplyButton1, comparisonClearButton1, filter1GroupApplied[4]);
             ConfigureFilter1Group(comparisonGroup8, comparisonApplyButton2, comparisonClearButton2, filter1GroupApplied[5]);
@@ -2456,6 +2473,8 @@ namespace Trade.It
                 filtered = ApplyNameFilter(filtered);
             if (filter1GroupApplied[2])
                 filtered = ApplyVolumeRatioFilter(filtered, definition, filterContext);
+            if (filter1GroupApplied[8])
+                filtered = ApplyCandleVolumeRatioFilter(filtered, definition, filterContext);
             if (filter1GroupApplied[3])
                 filtered = ApplyPastDaysFilter(filtered, definition, filterContext);
             if (filter1GroupApplied[4])
