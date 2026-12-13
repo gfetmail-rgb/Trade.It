@@ -53,7 +53,9 @@ namespace Trade.It
         {
             var offset = int.Parse(NormalizeTradingDigits(candleVolumeReferenceOffset1.Text).Trim(),
                 NumberStyles.Integer, CultureInfo.InvariantCulture);
-            var threshold = ReadDouble(candleVolumeRatioThreshold1);
+            if (!double.TryParse(NormalizeTradingDigits(candleVolumeRatioThreshold1.Text).Trim(),
+                    NumberStyles.Float, CultureInfo.InvariantCulture, out var threshold) || !double.IsFinite(threshold))
+                yield break;
             var op = candleVolumeRatioOperator1.SelectedItem?.ToString() ?? string.Empty;
             var volumeColumn = GetMappingColumn(definition, "حجم");
             if (volumeColumn <= 0 || string.IsNullOrWhiteSpace(definition.DataPath) ||
