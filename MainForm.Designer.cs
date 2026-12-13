@@ -197,6 +197,14 @@ namespace Trade.It
         private System.Windows.Forms.ComboBox nameComboBox;
         private System.Windows.Forms.TextBox nameTextBox;
         private System.Windows.Forms.GroupBox volumeRatioGroup;
+        private System.Windows.Forms.GroupBox candleVolumeRatioGroup1;
+        private System.Windows.Forms.TextBox candleVolumeReferenceOffset1;
+        private System.Windows.Forms.ComboBox candleVolumeRatioOperator1;
+        private System.Windows.Forms.TextBox candleVolumeRatioThreshold1;
+        private System.Windows.Forms.Label candleVolumeReferenceLabel1;
+        private System.Windows.Forms.Label candleVolumeRatioLabel1;
+        private System.Windows.Forms.Button candleVolumeRatioApply1;
+        private System.Windows.Forms.Button candleVolumeRatioClear1;
         private System.Windows.Forms.TextBox volumeRatioTextBox;
         private System.Windows.Forms.ComboBox volumeRatioOperatorComboBox;
         private System.Windows.Forms.GroupBox pastDaysGroup;
@@ -428,6 +436,14 @@ namespace Trade.It
             pastDaysStatusComboBox = new ComboBox();
             label5_7 = new Label();
             volumeRatioGroup = new GroupBox();
+            candleVolumeRatioGroup1 = new GroupBox();
+            candleVolumeRatioApply1 = new Button();
+            candleVolumeRatioClear1 = new Button();
+            candleVolumeReferenceLabel1 = new Label();
+            candleVolumeReferenceOffset1 = new TextBox();
+            candleVolumeRatioLabel1 = new Label();
+            candleVolumeRatioThreshold1 = new TextBox();
+            candleVolumeRatioOperator1 = new ComboBox();
             volumeApplyButton1 = new Button();
             volumeClearButton1 = new Button();
             label2 = new Label();
@@ -691,6 +707,7 @@ namespace Trade.It
             comparisonGroup7.SuspendLayout();
             pastDaysGroup.SuspendLayout();
             volumeRatioGroup.SuspendLayout();
+            candleVolumeRatioGroup1.SuspendLayout();
             nameFilterGroup.SuspendLayout();
             tradingStatusGroup.SuspendLayout();
             tabPageFilters2.SuspendLayout();
@@ -1486,6 +1503,7 @@ namespace Trade.It
             tabPage2.Controls.Add(comparisonGroup8);
             tabPage2.Controls.Add(comparisonGroup7);
             tabPage2.Controls.Add(pastDaysGroup);
+            tabPage2.Controls.Add(candleVolumeRatioGroup1);
             tabPage2.Controls.Add(volumeRatioGroup);
             tabPage2.Controls.Add(nameFilterGroup);
             tabPage2.Controls.Add(tradingStatusGroup);
@@ -2110,6 +2128,90 @@ namespace Trade.It
             volumeRatioTextBox.Name = "volumeRatioTextBox";
             volumeRatioTextBox.Size = new Size(86, 31);
             volumeRatioTextBox.TabIndex = 3;
+            // 
+            // candleVolumeRatioGroup1
+            // 
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeReferenceLabel1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeReferenceOffset1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioLabel1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioThreshold1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioOperator1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioApply1);
+            candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioClear1);
+            candleVolumeRatioGroup1.Dock = DockStyle.Top;
+            candleVolumeRatioGroup1.Location = new Point(8, 281);
+            candleVolumeRatioGroup1.Name = "candleVolumeRatioGroup1";
+            candleVolumeRatioGroup1.Size = new Size(371, 85);
+            candleVolumeRatioGroup1.TabIndex = 3;
+            candleVolumeRatioGroup1.TabStop = false;
+            candleVolumeRatioGroup1.Text = "نسبت حجم آخرین کندل به کندل مرجع";
+            // 
+            // candleVolumeRatioApply1
+            // 
+            candleVolumeRatioApply1.Location = new Point(8, 8);
+            candleVolumeRatioApply1.Name = "candleVolumeRatioApply1";
+            candleVolumeRatioApply1.Size = new Size(52, 25);
+            candleVolumeRatioApply1.TabIndex = 0;
+            candleVolumeRatioApply1.Text = "تایید";
+            candleVolumeRatioApply1.UseVisualStyleBackColor = true;
+            // 
+            // candleVolumeRatioClear1
+            // 
+            candleVolumeRatioClear1.Location = new Point(64, 8);
+            candleVolumeRatioClear1.Name = "candleVolumeRatioClear1";
+            candleVolumeRatioClear1.Size = new Size(52, 25);
+            candleVolumeRatioClear1.TabIndex = 1;
+            candleVolumeRatioClear1.Text = "پاک";
+            candleVolumeRatioClear1.UseVisualStyleBackColor = true;
+            // 
+            // candleVolumeReferenceLabel1
+            // 
+            candleVolumeReferenceLabel1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            candleVolumeReferenceLabel1.Location = new Point(265, 38);
+            candleVolumeReferenceLabel1.Name = "candleVolumeReferenceLabel1";
+            candleVolumeReferenceLabel1.Size = new Size(88, 28);
+            candleVolumeReferenceLabel1.TabIndex = 2;
+            candleVolumeReferenceLabel1.Text = "شماره کندل";
+            candleVolumeReferenceLabel1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // candleVolumeReferenceOffset1
+            // 
+            candleVolumeReferenceOffset1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            candleVolumeReferenceOffset1.Location = new Point(220, 40);
+            candleVolumeReferenceOffset1.Name = "candleVolumeReferenceOffset1";
+            candleVolumeReferenceOffset1.Size = new Size(42, 27);
+            candleVolumeReferenceOffset1.TabIndex = 3;
+            candleVolumeReferenceOffset1.Text = "1";
+            candleVolumeReferenceOffset1.TextAlign = HorizontalAlignment.Center;
+            // 
+            // candleVolumeRatioLabel1
+            // 
+            candleVolumeRatioLabel1.Location = new Point(160, 38);
+            candleVolumeRatioLabel1.Name = "candleVolumeRatioLabel1";
+            candleVolumeRatioLabel1.Size = new Size(52, 28);
+            candleVolumeRatioLabel1.TabIndex = 4;
+            candleVolumeRatioLabel1.Text = "نسبت";
+            candleVolumeRatioLabel1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // candleVolumeRatioThreshold1
+            // 
+            candleVolumeRatioThreshold1.Location = new Point(112, 40);
+            candleVolumeRatioThreshold1.Name = "candleVolumeRatioThreshold1";
+            candleVolumeRatioThreshold1.Size = new Size(45, 27);
+            candleVolumeRatioThreshold1.TabIndex = 5;
+            candleVolumeRatioThreshold1.Text = "1";
+            candleVolumeRatioThreshold1.TextAlign = HorizontalAlignment.Center;
+            // 
+            // candleVolumeRatioOperator1
+            // 
+            candleVolumeRatioOperator1.DropDownStyle = ComboBoxStyle.DropDownList;
+            candleVolumeRatioOperator1.Items.AddRange(new object[] { ">", "=", "<" });
+            candleVolumeRatioOperator1.Location = new Point(8, 40);
+            candleVolumeRatioOperator1.Name = "candleVolumeRatioOperator1";
+            candleVolumeRatioOperator1.Size = new Size(96, 28);
+            candleVolumeRatioOperator1.TabIndex = 6;
+            candleVolumeRatioOperator1.SelectedIndex = 0;
+            // 
             // 
             // nameFilterGroup
             // 
@@ -4448,6 +4550,8 @@ namespace Trade.It
             pastDaysGroup.PerformLayout();
             volumeRatioGroup.ResumeLayout(false);
             volumeRatioGroup.PerformLayout();
+            candleVolumeRatioGroup1.ResumeLayout(false);
+            candleVolumeRatioGroup1.PerformLayout();
             nameFilterGroup.ResumeLayout(false);
             nameFilterGroup.PerformLayout();
             tradingStatusGroup.ResumeLayout(false);
