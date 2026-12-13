@@ -93,7 +93,8 @@ namespace Trade.It
         public MainForm()
         {
             InitializeComponent();
-            InitializeCandleVolumeRatioFilterUi();
+            if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
+                InitializeCandleVolumeRatioFilterUi();
 
             // Runtime-only icon state registration; keep InitializeComponent designer-safe.
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
