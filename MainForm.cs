@@ -93,8 +93,6 @@ namespace Trade.It
         public MainForm()
         {
             InitializeComponent();
-            if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
-                InitializeCandleVolumeRatioFilterUi();
 
             // Runtime-only icon state registration; keep InitializeComponent designer-safe.
             if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
@@ -174,6 +172,8 @@ namespace Trade.It
             nameClearButton1.Click += (_, _) => ClearFilter1Group(1);
             volumeApplyButton1.Click += (_, _) => ApplyFilter1Group(2);
             volumeClearButton1.Click += (_, _) => ClearFilter1Group(2);
+            candleVolumeRatioApply1.Click += (_, _) => ApplyFilter1Group(8);
+            candleVolumeRatioClear1.Click += (_, _) => ClearFilter1Group(8);
             pastDaysApplyButton1.Click += (_, _) => ApplyFilter1Group(3);
             pastDaysClearButton1.Click += (_, _) => ClearFilter1Group(3);
             comparisonApplyButton1.Click += (_, _) => ApplyFilter1Group(4);
