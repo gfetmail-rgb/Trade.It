@@ -1,3 +1,11 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
 namespace Trade.It
 {
     public partial class MainForm
@@ -100,15 +108,15 @@ namespace Trade.It
             var errors = new List<string>();
             Control? firstInvalid = null;
 
-            if (!HasValue(candleVolumeReferenceOffset1))
+            if (string.IsNullOrWhiteSpace(candleVolumeReferenceOffset1.Text))
                 AddError("فیلتر نسبت حجم کندل‌ها: شماره کندل مرجع وارد نشده است.", candleVolumeReferenceOffset1);
             else if (!int.TryParse(NormalizeTradingDigits(candleVolumeReferenceOffset1.Text).Trim(),
                          NumberStyles.Integer, CultureInfo.InvariantCulture, out var offset) || offset < 0)
                 AddError("فیلتر نسبت حجم کندل‌ها: شماره کندل باید عدد صحیح صفر یا بزرگ‌تر باشد.", candleVolumeReferenceOffset1);
 
-            if (!HasValue(candleVolumeRatioThreshold1))
+            if (string.IsNullOrWhiteSpace(candleVolumeRatioThreshold1.Text))
                 AddError("فیلتر نسبت حجم کندل‌ها: مقدار نسبت وارد نشده است.", candleVolumeRatioThreshold1);
-            else if (!TryReadNumber(candleVolumeRatioThreshold1, out var threshold) || threshold < 0)
+            else if (!double.TryParse(NormalizeTradingDigits(candleVolumeRatioThreshold1.Text).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var threshold) || !double.IsFinite(threshold) || threshold < 0)
                 AddError("فیلتر نسبت حجم کندل‌ها: مقدار نسبت باید عددی و صفر یا بزرگ‌تر باشد.", candleVolumeRatioThreshold1);
 
             if (candleVolumeRatioOperator1.SelectedItem == null ||
