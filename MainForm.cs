@@ -856,7 +856,10 @@ namespace Trade.It
             textBox1.TextChanged += AdditionalFilterChanged;
             pastDaysTextBox.TextChanged += AdditionalFilterChanged;
             pastDaysStatusComboBox.SelectedIndexChanged += AdditionalFilterChanged;
-            clearFiltersButton.Click += ClearFiltersButton_Click;
+            clearFiltersButton.Click += (_, _) => ClearAllFiltersInTab(1);
+            clearAllFiltersButton2.Click += (_, _) => ClearAllFiltersInTab(2);
+            clearFiltersButton3.Click += (_, _) => ClearAllFiltersInTab(3);
+            clearAllFiltersButton4.Click += (_, _) => ClearAllFiltersInTab(4);
             controlTabControl.SelectedIndexChanged += FilterTabSelected;
             UpdateFilterControlAvailability();
         }
@@ -1726,6 +1729,63 @@ namespace Trade.It
             }
         }
 
+        private void ClearAllFiltersInTab(int tabNumber)
+        {
+            if (string.IsNullOrWhiteSpace(displayedPortfolioName) ||
+                !loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition) ||
+                definition.Symbols == null ||
+                !definition.Symbols.Any(symbol => !string.IsNullOrWhiteSpace(symbol)))
+                return;
+
+            ClearDisplayedChartIfAny();
+            resettingFilters = true;
+            try
+            {
+                switch (tabNumber)
+                {
+                    case 1:
+                        Array.Fill(filter1GroupApplied, false);
+                        filtersApplied = false;
+                        break;
+
+                    case 2:
+                        Array.Fill(filter2GroupApplied, false);
+                        filters2Applied = false;
+                        break;
+
+                    case 3:
+                        Array.Fill(filter3GroupApplied, false);
+                        filters3Applied = false;
+                        maFilterEnabled3.Checked = false;
+                        rsiFilterEnabled3.Checked = false;
+                        distanceFilterEnabled3.Checked = false;
+                        volumePriceFilterEnabled3.Checked = false;
+                        trendStrengthFilterEnabled3.Checked = false;
+                        break;
+
+                    case 4:
+                        Array.Fill(filter4GroupApplied, false);
+                        aoFilterEnabled4.Checked = false;
+                        macdFilterEnabled4.Checked = false;
+                        ichimokuFilterEnabled4.Checked = false;
+                        stochRsiFilterEnabled4.Checked = false;
+                        break;
+
+                    default:
+                        return;
+                }
+            }
+            finally
+            {
+                resettingFilters = false;
+            }
+
+            // فقط وضعیت اعمال فیلترها خاموش می‌شود؛ مقادیر و انتخاب‌های
+            // پارامترها برای استفاده مجدد بدون تغییر باقی می‌مانند.
+            UpdateFilterControlAvailability();
+            ApplyTradingStatusFilterWithWaitCursor();
+        }
+
         private void ClearFiltersButton_Click(object? sender, EventArgs e)
         {
             var isThirdTab = ReferenceEquals(sender, clearFiltersButton3);
@@ -2165,9 +2225,12 @@ namespace Trade.It
             filterApplyButton.Enabled = hasStocks;
             filterApplyButton3.Text = filters3Applied ? "خاموش" : "تایید";
             filterApplyButton3.Enabled = hasStocks;
-            // «پاک کردن» فقط زمانی مجاز است که فیلترها خاموش باشند.
-            clearFiltersButton.Enabled = hasStocks && !filtersApplied;
-            clearFiltersButton3.Enabled = hasStocks && !filters3Applied;
+            // دکمه‌های «پاک کردن همه» با انتخاب سبد فعال می‌شوند؛
+            // وضعیت فعال بودن فیلترها مانع پاک‌سازی گروهی نیست.
+            clearFiltersButton.Enabled = hasStocks;
+            clearAllFiltersButton2.Enabled = hasStocks;
+            clearFiltersButton3.Enabled = hasStocks;
+            clearAllFiltersButton4.Enabled = hasStocks;
 
             if (!hasDate)
             {
