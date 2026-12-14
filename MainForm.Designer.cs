@@ -1648,7 +1648,6 @@ namespace Trade.It
             // 
             // filterCountLabel
             // 
-            filterCountLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             filterCountLabel.Font = new Font("Segoe UI", 9F);
             filterCountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             filterCountLabel.Location = new Point(132, 902);
