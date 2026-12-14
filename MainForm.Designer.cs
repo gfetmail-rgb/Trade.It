@@ -231,6 +231,8 @@ namespace Trade.It
         private System.Windows.Forms.TabPage tabPageFilters3;
         private System.Windows.Forms.Button filterApplyButton3;
         private System.Windows.Forms.Button clearFiltersButton3;
+        private System.Windows.Forms.Button clearAllFiltersButton2;
+        private System.Windows.Forms.Button clearAllFiltersButton4;
         private System.Windows.Forms.Label filterCountLabel3;
         private System.Windows.Forms.Label filterCountLabel4;
         private System.Windows.Forms.GroupBox maFilterGroup3;
@@ -666,6 +668,8 @@ namespace Trade.It
             snapshotChartButton = new Button();
             fullScreenChartButton = new FullScreenToggleButton();
             clearFiltersButton = new Button();
+            clearAllFiltersButton2 = new Button();
+            clearAllFiltersButton4 = new Button();
             filterApplyButton = new Button();
             maFilterEnabled3 = new CheckBox();
             rsiFilterEnabled3 = new CheckBox();
@@ -1497,6 +1501,7 @@ namespace Trade.It
             tabPage2.Controls.Add(textBox2);
             tabPage2.Controls.Add(groupBox3);
             tabPage2.Controls.Add(filterCountLabel);
+            tabPage2.Controls.Add(clearFiltersButton);
             tabPage2.Controls.Add(ohlcChangeFilterGroup);
             tabPage2.Controls.Add(comparisonGroup8);
             tabPage2.Controls.Add(comparisonGroup7);
@@ -1645,10 +1650,11 @@ namespace Trade.It
             // 
             filterCountLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             filterCountLabel.Font = new Font("Segoe UI", 9F);
-            filterCountLabel.Location = new Point(80, 902);
+            filterCountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            filterCountLabel.Location = new Point(132, 902);
             filterCountLabel.Name = "filterCountLabel";
             filterCountLabel.RightToLeft = RightToLeft.Yes;
-            filterCountLabel.Size = new Size(237, 29);
+            filterCountLabel.Size = new Size(185, 29);
             filterCountLabel.TabIndex = 11;
             filterCountLabel.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel.TextAlign = ContentAlignment.MiddleCenter;
@@ -2310,6 +2316,7 @@ namespace Trade.It
             // 
             tabPageFilters2.AutoScroll = true;
             tabPageFilters2.Controls.Add(filterCountLabel2);
+            tabPageFilters2.Controls.Add(clearAllFiltersButton2);
             tabPageFilters2.Controls.Add(comparisonRangeGroup4);
             tabPageFilters2.Controls.Add(comparisonRangeGroup3);
             tabPageFilters2.Controls.Add(comparisonRangeGroup2);
@@ -2328,12 +2335,22 @@ namespace Trade.It
             // filterCountLabel2
             // 
             filterCountLabel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            filterCountLabel2.Location = new Point(74, 868);
+            filterCountLabel2.Location = new Point(132, 868);
             filterCountLabel2.Name = "filterCountLabel2";
-            filterCountLabel2.Size = new Size(237, 36);
+            filterCountLabel2.Size = new Size(180, 36);
             filterCountLabel2.TabIndex = 11;
             filterCountLabel2.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // clearAllFiltersButton2
+            // 
+            clearAllFiltersButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            clearAllFiltersButton2.Location = new Point(8, 868);
+            clearAllFiltersButton2.Name = "clearAllFiltersButton2";
+            clearAllFiltersButton2.Size = new Size(116, 36);
+            clearAllFiltersButton2.TabIndex = 12;
+            clearAllFiltersButton2.Text = "پاک کردن همه";
+            clearAllFiltersButton2.UseVisualStyleBackColor = true;
             // 
             // comparisonRangeGroup4
             // 
@@ -3064,6 +3081,7 @@ namespace Trade.It
             tabPageFilters3.Controls.Add(volumePriceFilterGroup3);
             tabPageFilters3.Controls.Add(trendStrengthFilterGroup3);
             tabPageFilters3.Controls.Add(filterCountLabel3);
+            tabPageFilters3.Controls.Add(clearFiltersButton3);
             tabPageFilters3.Location = new Point(4, 34);
             tabPageFilters3.Name = "tabPageFilters3";
             tabPageFilters3.Padding = new Padding(8);
@@ -3581,9 +3599,10 @@ namespace Trade.It
             // 
             // filterCountLabel3
             // 
-            filterCountLabel3.Location = new Point(8, 924);
+            filterCountLabel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            filterCountLabel3.Location = new Point(132, 924);
             filterCountLabel3.Name = "filterCountLabel3";
-            filterCountLabel3.Size = new Size(350, 25);
+            filterCountLabel3.Size = new Size(226, 25);
             filterCountLabel3.TabIndex = 2;
             filterCountLabel3.Text = "---";
             filterCountLabel3.TextAlign = ContentAlignment.MiddleCenter;
@@ -3596,6 +3615,7 @@ namespace Trade.It
             tabPageFilters4.Controls.Add(macdFilterGroup4);
             tabPageFilters4.Controls.Add(aoFilterGroup4);
             tabPageFilters4.Controls.Add(filterCountLabel4);
+            tabPageFilters4.Controls.Add(clearAllFiltersButton4);
             tabPageFilters4.Location = new Point(4, 34);
             tabPageFilters4.Name = "tabPageFilters4";
             tabPageFilters4.Padding = new Padding(8);
@@ -4103,13 +4123,22 @@ namespace Trade.It
             // filterCountLabel4
             // 
             filterCountLabel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            filterCountLabel4.Location = new Point(41, 1191);
+            filterCountLabel4.Location = new Point(132, 1191);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(218, 31);
+            filterCountLabel4.Size = new Size(180, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // clearAllFiltersButton4
+            // 
+            clearAllFiltersButton4.Location = new Point(8, 1191);
+            clearAllFiltersButton4.Name = "clearAllFiltersButton4";
+            clearAllFiltersButton4.Size = new Size(116, 31);
+            clearAllFiltersButton4.TabIndex = 12;
+            clearAllFiltersButton4.Text = "پاک کردن همه";
+            clearAllFiltersButton4.UseVisualStyleBackColor = true;
             // 
             // marketsTabPage
             // 
@@ -4517,11 +4546,12 @@ namespace Trade.It
             // 
             // clearFiltersButton
             // 
-            clearFiltersButton.Location = new Point(8, 868);
+            clearFiltersButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            clearFiltersButton.Location = new Point(8, 902);
             clearFiltersButton.Name = "clearFiltersButton";
-            clearFiltersButton.Size = new Size(60, 36);
+            clearFiltersButton.Size = new Size(116, 29);
             clearFiltersButton.TabIndex = 9;
-            clearFiltersButton.Text = "پاک";
+            clearFiltersButton.Text = "پاک کردن همه";
             clearFiltersButton.UseVisualStyleBackColor = true;
             // 
             // filterApplyButton
@@ -4580,11 +4610,12 @@ namespace Trade.It
             // 
             // clearFiltersButton3
             // 
-            clearFiltersButton3.Location = new Point(113, 882);
+            clearFiltersButton3.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            clearFiltersButton3.Location = new Point(8, 924);
             clearFiltersButton3.Name = "clearFiltersButton3";
-            clearFiltersButton3.Size = new Size(75, 34);
+            clearFiltersButton3.Size = new Size(116, 25);
             clearFiltersButton3.TabIndex = 1;
-            clearFiltersButton3.Text = "پاک";
+            clearFiltersButton3.Text = "پاک کردن همه";
             clearFiltersButton3.UseVisualStyleBackColor = true;
             // 
             // stochRsiFilterEnabled4
