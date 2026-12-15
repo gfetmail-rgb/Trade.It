@@ -101,6 +101,8 @@ namespace Trade.It
 
             var page = chartTabControl.TabPages[index];
             var chart = page.Controls.OfType<TradingChartControl>().FirstOrDefault();
+            var comparison = page.Controls.OfType<ComparisonChartControl>().FirstOrDefault();
+            var wasComparisonPage = ReferenceEquals(page, comparisonTabPage);
             var wasSelected = ReferenceEquals(page, chartTabControl.SelectedTab);
             var selectedReplacement = -1;
 
@@ -114,6 +116,19 @@ namespace Trade.It
 
                 page.Controls.Remove(chart);
                 chart.Dispose();
+            }
+
+            if (comparison != null)
+            {
+                page.Controls.Remove(comparison);
+                comparison.Dispose();
+            }
+
+            if (wasComparisonPage)
+            {
+                comparisonChart = null;
+                comparisonTabPage = null;
+                SetToggleButtonState(compareButton, false);
             }
 
             if (ReferenceEquals(page, chartTabPage))
