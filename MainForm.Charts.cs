@@ -20,6 +20,8 @@ namespace Trade.It
         private bool lastVolumePanelVisible = true;
         private double lastVolumePanelRatio = 0.11;
         private string? lastChartDataLoadError;
+        private TabPage? comparisonTabPage;
+        private ComparisonChartControl? comparisonChart;
 
         private bool chartDrawingToolsInitialized;
         private readonly System.Windows.Forms.Timer drawingStateTimer = new();
@@ -30,9 +32,22 @@ namespace Trade.It
             chartRuntimeInitialized = true;
             chartTypeComboBox.SelectedIndexChanged += ChartTypeComboBox_SelectedIndexChanged;
             stocksDataGridView.CellClick += StocksDataGridView_CellClickForChart;
-            resetChartButton.Click += (_, _) => GetActiveChart()?.ResetView();
-            zoomInButton.Click += (_, _) => GetActiveChart()?.ZoomX(0.75);
-            zoomOutButton.Click += (_, _) => GetActiveChart()?.ZoomX(1.35);
+            compareButton.Click += CompareButton_Click;
+            resetChartButton.Click += (_, _) =>
+            {
+                if (GetActiveComparisonChart() is { } comparison) comparison.ResetView();
+                else GetActiveChart()?.ResetView();
+            };
+            zoomInButton.Click += (_, _) =>
+            {
+                if (GetActiveComparisonChart() is { } comparison) comparison.Zoom(0.75);
+                else GetActiveChart()?.ZoomX(0.75);
+            };
+            zoomOutButton.Click += (_, _) =>
+            {
+                if (GetActiveComparisonChart() is { } comparison) comparison.Zoom(1.35);
+                else GetActiveChart()?.ZoomX(1.35);
+            };
             gridButton.Click += GridButton_Click;
             crossButton.Click += CrossButton_Click;
             indicatorPanelButton.Click += IndicatorPanelButton_Click;
@@ -791,6 +806,15 @@ namespace Trade.It
             if (!chartRuntimeInitialized) return;
             if (chartDisplayMode == ChartDisplayMode.SingleTab)
             {
+                if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage))
+                {
+                    comparisonChart?.Dispose();
+                    chartTabControl.TabPages.Remove(comparisonTabPage);
+                    comparisonTabPage.Dispose();
+                    comparisonChart = null;
+                    comparisonTabPage = null;
+                    SetToggleButtonState(compareButton, false);
+                }
                 while (chartTabControl.TabPages.Count > 1) chartTabControl.TabPages.RemoveAt(chartTabControl.TabPages.Count - 1);
                 if (chartTabControl.TabPages.Count == 0) chartTabControl.TabPages.Add(chartTabPage);
                 chartTabPage.Text = string.IsNullOrWhiteSpace(activeChartSymbol) ? "چارت" : activeChartSymbol;
@@ -809,7 +833,14 @@ namespace Trade.It
             if (!string.IsNullOrWhiteSpace(symbol)) ShowSymbolChart(symbol);
         }
 
-        private void ChartTypeComboBox_SelectedIndexChanged(object? sender, EventArgs e) => GetActiveChart()?.SetChartType(GetSelectedChartType());
+        private void ChartTypeComboBox_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            var type = GetSelectedChartType();
+            if (GetActiveComparisonChart() is { } comparison)
+                comparison.SetChartType(type);
+            else
+                GetActiveChart()?.SetChartType(type);
+        }
 
         private TradingChartType GetSelectedChartType()
         {
@@ -950,6 +981,142 @@ namespace Trade.It
 
             return chartTabControl.SelectedTab?.Controls.OfType<TradingChartControl>().FirstOrDefault();
         }
+
+        private ComparisonChartControl? GetActiveComparisonChart() =>
+            chartTabControl.SelectedTab?.Controls.OfType<ComparisonChartControl>().FirstOrDefault();
+
+        private void CompareButton_Click(object? sender, EventArgs e)
+        {
+            if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage))
+            {
+                CloseSingleChartTab(chartTabControl.TabPages.IndexOf(comparisonTabPage));
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(displayedPortfolioName) ||
+                !loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition))
+            {
+                MessageBox.Show(this, "ابتدا یک سبد انتخاب کنید.", "مقایسه نمودارها",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (definition.NoDateTime)
+            {
+                MessageBox.Show(this, "برای مقایسه، داده‌های نمادها باید تاریخ واقعی داشته باشند.",
+                    "مقایسه نمودارها", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var selected = (definition.Symbols ?? new List<string>())
+                .Where(symbol => selectedStockSymbols.Contains(symbol))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (selected.Count < 2)
+            {
+                MessageBox.Show(this, "برای مقایسه، حداقل دو نماد را در ستون انتخاب تیک بزنید.",
+                    "مقایسه نمودارها", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            UseWaitCursor = true;
+            Cursor.Current = Cursors.WaitCursor;
+            try
+            {
+                var todayEnd = DateTime.Today.AddDays(1).AddTicks(-1);
+                var palette = new[]
+                {
+                    Color.FromArgb(35, 105, 190), Color.FromArgb(220, 95, 55),
+                    Color.FromArgb(35, 145, 105), Color.FromArgb(145, 90, 180),
+                    Color.FromArgb(205, 155, 35), Color.FromArgb(40, 155, 175),
+                    Color.FromArgb(190, 75, 125), Color.FromArgb(100, 110, 125),
+                    Color.FromArgb(115, 145, 55), Color.FromArgb(95, 90, 190)
+                };
+                var series = new List<ComparisonChartSeries>();
+                var skipped = new List<string>();
+
+                for (var i = 0; i < selected.Count; i++)
+                {
+                    var symbol = selected[i];
+                    var sourcePoints = LoadChartData(definition, symbol)
+                        .Where(point => point.Date <= todayEnd)
+                        .OrderBy(point => point.Date)
+                        .ToList();
+
+                    if (sourcePoints.Count == 0 || !double.IsFinite(sourcePoints[^1].Close) || sourcePoints[^1].Close <= 0)
+                    {
+                        skipped.Add(symbol);
+                        continue;
+                    }
+
+                    // هر نماد مستقل از آخرین کندل معتبر خودش تا پایان امروز نرمال می‌شود.
+                    var baseClose = sourcePoints[^1].Close;
+                    var normalized = sourcePoints.Select(point => new TradingChartPoint
+                    {
+                        Date = point.Date,
+                        HasRealDate = true,
+                        Open = point.Open / baseClose * 100.0,
+                        High = point.High / baseClose * 100.0,
+                        Low = point.Low / baseClose * 100.0,
+                        Close = point.Close / baseClose * 100.0,
+                        Volume = point.Volume
+                    }).ToList();
+
+                    series.Add(new ComparisonChartSeries(symbol, normalized, palette[i % palette.Length]));
+                }
+
+                if (series.Count < 2)
+                {
+                    var detail = skipped.Count > 0
+                        ? Environment.NewLine + "داده معتبر پیدا نشد: " + string.Join("، ", skipped)
+                        : string.Empty;
+                    MessageBox.Show(this, "برای حداقل دو نماد داده تاریخی معتبر تا امروز پیدا نشد." + detail,
+                        "مقایسه نمودارها", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (comparisonTabPage == null || !chartTabControl.TabPages.Contains(comparisonTabPage))
+                {
+                    comparisonTabPage = new TabPage("مقایسه") { RightToLeft = RightToLeft.Yes };
+                    comparisonChart = new ComparisonChartControl { Dock = DockStyle.Fill };
+                    comparisonTabPage.Controls.Add(comparisonChart);
+                    chartTabControl.TabPages.Add(comparisonTabPage);
+                }
+
+                comparisonTabPage.Text = $"مقایسه ({series.Count})";
+                comparisonChart ??= comparisonTabPage.Controls.OfType<ComparisonChartControl>().FirstOrDefault();
+                if (comparisonChart == null)
+                {
+                    comparisonChart = new ComparisonChartControl { Dock = DockStyle.Fill };
+                    comparisonTabPage.Controls.Add(comparisonChart);
+                }
+
+                comparisonChart.SetSeries(series);
+                comparisonChart.SetChartType(GetSelectedChartType());
+                chartTabControl.SelectedTab = comparisonTabPage;
+                SetToggleButtonState(compareButton, true);
+
+                if (skipped.Count > 0)
+                {
+                    MessageBox.Show(this,
+                        "این نمادها به دلیل نداشتن داده معتبر تا امروز از مقایسه کنار گذاشته شدند:" +
+                        Environment.NewLine + string.Join("، ", skipped),
+                        "مقایسه نمودارها", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"ساخت نمودار مقایسه انجام نشد: {ex.Message}",
+                    "مقایسه نمودارها", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                UseWaitCursor = false;
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
 
         private List<(string FilePath, string TimeFrame)> GetSymbolTimeframeFiles(
             PortfolioDefinition definition,
@@ -1191,6 +1358,12 @@ namespace Trade.It
 
         private void CloseAllChartTabs()
         {
+            comparisonChart?.Dispose();
+            comparisonChart = null;
+            comparisonTabPage?.Dispose();
+            comparisonTabPage = null;
+            SetToggleButtonState(compareButton, false);
+
             foreach (var chart in chartControls.Values.ToList())
                 chart.Parent = null;
 
