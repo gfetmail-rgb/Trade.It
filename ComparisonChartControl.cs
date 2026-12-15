@@ -72,7 +72,6 @@ namespace Trade.It
             g.Clear(BackColor);
             using var titleFont = new Font(Font.FontFamily, 10, FontStyle.Bold);
             using var axisFont = new Font(Font.FontFamily, 8);
-            using var gridPen = new Pen(Color.FromArgb(230, 230, 230));
             using var axisPen = new Pen(Color.FromArgb(175, 175, 175));
             using var muted = new SolidBrush(Color.DimGray);
             using var textBrush = new SolidBrush(ForeColor);
@@ -119,10 +118,8 @@ namespace Trade.It
             for (var i = 0; i <= 5; i++)
             {
                 var y = plot.Top + plot.Height * i / 5f;
-                g.DrawLine(gridPen, plot.Left, y, plot.Right, y);
                 g.DrawString((high - (high - low) * i / 5).ToString("0.##"), axisFont, muted, 8, y - 8);
                 var x = plot.Left + plot.Width * i / 5f;
-                g.DrawLine(gridPen, x, plot.Top, x, plot.Bottom);
                 var ticks = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * (i / 5d));
                 var date = new DateTime(Math.Clamp(ticks, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks));
                 var label = date.TimeOfDay == TimeSpan.Zero ? date.ToString("yyyy-MM-dd") : date.ToString("MM-dd HH:mm");
