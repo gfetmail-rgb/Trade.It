@@ -8,6 +8,8 @@ namespace Trade.It
     internal sealed class ComparisonChartControl : Control
     {
         private readonly List<ComparisonChartSeries> series = new();
+        private readonly HashSet<string> hiddenSymbols = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, RectangleF> legendHitAreas = new(StringComparer.OrdinalIgnoreCase);
         private TradingChartType chartType = TradingChartType.Candlestick;
         private DateTime fullStart, fullEnd, viewStart, viewEnd;
         private bool panning;
@@ -30,6 +32,8 @@ namespace Trade.It
         public void SetSeries(IEnumerable<ComparisonChartSeries> values)
         {
             series.Clear();
+            hiddenSymbols.Clear();
+            legendHitAreas.Clear();
             series.AddRange(values.Where(x => x.Points.Count > 0)
                 .Select(x => new ComparisonChartSeries(x.Symbol, x.Points.OrderBy(p => p.Date).ToList(), x.Color)));
             if (series.Count == 0)
@@ -80,13 +84,32 @@ namespace Trade.It
             TextRenderer.DrawText(g, "مقایسه نسبی نمادها | مبنا: آخرین کندل معتبر تا امروز = ۱۰۰",
                 titleFont, new Point(12, 8), ForeColor, TextFormatFlags.RightToLeft | TextFormatFlags.NoPadding);
 
+            legendHitAreas.Clear();
             float legendX = 12, legendY = 34;
             foreach (var item in series)
             {
-                using var b = new SolidBrush(item.Color);
-                g.FillRectangle(b, legendX, legendY + 4, 10, 10);
-                g.DrawString(item.Symbol, axisFont, textBrush, legendX + 15, legendY);
-                legendX += 25 + g.MeasureString(item.Symbol, axisFont).Width;
+                var isHidden = hiddenSymbols.Contains(item.Symbol);
+                using var swatch = new SolidBrush(isHidden ? Color.FromArgb(55, item.Color) : item.Color);
+                using var legendText = new SolidBrush(isHidden ? Color.Gray : ForeColor);
+                g.FillRectangle(swatch, legendX, legendY + 4, 10, 10);
+                if (isHidden)
+                {
+                    using var outline = new Pen(Color.Gray);
+                    g.DrawRectangle(outline, legendX, legendY + 4, 10, 10);
+                }
+
+                var textSize = g.MeasureString(item.Symbol, axisFont);
+                g.DrawString(item.Symbol, axisFont, legendText, legendX + 15, legendY);
+                if (isHidden)
+                {
+                    using var strikePen = new Pen(Color.Gray);
+                    g.DrawLine(strikePen, legendX + 15, legendY + textSize.Height / 2,
+                        legendX + 15 + textSize.Width, legendY + textSize.Height / 2);
+                }
+
+                legendHitAreas[item.Symbol] = new RectangleF(legendX - 3, legendY - 2,
+                    21 + textSize.Width, Math.Max(16, textSize.Height + 4));
+                legendX += 25 + textSize.Width;
                 if (legendX > Width - 100) { legendX = 12; legendY += 18; }
             }
 
@@ -95,15 +118,18 @@ namespace Trade.It
             plotBounds = plot;
             if (series.Count == 0) return;
 
-            var visible = series.Select(x => new
+            var visible = series.Where(x => !hiddenSymbols.Contains(x.Symbol)).Select(x => new
             {
                 Series = x,
                 Points = x.Points.Where(p => p.Date >= viewStart && p.Date <= viewEnd).ToList()
             }).Where(x => x.Points.Count > 0).ToList();
             if (visible.Count == 0)
             {
-                TextRenderer.DrawText(g, "در بازه فعلی داده‌ای وجود ندارد؛ نمای نمودار را بازنشانی کنید.",
-                    Font, ClientRectangle, ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                var message = series.All(x => hiddenSymbols.Contains(x.Symbol))
+                    ? "تمام نمودارها مخفی هستند؛ برای نمایش، روی نام نماد در بالای نمودار کلیک کنید."
+                    : "در بازه فعلی داده‌ای وجود ندارد؛ نمای نمودار را بازنشانی کنید.";
+                TextRenderer.DrawText(g, message, Font, ClientRectangle, ForeColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                 return;
             }
 
@@ -137,11 +163,12 @@ namespace Trade.It
             g.DrawRectangle(axisPen, plot.X, plot.Y, plot.Width, plot.Height);
 
             var distinctDates = Math.Max(1, visible.SelectMany(x => x.Points).Select(p => p.Date).Distinct().Count());
-            var candleWidth = Math.Max(1f, Math.Min(8f, plotDataWidth / Math.Max(30f, distinctDates) * .72f / Math.Max(1, series.Count)));
+            var candleWidth = Math.Max(1f, Math.Min(8f, plotDataWidth / Math.Max(30f, distinctDates) * .72f / Math.Max(1, visible.Count)));
             var graphicsState = g.Save();
             g.SetClip(plot, CombineMode.Intersect);
-            foreach (var entry in visible)
+            for (var visibleIndex = 0; visibleIndex < visible.Count; visibleIndex++)
             {
+                var entry = visible[visibleIndex];
                 using var pen = new Pen(entry.Series.Color, 1.25f);
                 using var fill = new SolidBrush(Color.FromArgb(115, entry.Series.Color));
                 if (chartType == TradingChartType.Line)
@@ -156,8 +183,7 @@ namespace Trade.It
                 }
                 else
                 {
-                    var index = series.IndexOf(entry.Series);
-                    var offset = (index - (series.Count - 1) / 2f) * candleWidth;
+                    var offset = (visibleIndex - (visible.Count - 1) / 2f) * candleWidth;
                     foreach (var p in entry.Points)
                     {
                         var x = X(p.Date) + offset;
@@ -198,10 +224,22 @@ namespace Trade.It
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
-            if (e.Button == MouseButtons.Left && plotBounds.Contains(e.Location))
+            if (e.Button == MouseButtons.Left)
             {
-                Focus(); panning = true; panStartPoint = e.Location;
-                panStartDate = viewStart; panEndDate = viewEnd; Capture = true;
+                var clickedLegend = legendHitAreas.FirstOrDefault(x => x.Value.Contains(e.Location));
+                if (!string.IsNullOrEmpty(clickedLegend.Key))
+                {
+                    if (!hiddenSymbols.Add(clickedLegend.Key))
+                        hiddenSymbols.Remove(clickedLegend.Key);
+                    Invalidate();
+                    return;
+                }
+
+                if (plotBounds.Contains(e.Location))
+                {
+                    Focus(); panning = true; panStartPoint = e.Location;
+                    panStartDate = viewStart; panEndDate = viewEnd; Capture = true;
+                }
             }
         }
 
