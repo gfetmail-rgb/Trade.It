@@ -240,12 +240,13 @@ namespace Trade.It
         {
             base.OnMouseWheel(e);
             if (viewEnd <= viewStart) return;
-            var ratio = plotDataWidth <= 0 ? .5 : Math.Clamp((e.X - plotBounds.Left) / plotDataWidth, 0d, 1d);
-            var anchor = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * ratio);
+            // مانند نمودارهای عادی، لبه راست محدوده داده‌ها ثابت می‌ماند
+            // و زوم فقط از سمت چپ باز یا بسته می‌شود؛ محل نشانگر ماوس لنگر زوم نیست.
+            var anchor = viewEnd.Ticks;
             var span = Math.Max(1L, (long)((viewEnd.Ticks - viewStart.Ticks) * (e.Delta > 0 ? .8 : 1.25)));
             span = Math.Min(span, Math.Max(1L, fullEnd.Ticks - fullStart.Ticks));
-            var start = anchor - (long)(span * ratio);
-            var end = start + span;
+            var start = anchor - span;
+            var end = anchor;
             if (start < fullStart.Ticks) { end += fullStart.Ticks - start; start = fullStart.Ticks; }
             if (end > fullEnd.Ticks) { start -= end - fullEnd.Ticks; end = fullEnd.Ticks; }
             viewStart = new DateTime(Math.Max(fullStart.Ticks, start));
