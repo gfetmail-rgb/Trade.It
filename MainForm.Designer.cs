@@ -1414,7 +1414,7 @@ namespace Trade.It
             stocksDataGridView.Size = new Size(368, 542);
             stocksDataGridView.TabIndex = 0;
             // 
-            // rowColumn
+            // compareButton
             // 
             compareButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             compareButton.Location = new Point(11, 84);
