@@ -568,23 +568,24 @@ namespace Trade.It
             var target = DataToScreen(drawing.X2 - firstIndex, targetPrice, plot, visibleCountForDrawing, min, max);
             var stop = DataToScreen(drawing.X3 - firstIndex, stopPrice, plot, visibleCountForDrawing, min, max);
 
-            using var font = new Font(Font.FontFamily, Math.Max(8f, Font.Size - 0.5f), FontStyle.Bold);
-            using var entryBrush = new SolidBrush(Color.FromArgb(45, 85, 145));
-            using var targetBrush = new SolidBrush(Color.FromArgb(0, 145, 112));
-            using var stopBrush = new SolidBrush(Color.FromArgb(220, 35, 50));
-            using var ratioBrush = new SolidBrush(Color.FromArgb(220, 35, 50));
-            using var textBrush = new SolidBrush(Color.White);
+            using var font = new Font(Font.FontFamily, Math.Max(7.5f, Font.Size - 1.5f), FontStyle.Regular);
+            using var entryBrush = new SolidBrush(Color.FromArgb(75, 45, 85, 145));
+            using var targetBrush = new SolidBrush(Color.FromArgb(75, 0, 145, 112));
+            using var stopBrush = new SolidBrush(Color.FromArgb(75, 220, 65, 75));
+            using var ratioBrush = new SolidBrush(Color.FromArgb(75, 220, 65, 75));
+            using var textBrush = new SolidBrush(Color.FromArgb(205, 75, 75, 75));
 
-            var centerX = (entry.X + target.X) / 2f;
+            // Keep all labels grouped at the right edge of the position tool, not across its center.
+            var labelRight = Math.Max(entry.X, target.X) - 4f;
             var isLong = drawing.Tool == ChartDrawingTool.LongPosition;
             DrawPositionLabel(g, targetText, font, textBrush, targetBrush, plot,
-                new PointF(centerX, target.Y + (isLong ? -19f : 19f)));
+                new PointF(labelRight, target.Y + (isLong ? -19f : 19f)));
             DrawPositionLabel(g, entryText, font, textBrush, entryBrush, plot,
-                new PointF(centerX, entry.Y));
+                new PointF(labelRight, entry.Y));
             DrawPositionLabel(g, ratioText, font, textBrush, ratioBrush, plot,
-                new PointF(centerX, (entry.Y + stop.Y) / 2f));
+                new PointF(labelRight, (entry.Y + stop.Y) / 2f));
             DrawPositionLabel(g, stopText, font, textBrush, stopBrush, plot,
-                new PointF(centerX, stop.Y + (isLong ? 19f : -19f)));
+                new PointF(labelRight, stop.Y + (isLong ? 19f : -19f)));
         }
 
         private static void DrawPositionLabel(Graphics g, string text, Font font, Brush textBrush, Brush backgroundBrush, Rectangle plot, PointF center)
@@ -592,7 +593,8 @@ namespace Trade.It
             var measured = g.MeasureString(text, font);
             var width = measured.Width + 18f;
             var height = measured.Height + 8f;
-            var x = Math.Clamp(center.X - width / 2f, plot.Left + 2f, Math.Max(plot.Left + 2f, plot.Right - width - 2f));
+            // center.X is the desired right anchor of the label.
+            var x = Math.Clamp(center.X - width, plot.Left + 2f, Math.Max(plot.Left + 2f, plot.Right - width - 2f));
             var y = Math.Clamp(center.Y - height / 2f, plot.Top + 2f, Math.Max(plot.Top + 2f, plot.Bottom - height - 2f));
             var rect = new RectangleF(x, y, width, height);
             g.FillRectangle(backgroundBrush, rect);
