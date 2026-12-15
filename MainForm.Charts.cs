@@ -1015,17 +1015,19 @@ namespace Trade.It
 
         private void CompareButton_Click(object? sender, EventArgs e)
         {
-            var hasPortfolio = !string.IsNullOrWhiteSpace(displayedPortfolioName) &&
-                loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition);
-            var selected = hasPortfolio
-                ? (definition!.Symbols ?? new List<string>())
+            PortfolioDefinition? definition = null;
+            if (!string.IsNullOrWhiteSpace(displayedPortfolioName))
+                loadedPortfolios.TryGetValue(displayedPortfolioName, out definition);
+
+            var selected = definition != null
+                ? (definition.Symbols ?? new List<string>())
                     .Where(symbol => selectedStockSymbols.Contains(symbol))
                     .Distinct(StringComparer.OrdinalIgnoreCase)
                     .ToList()
                 : new List<string>();
 
             if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage) &&
-                hasPortfolio &&
+                definition != null &&
                 string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase) &&
                 comparisonSymbols.SequenceEqual(selected, StringComparer.OrdinalIgnoreCase))
             {
@@ -1033,7 +1035,7 @@ namespace Trade.It
                 return;
             }
 
-            if (!hasPortfolio || string.IsNullOrWhiteSpace(displayedPortfolioName))
+            if (definition == null || string.IsNullOrWhiteSpace(displayedPortfolioName))
             {
                 MessageBox.Show(this, "ابتدا یک سبد انتخاب کنید.", "مقایسه نمودارها",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
