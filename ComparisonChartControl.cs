@@ -225,7 +225,7 @@ namespace Trade.It
                         case ComparisonDrawingTool.TrendLine: g.DrawLine(dp, x1, y1, x2, y2); break;
                         case ComparisonDrawingTool.VerticalLine: g.DrawLine(dp, x1, plot.Top, x1, plot.Bottom); break;
                         case ComparisonDrawingTool.HorizontalLine: g.DrawLine(dp, plot.Left, y1, plot.Left + plotDataWidth, y1); break;
-                        case ComparisonDrawingTool.TrendLineArrow: dp.EndCap = LineCap.ArrowAnchor; g.DrawLine(dp, x1, y1, x2, y2); dp.EndCap = LineCap.Flat; break;
+                        case ComparisonDrawingTool.TrendLineArrow: using (var arrowCap = new AdjustableArrowCap(5f, 6f, true)) { dp.CustomEndCap = arrowCap; g.DrawLine(dp, x1, y1, x2, y2); dp.CustomEndCap = null; } break;
                         case ComparisonDrawingTool.QuestionMark: g.DrawString("؟", df, db, x1 - 5, y1 - 13); break;
                         case ComparisonDrawingTool.Text: if (!string.IsNullOrEmpty(d.Text)) g.DrawString(d.Text, Font, db, x1, y1); break;
                     }
@@ -265,10 +265,10 @@ namespace Trade.It
             {
                 string? value = null;
                 if (activeDrawingTool == ComparisonDrawingTool.Text) { value = PromptComparisonText(); if (string.IsNullOrWhiteSpace(value)) return; }
-                drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = date, Date2 = date, Y1 = y, Y2 = y, Text = value }); Invalidate(); return;
+                drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = date, Date2 = date, Y1 = y, Y2 = y, Text = value }); activeDrawingTool = ComparisonDrawingTool.None; drawingFirstPoint = null; Invalidate(); return;
             }
             if (!drawingFirstPoint.HasValue) { drawingFirstPoint = (date, y); Invalidate(); return; }
-            var first = drawingFirstPoint.Value; drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = first.Date, Date2 = date, Y1 = first.Y, Y2 = y }); drawingFirstPoint = null; Invalidate();
+            var first = drawingFirstPoint.Value; drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = first.Date, Date2 = date, Y1 = first.Y, Y2 = y }); drawingFirstPoint = null; activeDrawingTool = ComparisonDrawingTool.None; Invalidate();
         }
         private string? PromptComparisonText()
         {
