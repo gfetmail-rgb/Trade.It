@@ -18,6 +18,12 @@ namespace Trade.It
         private Point crosshairPoint = Point.Empty;
         private RectangleF plotBounds;
         private float plotDataWidth;
+        private enum ComparisonDrawingTool { None, TrendLine, VerticalLine, HorizontalLine, TrendLineArrow, QuestionMark, Text }
+        private sealed class ComparisonDrawing { public ComparisonDrawingTool Tool { get; init; } public DateTime Date1 { get; init; } public DateTime Date2 { get; init; } public float Y1 { get; init; } public float Y2 { get; init; } public string? Text { get; init; } }
+        private readonly List<ComparisonDrawing> drawings = new();
+        private readonly Dictionary<ComparisonDrawingTool, RectangleF> drawingToolHitAreas = new();
+        private ComparisonDrawingTool activeDrawingTool;
+        private (DateTime Date, float Y)? drawingFirstPoint;
 
         public ComparisonChartControl()
         {
@@ -83,6 +89,7 @@ namespace Trade.It
 
             TextRenderer.DrawText(g, "مقایسه نسبی نمادها | مبنا: آخرین کندل معتبر تا امروز = ۱۰۰",
                 titleFont, new Point(12, 8), ForeColor, TextFormatFlags.RightToLeft | TextFormatFlags.NoPadding);
+            DrawComparisonDrawingToolbar(g);
 
             legendHitAreas.Clear();
             float legendX = 12, legendY = 34;
@@ -205,6 +212,25 @@ namespace Trade.It
                 }
             }
 
+            using (var dp = new Pen(Color.DarkOrange, 1.8f))
+            using (var df = new Font(Font.FontFamily, 11, FontStyle.Bold))
+            using (var db = new SolidBrush(Color.DarkOrange))
+            {
+                foreach (var d in drawings)
+                {
+                    var x1 = X(d.Date1); var y1 = plot.Top + d.Y1 * plotDataHeight;
+                    var x2 = X(d.Date2); var y2 = plot.Top + d.Y2 * plotDataHeight;
+                    switch (d.Tool)
+                    {
+                        case ComparisonDrawingTool.TrendLine: g.DrawLine(dp, x1, y1, x2, y2); break;
+                        case ComparisonDrawingTool.VerticalLine: g.DrawLine(dp, x1, plot.Top, x1, plot.Bottom); break;
+                        case ComparisonDrawingTool.HorizontalLine: g.DrawLine(dp, plot.Left, y1, plot.Left + plotDataWidth, y1); break;
+                        case ComparisonDrawingTool.TrendLineArrow: dp.EndCap = LineCap.ArrowAnchor; g.DrawLine(dp, x1, y1, x2, y2); dp.EndCap = LineCap.Flat; break;
+                        case ComparisonDrawingTool.QuestionMark: g.DrawString("؟", df, db, x1 - 5, y1 - 13); break;
+                        case ComparisonDrawingTool.Text: if (!string.IsNullOrEmpty(d.Text)) g.DrawString(d.Text, Font, db, x1, y1); break;
+                    }
+                }
+            }
             g.Restore(graphicsState);
 
             if (crosshairPoint != Point.Empty && plot.Contains(crosshairPoint))
@@ -221,11 +247,43 @@ namespace Trade.It
             }
         }
 
+        private void DrawComparisonDrawingToolbar(Graphics g)
+        {
+            drawingToolHitAreas.Clear();
+            var tools = new (ComparisonDrawingTool Tool, string Glyph)[] { (ComparisonDrawingTool.TrendLine, "／"), (ComparisonDrawingTool.VerticalLine, "│"), (ComparisonDrawingTool.HorizontalLine, "―"), (ComparisonDrawingTool.TrendLineArrow, "➚"), (ComparisonDrawingTool.QuestionMark, "؟"), (ComparisonDrawingTool.Text, "T") };
+            using var font = new Font(Font.FontFamily, 10, FontStyle.Bold); using var border = new Pen(Color.Gray);
+            using var active = new SolidBrush(Color.FromArgb(205, 225, 250)); using var normal = new SolidBrush(Color.FromArgb(245, 245, 245)); using var brush = new SolidBrush(ForeColor);
+            for (var i = 0; i < tools.Length; i++) { var r = new RectangleF(Width - 10 - 25 - i * 28, 5, 25, 25); drawingToolHitAreas[tools[i].Tool] = r; g.FillRectangle(activeDrawingTool == tools[i].Tool ? active : normal, r); g.DrawRectangle(border, r.X, r.Y, r.Width, r.Height); var z = g.MeasureString(tools[i].Glyph, font); g.DrawString(tools[i].Glyph, font, brush, r.X + (r.Width-z.Width)/2, r.Y + (r.Height-z.Height)/2); }
+        }
+        private void AddComparisonDrawingPoint(Point p)
+        {
+            var ticks = viewStart.Ticks + (long)(Math.Clamp((p.X - plotBounds.Left) / Math.Max(1f, plotDataWidth), 0f, 1f) * (viewEnd.Ticks - viewStart.Ticks));
+            var date = new DateTime(Math.Clamp(ticks, fullStart.Ticks, fullEnd.Ticks));
+            var topRatio = 1f - (float)(Math.Clamp(TradingChartControl.ChartTopEmptyPercent, 0.0, 50.0) / 100.0);
+            var y = Math.Clamp((p.Y - plotBounds.Top) / Math.Max(1f, plotBounds.Height * topRatio), 0f, 1f);
+            if (activeDrawingTool == ComparisonDrawingTool.VerticalLine || activeDrawingTool == ComparisonDrawingTool.HorizontalLine || activeDrawingTool == ComparisonDrawingTool.QuestionMark || activeDrawingTool == ComparisonDrawingTool.Text)
+            {
+                string? value = null;
+                if (activeDrawingTool == ComparisonDrawingTool.Text) { value = PromptComparisonText(); if (string.IsNullOrWhiteSpace(value)) return; }
+                drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = date, Date2 = date, Y1 = y, Y2 = y, Text = value }); Invalidate(); return;
+            }
+            if (!drawingFirstPoint.HasValue) { drawingFirstPoint = (date, y); Invalidate(); return; }
+            var first = drawingFirstPoint.Value; drawings.Add(new ComparisonDrawing { Tool = activeDrawingTool, Date1 = first.Date, Date2 = date, Y1 = first.Y, Y2 = y }); drawingFirstPoint = null; Invalidate();
+        }
+        private string? PromptComparisonText()
+        {
+            using var dialog = new Form { Text = "افزودن متن به نمودار مقایسه", FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false, Width = 340, Height = 145, RightToLeft = RightToLeft.Yes, RightToLeftLayout = true };
+            var input = new TextBox { Left = 12, Top = 12, Width = 300 }; var ok = new Button { Text = "تأیید", DialogResult = DialogResult.OK, Left = 155, Top = 48, Width = 75 }; var cancel = new Button { Text = "انصراف", DialogResult = DialogResult.Cancel, Left = 237, Top = 48, Width = 75 };
+            dialog.Controls.AddRange(new Control[] { input, ok, cancel }); dialog.AcceptButton = ok; dialog.CancelButton = cancel;
+            return dialog.ShowDialog(FindForm()) == DialogResult.OK ? input.Text.Trim() : null;
+        }
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
             if (e.Button == MouseButtons.Left)
             {
+                var hit = drawingToolHitAreas.FirstOrDefault(x => x.Value.Contains(e.Location));
+                if (hit.Value != RectangleF.Empty) { activeDrawingTool = activeDrawingTool == hit.Key ? ComparisonDrawingTool.None : hit.Key; drawingFirstPoint = null; Invalidate(); return; }
                 var clickedLegend = legendHitAreas.FirstOrDefault(x => x.Value.Contains(e.Location));
                 if (!string.IsNullOrEmpty(clickedLegend.Key))
                 {
@@ -237,6 +295,7 @@ namespace Trade.It
 
                 if (plotBounds.Contains(e.Location))
                 {
+                    if (activeDrawingTool != ComparisonDrawingTool.None && e.X <= plotBounds.Left + plotDataWidth) { AddComparisonDrawingPoint(e.Location); return; }
                     Focus(); panning = true; panStartPoint = e.Location;
                     panStartDate = viewStart; panEndDate = viewEnd; Capture = true;
                 }
