@@ -23,7 +23,6 @@ namespace Trade.It
         private TabPage? comparisonTabPage;
         private ComparisonChartControl? comparisonChart;
         private string? comparisonPortfolioName;
-        private List<string> comparisonSymbols = new();
 
         private bool chartDrawingToolsInitialized;
         private readonly System.Windows.Forms.Timer drawingStateTimer = new();
@@ -816,7 +815,6 @@ namespace Trade.It
                     comparisonChart = null;
                     comparisonTabPage = null;
                     comparisonPortfolioName = null;
-                    comparisonSymbols.Clear();
                     SetToggleButtonState(compareButton, false);
                 }
                 while (chartTabControl.TabPages.Count > 1) chartTabControl.TabPages.RemoveAt(chartTabControl.TabPages.Count - 1);
@@ -1028,8 +1026,7 @@ namespace Trade.It
 
             if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage) &&
                 definition != null &&
-                string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase) &&
-                comparisonSymbols.SequenceEqual(selected, StringComparer.OrdinalIgnoreCase))
+                string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase))
             {
                 CloseSingleChartTab(chartTabControl.TabPages.IndexOf(comparisonTabPage));
                 return;
@@ -1123,7 +1120,6 @@ namespace Trade.It
                 comparisonChart.SetSeries(series);
                 comparisonChart.SetChartType(GetSelectedChartType());
                 comparisonPortfolioName = displayedPortfolioName;
-                comparisonSymbols = selected.ToList();
                 chartTabControl.SelectedTab = comparisonTabPage;
                 SetToggleButtonState(compareButton, true);
 
@@ -1393,7 +1389,6 @@ namespace Trade.It
             comparisonTabPage?.Dispose();
             comparisonTabPage = null;
             comparisonPortfolioName = null;
-            comparisonSymbols.Clear();
             SetToggleButtonState(compareButton, false);
 
             foreach (var chart in chartControls.Values.ToList())
