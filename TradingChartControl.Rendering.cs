@@ -397,7 +397,6 @@ namespace Trade.It
 
             return pricePlot;
         }
-
         private void DrawTimeAxis(
             Graphics g,
             Rectangle plot,
@@ -568,37 +567,43 @@ namespace Trade.It
             var target = DataToScreen(drawing.X2 - firstIndex, targetPrice, plot, visibleCountForDrawing, min, max);
             var stop = DataToScreen(drawing.X3 - firstIndex, stopPrice, plot, visibleCountForDrawing, min, max);
 
-            using var font = new Font(Font.FontFamily, Math.Max(7.5f, Font.Size - 1.5f), FontStyle.Regular);
+            using var font = new Font(Font.FontFamily, Math.Max(8.5f, Font.Size - 1.0f), FontStyle.Bold);
             using var entryBrush = new SolidBrush(Color.FromArgb(75, 45, 85, 145));
             using var targetBrush = new SolidBrush(Color.FromArgb(75, 0, 145, 112));
             using var stopBrush = new SolidBrush(Color.FromArgb(75, 220, 65, 75));
             using var ratioBrush = new SolidBrush(Color.FromArgb(75, 220, 65, 75));
             using var textBrush = new SolidBrush(Color.FromArgb(205, 75, 75, 75));
 
-            // Keep all labels grouped at the right edge of the position tool, not across its center.
-            var labelRight = Math.Max(entry.X, target.X) - 4f;
+            // Place labels immediately to the right of the position tool.
+            var labelLeft = Math.Max(entry.X, target.X) + 4f;
             var isLong = drawing.Tool == ChartDrawingTool.LongPosition;
             DrawPositionLabel(g, targetText, font, textBrush, targetBrush, plot,
-                new PointF(labelRight, target.Y + (isLong ? -19f : 19f)));
+                new PointF(labelLeft, target.Y + (isLong ? -19f : 19f)));
             DrawPositionLabel(g, entryText, font, textBrush, entryBrush, plot,
-                new PointF(labelRight, entry.Y));
+                new PointF(labelLeft, entry.Y));
             DrawPositionLabel(g, ratioText, font, textBrush, ratioBrush, plot,
-                new PointF(labelRight, (entry.Y + stop.Y) / 2f));
+                new PointF(labelLeft, (entry.Y + stop.Y) / 2f));
             DrawPositionLabel(g, stopText, font, textBrush, stopBrush, plot,
-                new PointF(labelRight, stop.Y + (isLong ? 19f : -19f)));
+                new PointF(labelLeft, stop.Y + (isLong ? 19f : -19f)));
         }
 
-        private static void DrawPositionLabel(Graphics g, string text, Font font, Brush textBrush, Brush backgroundBrush, Rectangle plot, PointF center)
+        private static void DrawPositionLabel(Graphics g, string text, Font font, Brush textBrush, Brush backgroundBrush, Rectangle plot, PointF anchor)
         {
             var measured = g.MeasureString(text, font);
             var width = measured.Width + 18f;
             var height = measured.Height + 8f;
-            // center.X is the desired right anchor of the label.
-            var x = Math.Clamp(center.X - width, plot.Left + 2f, Math.Max(plot.Left + 2f, plot.Right - width - 2f));
-            var y = Math.Clamp(center.Y - height / 2f, plot.Top + 2f, Math.Max(plot.Top + 2f, plot.Bottom - height - 2f));
+            // anchor.X is the desired left edge of the label; text is centered in its own box.
+            var x = Math.Clamp(anchor.X, plot.Left + 2f, Math.Max(plot.Left + 2f, plot.Right - width - 2f));
+            var y = Math.Clamp(anchor.Y - height / 2f, plot.Top + 2f, Math.Max(plot.Top + 2f, plot.Bottom - height - 2f));
             var rect = new RectangleF(x, y, width, height);
+            using var format = new StringFormat
+            {
+                Alignment = StringAlignment.Center,
+                LineAlignment = StringAlignment.Center,
+                FormatFlags = StringFormatFlags.NoWrap
+            };
             g.FillRectangle(backgroundBrush, rect);
-            g.DrawString(text, font, textBrush, rect.X + 9f, rect.Y + 4f);
+            g.DrawString(text, font, textBrush, rect, format);
         }
 
         private void DrawPositionPreview(Graphics g, Pen pen)
@@ -797,8 +802,7 @@ namespace Trade.It
                 return new List<PointF> { start, target, stop };
             }
             if (drawing.Tool == ChartDrawingTool.TrendChannel)
-            {
-                var third = DataToScreen(drawing.X3 - firstIndex, drawing.Y3, plot, visibleCountForDrawing, min, max);
+            {                var third = DataToScreen(drawing.X3 - firstIndex, drawing.Y3, plot, visibleCountForDrawing, min, max);
                 return new List<PointF> { start, end, third };
             }
             return new List<PointF> { start, end };
@@ -1197,8 +1201,7 @@ namespace Trade.It
                 drawing.Y1 = drawing.Points[0].Y;
                 drawing.X2 = drawing.Points[^1].X;
                 drawing.Y2 = drawing.Points[^1].Y;
-                drawing.Date1 = drawing.Points[0].Date;
-                drawing.Date2 = drawing.Points[^1].Date;
+                drawing.Date1 = drawing.Points[0].Date;                drawing.Date2 = drawing.Points[^1].Date;
                 return;
             }
             if (drawing.Tool == ChartDrawingTool.Triangle)
@@ -1597,8 +1600,7 @@ namespace Trade.It
                     g.DrawString("30", labelFont, textBrush, rsiPlot.Left + 4f, y30 - labelFont.GetHeight(g));
                 }
 
-                if (indicator.ShowRsi70)
-                {
+                if (indicator.ShowRsi70)                {
                     using var pen70 = new Pen(indicator.Rsi70Color, Math.Max(1f, LineAppearanceSettings.ChartLineWidth));
                     var y70 = (float)RsiValueToScreenY(70, rsiPlot);
                     g.DrawLine(pen70, rsiPlot.Left, y70, rsiPlot.Right, y70);
@@ -1998,245 +2000,3 @@ namespace Trade.It
         }
 
         private void DrawStochasticRsiLine(Graphics g, Rectangle plot, int count, double step, double initialOffset, double[] values, bool show, Color color)
-        {
-            if (!show)
-                return;
-
-            using var pen = new Pen(color, Math.Max(1.2f, LineAppearanceSettings.ChartLineWidth));
-            PointF? previous = null;
-
-            for (var i = 0; i < count; i++)
-            {
-                var ai = firstIndex + i;
-                if (ai < 0 || ai >= values.Length || double.IsNaN(values[ai]))
-                {
-                    previous = null;
-                    continue;
-                }
-
-                var current = new PointF(
-                    (float)(plot.Left + step * (i + 0.5) + initialOffset + horizontalPanOffset),
-                    (float)IndicatorPercentToScreen(values[ai], plot));
-
-                if (previous.HasValue)
-                    g.DrawLine(pen, previous.Value, current);
-                previous = current;
-            }
-        }
-
-        private void DrawIndicatorPanelTitle(Graphics g, Rectangle plot, string title, Font font, Color color)
-        {
-            using var boldFont = new Font(font.FontFamily, font.Size, FontStyle.Bold);
-            using var brush = new SolidBrush(color);
-            var size = g.MeasureString(title, boldFont);
-            var x = plot.Right - size.Width - 4f;
-            var y = plot.Top + 1f;
-            g.DrawString(title, boldFont, brush, x, y);
-        }
-
-        private void DrawIndicatorPanelValue(Graphics g, Rectangle plot, string value, Font font, Color color)
-        {
-            using var valueFont = new Font(font.FontFamily, Math.Max(7f, font.Size), FontStyle.Bold);
-            using var brush = new SolidBrush(color);
-            g.DrawString(value, valueFont, brush, plot.Left + 5f, plot.Top + 1f);
-        }
-
-        private void RenderObvPanel(Graphics g, Rectangle plot, List<TradingChartPoint> visible, double step, double initialOffset)
-        {
-            if (visible.Count == 0 || plot.Width <= 0 || plot.Height <= 0 || !HasObvIndicator) return;
-            // اگر دادهٔ حجم در کل سری وجود نداشته باشد، OBV قابل محاسبه نیست و پنل باید بدون خطا خالی بماند.
-            if (!points.Any(x => x.Volume > 0))
-                return;
-
-            EnsureObvCache();
-            using var axisPen = new Pen(Color.FromArgb(150,150,150),1f);
-            using var textBrush = new SolidBrush(Color.FromArgb(85,85,85));
-            using var titleFont = new Font(Font.FontFamily, Math.Max(7f, Font.Size - 2f), FontStyle.Bold);
-            g.DrawLine(axisPen, plot.Left, plot.Bottom, plot.Right, plot.Bottom);
-            g.DrawLine(axisPen, plot.Left, plot.Top, plot.Left, plot.Bottom);
-            var start = Math.Max(0, firstIndex);
-            var end = Math.Min(obvCache!.Length, firstIndex + visible.Count);
-            var min = double.MaxValue; var max = double.MinValue;
-            for (var i=start;i<end;i++) if(double.IsFinite(obvCache[i])) { min=Math.Min(min,obvCache[i]); max=Math.Max(max,obvCache[i]); }
-            if (min == double.MaxValue) return;
-            var range=Math.Max(1e-12,max-min); var pad=range*0.08; min-=pad; max+=pad;
-            double Y(double v)=>plot.Bottom-((v-min)/(max-min))*plot.Height;
-            foreach(var indicator in indicators.Where(x=>x.Type==ChartIndicatorType.OnBalanceVolume))
-            {
-                if(indicator.ShowObvZero && min<=0 && max>=0){using var zp=new Pen(indicator.ObvZeroColor,1f);var zy=(float)Y(0);g.DrawLine(zp,plot.Left,zy,plot.Right,zy);}
-                if(!indicator.ShowObvLine) continue;
-                using var pen=new Pen(indicator.ObvLineColor,Math.Max(1.2f,LineAppearanceSettings.ChartLineWidth));
-                PointF? prev=null;
-                for(var i=0;i<visible.Count;i++){var ai=firstIndex+i;if(ai<0||ai>=obvCache.Length||!double.IsFinite(obvCache[ai])){prev=null;continue;}var pt=new PointF((float)(plot.Left+step*(i+.5)+initialOffset+horizontalPanOffset),(float)Y(obvCache[ai]));if(prev.HasValue)g.DrawLine(pen,prev.Value,pt);prev=pt;}
-                DrawIndicatorPanelTitle(g, plot, "OBV", titleFont, indicator.ObvLineColor);
-            }
-        }
-
-        private void RenderVolumePanel(
-            Graphics g,
-            Rectangle volumePlot,
-            List<TradingChartPoint> visible,
-            double step,
-            double initialOffset)
-        {
-            if (visible.Count == 0 || volumePlot.Width <= 0 || volumePlot.Height <= 0)
-                return;
-
-            // نبودن ستون حجم یا صفر بودن کل مقادیر حجم نباید خطا ایجاد کند؛ در این حالت پنل حجم خالی می‌ماند.
-            if (!visible.Any(x => x.Volume > 0))
-                return;
-
-            using var separatorPen = new Pen(Color.FromArgb(170, 170, 170), 1f);
-            using var axisPen = new Pen(Color.FromArgb(150, 150, 150), 1f);
-            using var risingBrush = new SolidBrush(ChartAppearanceSettings.RisingCandleColor);
-            using var fallingBrush = new SolidBrush(ChartAppearanceSettings.FallingCandleColor);
-            using var risingPen = new Pen(ChartAppearanceSettings.RisingCandleColor, LineAppearanceSettings.ChartLineWidth);
-            using var fallingPen = new Pen(ChartAppearanceSettings.FallingCandleColor, LineAppearanceSettings.ChartLineWidth);
-            using var textBrush = new SolidBrush(Color.FromArgb(85, 85, 85));            using var labelFont = new Font(Font.FontFamily, Math.Max(7f, Font.Size - 2f), FontStyle.Regular);
-
-            g.DrawLine(separatorPen, volumePlot.Left, volumePlot.Top, volumePlot.Right, volumePlot.Top);
-            g.DrawLine(axisPen, volumePlot.Left, volumePlot.Bottom, volumePlot.Right, volumePlot.Bottom);
-            g.DrawLine(axisPen, volumePlot.Left, volumePlot.Top, volumePlot.Left, volumePlot.Bottom);
-
-            var minVolume = visible.Min(x => Math.Max(0.0, x.Volume));
-            var maxVolume = visible.Max(x => Math.Max(0.0, x.Volume));
-            var topPadding = Math.Max(2f, volumePlot.Height * 0.05f);
-            var usableHeight = Math.Max(1f, volumePlot.Height - topPadding);
-            var range = maxVolume - minVolume;
-
-            float VolumeToScreen(double volume)
-            {
-                if (range <= 1e-12)
-                    return volumePlot.Bottom - usableHeight * 0.5f;
-
-                var ratio = (Math.Max(minVolume, Math.Min(maxVolume, volume)) - minVolume) / range;
-                return (float)(volumePlot.Bottom - ratio * usableHeight);
-            }
-
-            var candleWidth = Math.Max(2f, (float)(step * 0.65));
-            for (var i = 0; i < visible.Count; i++)
-            {
-                var item = visible[i];
-                var x = (float)(volumePlot.Left + step * (i + 0.5) + initialOffset + horizontalPanOffset);
-                var y = VolumeToScreen(item.Volume);
-                var rising = item.Close >= item.Open;
-                var brush = rising ? risingBrush : fallingBrush;
-                var pen = rising ? risingPen : fallingPen;
-
-                var top = Math.Min(y, volumePlot.Bottom);
-                var height = Math.Max(1f, volumePlot.Bottom - top);
-                var rect = RectangleF.FromLTRB(
-                    x - candleWidth / 2f,
-                    top,
-                    x + candleWidth / 2f,
-                    volumePlot.Bottom);
-
-                g.FillRectangle(brush, rect);
-                g.DrawRectangle(pen, rect.X, rect.Y, rect.Width, Math.Max(1f, height));
-            }
-
-            var minText = minVolume.ToString("N0");
-            g.DrawString(minText, labelFont, textBrush, volumePlot.Left + 4f, volumePlot.Bottom - labelFont.GetHeight(g) - 1f);
-
-        }
-
-        private void GetVerticalRange(List<TradingChartPoint> visible, out double min, out double max)
-        {
-            min = visible.Min(x => x.Low);
-            max = visible.Max(x => x.High);
-            var range = Math.Max(max - min, Math.Max(Math.Abs(max), 1.0) * 0.01);
-            var center = (min + max) / 2.0 + verticalPanOffset;
-            var adjustedRange = range / verticalZoom;
-            min = center - adjustedRange / 2.0;
-            max = center + adjustedRange / 2.0;
-        }
-
-        private float PriceToScreen(double price, Rectangle plot, double min, double max)
-        {
-            if (Math.Abs(max - min) < 1e-12) return plot.Top + plot.Height / 2f;
-            return (float)(plot.Bottom - (price - min) / (max - min) * plot.Height);
-        }
-
-        private PointF DataToScreen(double x, double y, Rectangle plot, int visibleCountForDrawing, double min, double max)
-        {
-            var step = plot.Width / (double)Math.Max(1, visibleCountForDrawing);
-            var initialOffset = -plot.Width * 0.25;
-            var screenX = plot.Left + step * (x + 0.5) + initialOffset + horizontalPanOffset;
-            return new PointF((float)screenX, PriceToScreen(y, plot, min, max));
-        }
-
-        private double DateToDataX(DateTime? date, double fallbackAbsoluteIndex)
-        {
-            if (!date.HasValue || points.Count == 0)
-                return fallbackAbsoluteIndex;
-
-            var target = date.Value;
-            if (target <= points[0].Date)
-                return 0;
-
-            if (target >= points[^1].Date)
-            {
-                // سازگاری با تحلیل‌های قدیمی: تاریخ آخرین کندل گاهی برای نقطه‌ای
-                // در فضای خالی سمت راست ذخیره شده، اما X اصلی هنوز در فایل وجود دارد.
-                if (target == points[^1].Date && fallbackAbsoluteIndex > points.Count - 1)
-                    return fallbackAbsoluteIndex;
-                return points.Count - 1;
-            }
-
-            var lo = 0;
-            var hi = points.Count - 1;
-            while (lo + 1 < hi)
-            {
-                var mid = lo + (hi - lo) / 2;
-                if (points[mid].Date <= target)
-                    lo = mid;
-                else
-                    hi = mid;
-            }
-
-            var leftDate = points[lo].Date;
-            var rightDate = points[hi].Date;
-            var span = (rightDate - leftDate).TotalSeconds;
-            if (span <= 0)
-                return lo;
-
-            var fraction = (target - leftDate).TotalSeconds / span;
-            return lo + Math.Clamp(fraction, 0.0, 1.0);
-        }
-
-        private PointF DateToScreen(
-            DateTime? date,
-            double fallbackAbsoluteIndex,
-            double y,
-            Rectangle plot,
-            int visibleCountForDrawing,
-            double min,
-            double max)
-        {
-            var absoluteX = DateToDataX(date, fallbackAbsoluteIndex);
-            return DataToScreen(
-                absoluteX - firstIndex,
-                y,
-                plot,
-                visibleCountForDrawing,
-                min,
-                max);
-        }
-
-        private double ScreenToDataX(float screenX, Rectangle plot, int visibleCountForDrawing)
-        {
-            var step = plot.Width / (double)Math.Max(1, visibleCountForDrawing);
-            var initialOffset = -plot.Width * 0.25;
-            return (screenX - plot.Left - initialOffset - horizontalPanOffset) / step - 0.5;
-        }
-
-        private double ScreenToPrice(float screenY, Rectangle plot, double min, double max)
-        {
-            if (plot.Height <= 0) return min;
-            var ratio = (plot.Bottom - screenY) / (double)plot.Height;
-            return min + ratio * (max - min);
-        }
-
-        private bool IsInsidePlot(PointF point) => GetPlotRectangle().Contains(Point.Round(point));
-    }
-}
