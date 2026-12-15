@@ -39,6 +39,7 @@ namespace Trade.It
                 : visible.Take(displayedCount).ToList();
             GetVerticalRange(scaledVisible, out var min, out var max);
 
+            using var gridPen = new Pen(LineAppearanceSettings.GridColor, LineAppearanceSettings.GridLineWidth) { DashStyle = LineAppearanceSettings.GridLineStyle };
             using var axisPen = new Pen(Color.FromArgb(150, 150, 150), 1);
             using var textBrush = new SolidBrush(Color.FromArgb(70, 70, 70));
             using var risingBrush = new SolidBrush(ChartAppearanceSettings.RisingCandleColor);
@@ -49,6 +50,20 @@ namespace Trade.It
             using var axisTextFont = new Font(Font.FontFamily, Math.Max(7.0f, Font.Size - 2.0f), Font.Style);
             using var priceAxisTextFont = new Font(Font.FontFamily, Math.Max(6.0f, Font.Size - 3.0f), Font.Style);
             using var headerFont = new Font(Font.FontFamily, Math.Max(8.0f, Font.Size), FontStyle.Bold);
+
+            if (showGrid)
+            {
+                for (var i = 1; i <= 5; i++)
+                {
+                    var y = plot.Top + plot.Height * i / 6f;
+                    e.Graphics.DrawLine(gridPen, plot.Left, y, plot.Right, y);
+                }
+                for (var i = 1; i <= 8; i++)
+                {
+                    var x = plot.Left + plot.Width * i / 9f;
+                    e.Graphics.DrawLine(gridPen, x, plot.Top, x, plot.Bottom);
+                }
+            }
 
             e.Graphics.DrawLine(axisPen, plot.Left, plot.Bottom, plot.Right, plot.Bottom);
             e.Graphics.DrawLine(axisPen, plot.Left, plot.Top, plot.Left, plot.Bottom);
