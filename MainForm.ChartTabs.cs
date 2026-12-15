@@ -129,7 +129,6 @@ namespace Trade.It
                 comparisonChart = null;
                 comparisonTabPage = null;
                 comparisonPortfolioName = null;
-                comparisonSymbols.Clear();
                 SetToggleButtonState(compareButton, false);
             }
 
