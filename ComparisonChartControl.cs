@@ -1,0 +1,244 @@
+using System.Drawing;
+using System.Drawing.Drawing2D;
+
+namespace Trade.It
+{
+    internal sealed record ComparisonChartSeries(string Symbol, IReadOnlyList<TradingChartPoint> Points, Color Color);
+
+    internal sealed class ComparisonChartControl : Control
+    {
+        private readonly List<ComparisonChartSeries> series = new();
+        private TradingChartType chartType = TradingChartType.Candlestick;
+        private DateTime fullStart, fullEnd, viewStart, viewEnd;
+        private bool panning;
+        private Point panStartPoint;
+        private DateTime panStartDate, panEndDate;
+        private Point crosshairPoint = Point.Empty;
+        private RectangleF plotBounds;
+
+        public ComparisonChartControl()
+        {
+            DoubleBuffered = true;
+            ResizeRedraw = true;
+            BackColor = Color.White;
+            MinimumSize = new Size(250, 180);
+            SetStyle(ControlStyles.Selectable, true);
+            TabStop = true;
+        }
+
+        public void SetSeries(IEnumerable<ComparisonChartSeries> values)
+        {
+            series.Clear();
+            series.AddRange(values.Where(x => x.Points.Count > 0)
+                .Select(x => new ComparisonChartSeries(x.Symbol, x.Points.OrderBy(p => p.Date).ToList(), x.Color)));
+            if (series.Count == 0)
+                fullStart = fullEnd = viewStart = viewEnd = DateTime.Today;
+            else
+            {
+                fullStart = series.Min(x => x.Points[0].Date);
+                fullEnd = series.Max(x => x.Points[^1].Date);
+                if (fullEnd <= fullStart) { fullStart = fullStart.AddHours(-12); fullEnd = fullEnd.AddHours(12); }
+                viewStart = fullStart;
+                viewEnd = fullEnd;
+            }
+            crosshairPoint = Point.Empty;
+            Invalidate();
+        }
+
+        public void SetChartType(TradingChartType value) { chartType = value; Invalidate(); }
+        public void ResetView() { viewStart = fullStart; viewEnd = fullEnd; Invalidate(); }
+
+        public void Zoom(double factor)
+        {
+            if (factor <= 0 || viewEnd <= viewStart) return;
+            var center = viewStart.Ticks + (viewEnd.Ticks - viewStart.Ticks) / 2;
+            var minSpan = Math.Max(1L, Math.Min(TimeSpan.TicksPerMinute, fullEnd.Ticks - fullStart.Ticks));
+            var maxSpan = Math.Max(minSpan, fullEnd.Ticks - fullStart.Ticks);
+            var span = Math.Clamp((long)((viewEnd.Ticks - viewStart.Ticks) * factor), minSpan, maxSpan);
+            var start = Math.Max(fullStart.Ticks, center - span / 2);
+            var end = Math.Min(fullEnd.Ticks, start + span);
+            start = Math.Max(fullStart.Ticks, end - span);
+            viewStart = new DateTime(start);
+            viewEnd = new DateTime(Math.Max(start + 1, end));
+            Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            var g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.Clear(BackColor);
+            using var titleFont = new Font(Font.FontFamily, 10, FontStyle.Bold);
+            using var axisFont = new Font(Font.FontFamily, 8);
+            using var gridPen = new Pen(Color.FromArgb(230, 230, 230));
+            using var axisPen = new Pen(Color.FromArgb(175, 175, 175));
+            using var muted = new SolidBrush(Color.DimGray);
+
+            TextRenderer.DrawText(g, "مقایسه نسبی نمادها | مبنا: آخرین کندل معتبر تا امروز = ۱۰۰",
+                titleFont, new Point(12, 8), ForeColor, TextFormatFlags.RightToLeft | TextFormatFlags.NoPadding);
+
+            float legendX = 12, legendY = 34;
+            foreach (var item in series)
+            {
+                using var b = new SolidBrush(item.Color);
+                g.FillRectangle(b, legendX, legendY + 4, 10, 10);
+                g.DrawString(item.Symbol, axisFont, ForeColor, legendX + 15, legendY);
+                legendX += 25 + g.MeasureString(item.Symbol, axisFont).Width;
+                if (legendX > Width - 100) { legendX = 12; legendY += 18; }
+            }
+
+            var top = Math.Max(60, legendY + 22);
+            var plot = new RectangleF(72, top, Math.Max(20, Width - 112), Math.Max(20, Height - top - 48));
+            plotBounds = plot;
+            if (series.Count == 0) return;
+
+            var visible = series.Select(x => new
+            {
+                Series = x,
+                Points = x.Points.Where(p => p.Date >= viewStart && p.Date <= viewEnd).ToList()
+            }).Where(x => x.Points.Count > 0).ToList();
+            if (visible.Count == 0)
+            {
+                TextRenderer.DrawText(g, "در بازه فعلی داده‌ای وجود ندارد؛ نمای نمودار را بازنشانی کنید.",
+                    Font, ClientRectangle, ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                return;
+            }
+
+            var low = visible.SelectMany(x => x.Points).Min(p => p.Low);
+            var high = visible.SelectMany(x => x.Points).Max(p => p.High);
+            if (!double.IsFinite(low) || !double.IsFinite(high)) return;
+            if (high <= low) { high += 1; low -= 1; }
+            var pad = (high - low) * .06;
+            low -= pad; high += pad;
+            float X(DateTime d) => plot.Left + (float)((d.Ticks - viewStart.Ticks) / (double)Math.Max(1, viewEnd.Ticks - viewStart.Ticks) * plot.Width);
+            float Y(double v) => plot.Bottom - (float)((v - low) / (high - low) * plot.Height);
+
+            for (var i = 0; i <= 5; i++)
+            {
+                var y = plot.Top + plot.Height * i / 5f;
+                g.DrawLine(gridPen, plot.Left, y, plot.Right, y);
+                g.DrawString((high - (high - low) * i / 5).ToString("0.##"), axisFont, muted, 8, y - 8);
+                var x = plot.Left + plot.Width * i / 5f;
+                g.DrawLine(gridPen, x, plot.Top, x, plot.Bottom);
+                var ticks = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * (i / 5d));
+                var date = new DateTime(Math.Clamp(ticks, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks));
+                var label = date.TimeOfDay == TimeSpan.Zero ? date.ToString("yyyy-MM-dd") : date.ToString("MM-dd HH:mm");
+                var w = g.MeasureString(label, axisFont).Width;
+                g.DrawString(label, axisFont, muted, x - w / 2, plot.Bottom + 7);
+            }
+            g.DrawRectangle(axisPen, plot.X, plot.Y, plot.Width, plot.Height);
+
+            var distinctDates = Math.Max(1, visible.SelectMany(x => x.Points).Select(p => p.Date).Distinct().Count());
+            var candleWidth = Math.Max(1f, Math.Min(8f, plot.Width / Math.Max(30f, distinctDates) * .72f / Math.Max(1, series.Count)));
+            foreach (var entry in visible)
+            {
+                using var pen = new Pen(entry.Series.Color, 1.25f);
+                using var fill = new SolidBrush(Color.FromArgb(115, entry.Series.Color));
+                if (chartType == TradingChartType.Line)
+                {
+                    PointF? previous = null;
+                    foreach (var p in entry.Points)
+                    {
+                        var current = new PointF(X(p.Date), Y(p.Close));
+                        if (previous.HasValue) g.DrawLine(pen, previous.Value, current);
+                        previous = current;
+                    }
+                }
+                else
+                {
+                    var index = series.IndexOf(entry.Series);
+                    var offset = (index - (series.Count - 1) / 2f) * candleWidth;
+                    foreach (var p in entry.Points)
+                    {
+                        var x = X(p.Date) + offset;
+                        var hi = Y(p.High); var lo = Y(p.Low);
+                        var op = Y(p.Open); var cl = Y(p.Close);
+                        g.DrawLine(pen, x, hi, x, lo);
+                        if (chartType == TradingChartType.Bar)
+                        {
+                            g.DrawLine(pen, x - 4, op, x, op);
+                            g.DrawLine(pen, x, cl, x + 4, cl);
+                        }
+                        else
+                        {
+                            var body = new RectangleF(x - candleWidth / 2, Math.Min(op, cl), candleWidth, Math.Max(1, Math.Abs(cl - op)));
+                            g.FillRectangle(fill, body);
+                            g.DrawRectangle(pen, body.X, body.Y, body.Width, body.Height);
+                        }
+                    }
+                }
+            }
+
+            if (crosshairPoint != Point.Empty && plot.Contains(crosshairPoint))
+            {
+                using var crossPen = new Pen(Color.FromArgb(130, 80, 80, 80)) { DashStyle = DashStyle.Dash };
+                g.DrawLine(crossPen, crosshairPoint.X, plot.Top, crosshairPoint.X, plot.Bottom);
+                var t = viewStart.Ticks + (long)((crosshairPoint.X - plot.Left) / plot.Width * (viewEnd.Ticks - viewStart.Ticks));
+                var label = new DateTime(Math.Clamp(t, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks)).ToString("yyyy-MM-dd HH:mm");
+                var size = g.MeasureString(label, axisFont);
+                var x = Math.Clamp(crosshairPoint.X - size.Width / 2, plot.Left, plot.Right - size.Width);
+                g.FillRectangle(Brushes.WhiteSmoke, x, plot.Bottom + 24, size.Width + 4, size.Height + 2);
+                g.DrawString(label, axisFont, ForeColor, x + 2, plot.Bottom + 24);
+            }
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (e.Button == MouseButtons.Left && plotBounds.Contains(e.Location))
+            {
+                Focus(); panning = true; panStartPoint = e.Location;
+                panStartDate = viewStart; panEndDate = viewEnd; Capture = true;
+            }
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (panning)
+            {
+                var span = panEndDate.Ticks - panStartDate.Ticks;
+                var delta = (long)(panStartPoint.X - e.X) * span / Math.Max(1, (long)plotBounds.Width);
+                var start = panStartDate.Ticks + delta;
+                var end = panEndDate.Ticks + delta;
+                if (start < fullStart.Ticks) { end += fullStart.Ticks - start; start = fullStart.Ticks; }
+                if (end > fullEnd.Ticks) { start -= end - fullEnd.Ticks; end = fullEnd.Ticks; }
+                start = Math.Max(fullStart.Ticks, start);
+                viewStart = new DateTime(start);
+                viewEnd = new DateTime(Math.Max(start + 1, end));
+            }
+            else crosshairPoint = plotBounds.Contains(e.Location) ? e.Location : Point.Empty;
+            Invalidate();
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            if (e.Button == MouseButtons.Left) { panning = false; Capture = false; }
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            if (!panning) { crosshairPoint = Point.Empty; Invalidate(); }
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+            if (viewEnd <= viewStart) return;
+            var ratio = plotBounds.Width <= 0 ? .5 : Math.Clamp((e.X - plotBounds.Left) / plotBounds.Width, 0d, 1d);
+            var anchor = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * ratio);
+            var span = Math.Max(1L, (long)((viewEnd.Ticks - viewStart.Ticks) * (e.Delta > 0 ? .8 : 1.25)));
+            span = Math.Min(span, Math.Max(1L, fullEnd.Ticks - fullStart.Ticks));
+            var start = anchor - (long)(span * ratio);
+            var end = start + span;
+            if (start < fullStart.Ticks) { end += fullStart.Ticks - start; start = fullStart.Ticks; }
+            if (end > fullEnd.Ticks) { start -= end - fullEnd.Ticks; end = fullEnd.Ticks; }
+            viewStart = new DateTime(Math.Max(fullStart.Ticks, start));
+            viewEnd = new DateTime(Math.Max(viewStart.Ticks + 1, end));
+            Invalidate();
+        }
+    }
+}
