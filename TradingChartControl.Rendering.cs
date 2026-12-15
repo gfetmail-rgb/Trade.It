@@ -519,8 +519,8 @@ namespace Trade.It
             var left = Math.Min(entry.X, target.X);
             var right = Math.Max(entry.X, target.X);
             if (right <= left) return;
-            using var targetBrush = new SolidBrush(drawing.FillColor ?? Color.FromArgb(52, 35, 165, 95));
-            using var stopBrush = new SolidBrush(Color.FromArgb(52, 205, 65, 65));
+            using var targetBrush = new SolidBrush(Color.FromArgb(18, drawing.FillColor ?? Color.FromArgb(52, 35, 165, 95)));
+            using var stopBrush = new SolidBrush(Color.FromArgb(18, 205, 65, 65));
             var targetRect = RectangleF.FromLTRB(left, Math.Min(entry.Y, target.Y), right, Math.Max(entry.Y, target.Y));
             var stopRect = RectangleF.FromLTRB(left, Math.Min(entry.Y, stop.Y), right, Math.Max(entry.Y, stop.Y));
             if (targetRect.Height > 0) g.FillRectangle(targetBrush, targetRect);
@@ -607,8 +607,8 @@ namespace Trade.It
             var left = Math.Min(entry.X, target.X);
             var right = Math.Max(entry.X, target.X);
             if (right <= left) return;
-            using var targetBrush = new SolidBrush(Color.FromArgb(52, 35, 165, 95));
-            using var stopBrush = new SolidBrush(Color.FromArgb(52, 205, 65, 65));
+            using var targetBrush = new SolidBrush(Color.FromArgb(18, 35, 165, 95));
+            using var stopBrush = new SolidBrush(Color.FromArgb(18, 205, 65, 65));
             var targetRect = RectangleF.FromLTRB(left, Math.Min(entry.Y, target.Y), right, Math.Max(entry.Y, target.Y));
             var stopRect = RectangleF.FromLTRB(left, Math.Min(entry.Y, stop.Y), right, Math.Max(entry.Y, stop.Y));
             if (targetRect.Height > 0) g.FillRectangle(targetBrush, targetRect);
