@@ -127,6 +127,7 @@ namespace Trade.It
         private System.Windows.Forms.Button symbolSearchClearButton;
         private System.Windows.Forms.Label portfolioLabel;
         private System.Windows.Forms.DataGridView stocksDataGridView;
+        private System.Windows.Forms.Button compareButton;
         private System.Windows.Forms.Button navigationButton;
         private System.Windows.Forms.Button newPortfolioButton;
         private System.Windows.Forms.Button refreshButton;
@@ -370,6 +371,7 @@ namespace Trade.It
             newPortfolioButton = new Button();
             navigationSpeedTextBox = new TextBox();
             stocksDataGridView = new DataGridView();
+            compareButton = new Button();
             rowColumn = new DataGridViewTextBoxColumn();
             symbolColumn = new DataGridViewTextBoxColumn();
             lastTradeColumn = new DataGridViewTextBoxColumn();
@@ -1244,6 +1246,7 @@ namespace Trade.It
             stocksTabPage.Controls.Add(stocksGridCountLabel);
             stocksTabPage.Controls.Add(groupBox2);
             stocksTabPage.Controls.Add(stocksDataGridView);
+            stocksTabPage.Controls.Add(compareButton);
             stocksTabPage.Controls.Add(symbolSearchTextBox);
             stocksTabPage.Controls.Add(symbolSearchClearButton);
             stocksTabPage.Controls.Add(portfolioComboBox);
@@ -1404,15 +1407,23 @@ namespace Trade.It
             stocksDataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             stocksDataGridView.ColumnHeadersHeight = 34;
             stocksDataGridView.Columns.AddRange(new DataGridViewColumn[] { rowColumn, symbolColumn, lastTradeColumn, selectColumn, volumeColumn });
-            stocksDataGridView.Location = new Point(11, 84);
+            stocksDataGridView.Location = new Point(11, 122);
             stocksDataGridView.Name = "stocksDataGridView";
             stocksDataGridView.RowHeadersVisible = false;
             stocksDataGridView.RowHeadersWidth = 62;
-            stocksDataGridView.Size = new Size(368, 580);
+            stocksDataGridView.Size = new Size(368, 542);
             stocksDataGridView.TabIndex = 0;
             // 
             // rowColumn
             // 
+            compareButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            compareButton.Location = new Point(11, 84);
+            compareButton.Name = "compareButton";
+            compareButton.Size = new Size(368, 32);
+            compareButton.TabIndex = 7;
+            compareButton.Text = "مقایسه نمادهای انتخاب‌شده";
+            compareButton.UseVisualStyleBackColor = true;
+            // rowColumn
             rowColumn.Frozen = true;
             rowColumn.HeaderText = "ردیف";
             rowColumn.MinimumWidth = 8;
