@@ -212,9 +212,9 @@ namespace Trade.It
                 }
             }
 
-            using (var dp = new Pen(Color.DarkOrange, 1.8f))
+            using (var dp = new Pen(Color.CornflowerBlue, 1.0f))
             using (var df = new Font(Font.FontFamily, 11, FontStyle.Bold))
-            using (var db = new SolidBrush(Color.DarkOrange))
+            using (var db = new SolidBrush(Color.CornflowerBlue))
             {
                 foreach (var d in drawings)
                 {
