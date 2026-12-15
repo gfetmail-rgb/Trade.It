@@ -75,6 +75,7 @@ namespace Trade.It
             using var gridPen = new Pen(Color.FromArgb(230, 230, 230));
             using var axisPen = new Pen(Color.FromArgb(175, 175, 175));
             using var muted = new SolidBrush(Color.DimGray);
+            using var textBrush = new SolidBrush(ForeColor);
 
             TextRenderer.DrawText(g, "مقایسه نسبی نمادها | مبنا: آخرین کندل معتبر تا امروز = ۱۰۰",
                 titleFont, new Point(12, 8), ForeColor, TextFormatFlags.RightToLeft | TextFormatFlags.NoPadding);
@@ -84,7 +85,7 @@ namespace Trade.It
             {
                 using var b = new SolidBrush(item.Color);
                 g.FillRectangle(b, legendX, legendY + 4, 10, 10);
-                g.DrawString(item.Symbol, axisFont, ForeColor, legendX + 15, legendY);
+                g.DrawString(item.Symbol, axisFont, textBrush, legendX + 15, legendY);
                 legendX += 25 + g.MeasureString(item.Symbol, axisFont).Width;
                 if (legendX > Width - 100) { legendX = 12; legendY += 18; }
             }
@@ -180,7 +181,7 @@ namespace Trade.It
                 var size = g.MeasureString(label, axisFont);
                 var x = Math.Clamp(crosshairPoint.X - size.Width / 2, plot.Left, plot.Right - size.Width);
                 g.FillRectangle(Brushes.WhiteSmoke, x, plot.Bottom + 24, size.Width + 4, size.Height + 2);
-                g.DrawString(label, axisFont, ForeColor, x + 2, plot.Bottom + 24);
+                g.DrawString(label, axisFont, textBrush, x + 2, plot.Bottom + 24);
             }
         }
 
