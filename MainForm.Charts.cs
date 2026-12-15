@@ -1011,26 +1011,16 @@ namespace Trade.It
 
         private static Color GetComparisonSeriesColor(int index)
         {
-            // Golden-angle hue spacing keeps adjacent series visually distinct without a fixed series limit.
-            var hue = (index * 137.50776405003785) % 360.0;
-            var saturation = 0.68;
-            var value = 0.88;
-            var chroma = value * saturation;
-            var x = chroma * (1 - Math.Abs((hue / 60.0) % 2 - 1));
-            var m = value - chroma;
-            var (r, g, b) = hue switch
+            // رنگ نمادها به ترتیب اولویت؛ برای نمادهای بیشتر از پنج مورد، چرخه تکرار می‌شود.
+            Color[] palette =
             {
-                < 60 => (chroma, x, 0d),
-                < 120 => (x, chroma, 0d),
-                < 180 => (0d, chroma, x),
-                < 240 => (0d, x, chroma),
-                < 300 => (x, 0d, chroma),
-                _ => (chroma, 0d, x)
+                Color.RoyalBlue,
+                Color.Black,
+                Color.ForestGreen,
+                Color.Red,
+                Color.SaddleBrown
             };
-            return Color.FromArgb(
-                (int)Math.Round((r + m) * 255),
-                (int)Math.Round((g + m) * 255),
-                (int)Math.Round((b + m) * 255));
+            return palette[Math.Abs(index % palette.Length)];
         }
 
         private void CompareButton_Click(object? sender, EventArgs e)
