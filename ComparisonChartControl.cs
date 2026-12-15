@@ -45,6 +45,7 @@ namespace Trade.It
             Invalidate();
         }
 
+        public TradingChartType ChartType => chartType;
         public void SetChartType(TradingChartType value) { chartType = value; Invalidate(); }
         public void ResetView() { viewStart = fullStart; viewEnd = fullEnd; Invalidate(); }
 
