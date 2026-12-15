@@ -1246,7 +1246,6 @@ namespace Trade.It
             stocksTabPage.Controls.Add(stocksGridCountLabel);
             stocksTabPage.Controls.Add(groupBox2);
             stocksTabPage.Controls.Add(stocksDataGridView);
-            stocksTabPage.Controls.Add(compareButton);
             stocksTabPage.Controls.Add(symbolSearchTextBox);
             stocksTabPage.Controls.Add(symbolSearchClearButton);
             stocksTabPage.Controls.Add(portfolioComboBox);
@@ -1278,6 +1277,7 @@ namespace Trade.It
             groupBox2.Controls.Add(codalButton);
             groupBox2.Controls.Add(symbolsPrintButton);
             groupBox2.Controls.Add(navigationButton);
+            groupBox2.Controls.Add(compareButton);
             groupBox2.Controls.Add(selectAllCheckBox);
             groupBox2.Controls.Add(selectNoneCheckBox);
             groupBox2.Controls.Add(speedLabel);
@@ -1325,9 +1325,9 @@ namespace Trade.It
             // navigationButton
             // 
             navigationButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            navigationButton.Location = new Point(243, 21);
+            navigationButton.Location = new Point(285, 21);
             navigationButton.Name = "navigationButton";
-            navigationButton.Size = new Size(87, 34);
+            navigationButton.Size = new Size(70, 34);
             navigationButton.TabIndex = 0;
             navigationButton.Text = "پیمایش";
             // 
@@ -1416,12 +1416,12 @@ namespace Trade.It
             // 
             // compareButton
             // 
-            compareButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            compareButton.Location = new Point(11, 84);
+            compareButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            compareButton.Location = new Point(207, 21);
             compareButton.Name = "compareButton";
-            compareButton.Size = new Size(368, 32);
+            compareButton.Size = new Size(71, 34);
             compareButton.TabIndex = 7;
-            compareButton.Text = "مقایسه نمادهای انتخاب‌شده";
+            compareButton.Text = "مقایسه";
             compareButton.UseVisualStyleBackColor = true;
             // rowColumn
             rowColumn.Frozen = true;
