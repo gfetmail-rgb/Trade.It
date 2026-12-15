@@ -225,7 +225,34 @@ namespace Trade.It
                         case ComparisonDrawingTool.TrendLine: g.DrawLine(dp, x1, y1, x2, y2); break;
                         case ComparisonDrawingTool.VerticalLine: g.DrawLine(dp, x1, plot.Top, x1, plot.Bottom); break;
                         case ComparisonDrawingTool.HorizontalLine: g.DrawLine(dp, plot.Left, y1, plot.Left + plotDataWidth, y1); break;
-                        case ComparisonDrawingTool.TrendLineArrow: using (var arrowCap = new AdjustableArrowCap(5f, 6f, true)) { dp.CustomEndCap = arrowCap; g.DrawLine(dp, x1, y1, x2, y2); dp.CustomEndCap = null; } break;
+                        case ComparisonDrawingTool.TrendLineArrow:
+                        {
+                            var dx = x2 - x1;
+                            var dy = y2 - y1;
+                            var length = MathF.Sqrt(dx * dx + dy * dy);
+                            if (length < 1f)
+                            {
+                                g.FillEllipse(db, x2 - 2f, y2 - 2f, 4f, 4f);
+                                break;
+                            }
+
+                            var ux = dx / length;
+                            var uy = dy / length;
+                            const float arrowLength = 11f;
+                            const float arrowHalfWidth = 5f;
+                            var baseX = x2 - ux * arrowLength;
+                            var baseY = y2 - uy * arrowLength;
+                            var perpX = -uy * arrowHalfWidth;
+                            var perpY = ux * arrowHalfWidth;
+                            var left = new PointF(baseX + perpX, baseY + perpY);
+                            var right = new PointF(baseX - perpX, baseY - perpY);
+
+                            g.DrawLine(dp, x1, y1, baseX, baseY);
+                            var arrowPoints = new[] { new PointF(x2, y2), left, right };
+                            g.FillPolygon(db, arrowPoints);
+                            g.DrawPolygon(dp, arrowPoints);
+                            break;
+                        }
                         case ComparisonDrawingTool.QuestionMark: g.DrawString("؟", df, db, x1 - 5, y1 - 13); break;
                         case ComparisonDrawingTool.Text: if (!string.IsNullOrEmpty(d.Text)) g.DrawString(d.Text, Font, db, x1, y1); break;
                     }
