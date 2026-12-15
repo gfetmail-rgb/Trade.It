@@ -15,6 +15,7 @@ namespace Trade.It
         private DateTime panStartDate, panEndDate;
         private Point crosshairPoint = Point.Empty;
         private RectangleF plotBounds;
+        private float plotDataWidth;
 
         public ComparisonChartControl()
         {
@@ -110,16 +111,23 @@ namespace Trade.It
             var high = visible.SelectMany(x => x.Points).Max(p => p.High);
             if (!double.IsFinite(low) || !double.IsFinite(high)) return;
             if (high <= low) { high += 1; low -= 1; }
-            var pad = (high - low) * .06;
-            low -= pad; high += pad;
-            float X(DateTime d) => plot.Left + (float)((d.Ticks - viewStart.Ticks) / (double)Math.Max(1, viewEnd.Ticks - viewStart.Ticks) * plot.Width);
-            float Y(double v) => plot.Bottom - (float)((v - low) / (high - low) * plot.Height);
+
+            // Match the normal chart's user-configured empty margins.
+            // Keep the full plot rectangle as the clipping boundary, but map
+            // market data only into the portion left after the right/top margins.
+            var rightMargin = (float)(Math.Clamp(TradingChartControl.ChartRightEmptyPercent, 0.0, 90.0) / 100.0);
+            var topMargin = (float)(Math.Clamp(TradingChartControl.ChartTopEmptyPercent, 0.0, 50.0) / 100.0);
+            plotDataWidth = Math.Max(1f, plot.Width * (1f - rightMargin));
+            var plotDataHeight = Math.Max(1f, plot.Height * (1f - topMargin));
+            float X(DateTime d) => plot.Left + (float)((d.Ticks - viewStart.Ticks) / (double)Math.Max(1, viewEnd.Ticks - viewStart.Ticks) * plotDataWidth);
+            float Y(double v) => plot.Bottom - (float)((v - low) / (high - low) * plotDataHeight);
 
             for (var i = 0; i <= 5; i++)
             {
-                var y = plot.Top + plot.Height * i / 5f;
-                g.DrawString((high - (high - low) * i / 5).ToString("0.##"), axisFont, muted, 8, y - 8);
-                var x = plot.Left + plot.Width * i / 5f;
+                var value = high - (high - low) * i / 5;
+                var y = Y(value);
+                g.DrawString(value.ToString("0.##"), axisFont, muted, 8, y - 8);
+                var x = plot.Left + plotDataWidth * i / 5f;
                 var ticks = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * (i / 5d));
                 var date = new DateTime(Math.Clamp(ticks, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks));
                 var label = date.TimeOfDay == TimeSpan.Zero ? date.ToString("yyyy-MM-dd") : date.ToString("MM-dd HH:mm");
@@ -129,7 +137,9 @@ namespace Trade.It
             g.DrawRectangle(axisPen, plot.X, plot.Y, plot.Width, plot.Height);
 
             var distinctDates = Math.Max(1, visible.SelectMany(x => x.Points).Select(p => p.Date).Distinct().Count());
-            var candleWidth = Math.Max(1f, Math.Min(8f, plot.Width / Math.Max(30f, distinctDates) * .72f / Math.Max(1, series.Count)));
+            var candleWidth = Math.Max(1f, Math.Min(8f, plotDataWidth / Math.Max(30f, distinctDates) * .72f / Math.Max(1, series.Count)));
+            var graphicsState = g.Save();
+            g.SetClip(plot, CombineMode.Intersect);
             foreach (var entry in visible)
             {
                 using var pen = new Pen(entry.Series.Color, 1.25f);
@@ -169,11 +179,14 @@ namespace Trade.It
                 }
             }
 
+            g.Restore(graphicsState);
+
             if (crosshairPoint != Point.Empty && plot.Contains(crosshairPoint))
             {
                 using var crossPen = new Pen(Color.FromArgb(130, 80, 80, 80)) { DashStyle = DashStyle.Dash };
                 g.DrawLine(crossPen, crosshairPoint.X, plot.Top, crosshairPoint.X, plot.Bottom);
-                var t = viewStart.Ticks + (long)((crosshairPoint.X - plot.Left) / plot.Width * (viewEnd.Ticks - viewStart.Ticks));
+                var timeRatio = Math.Clamp((crosshairPoint.X - plot.Left) / Math.Max(1f, plotDataWidth), 0f, 1f);
+                var t = viewStart.Ticks + (long)(timeRatio * (viewEnd.Ticks - viewStart.Ticks));
                 var label = new DateTime(Math.Clamp(t, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks)).ToString("yyyy-MM-dd HH:mm");
                 var size = g.MeasureString(label, axisFont);
                 var x = Math.Clamp(crosshairPoint.X - size.Width / 2, plot.Left, plot.Right - size.Width);
@@ -198,7 +211,7 @@ namespace Trade.It
             if (panning)
             {
                 var span = panEndDate.Ticks - panStartDate.Ticks;
-                var delta = (long)(panStartPoint.X - e.X) * span / Math.Max(1, (long)plotBounds.Width);
+                var delta = (long)(panStartPoint.X - e.X) * span / Math.Max(1, (long)plotDataWidth);
                 var start = panStartDate.Ticks + delta;
                 var end = panEndDate.Ticks + delta;
                 if (start < fullStart.Ticks) { end += fullStart.Ticks - start; start = fullStart.Ticks; }
@@ -227,7 +240,7 @@ namespace Trade.It
         {
             base.OnMouseWheel(e);
             if (viewEnd <= viewStart) return;
-            var ratio = plotBounds.Width <= 0 ? .5 : Math.Clamp((e.X - plotBounds.Left) / plotBounds.Width, 0d, 1d);
+            var ratio = plotDataWidth <= 0 ? .5 : Math.Clamp((e.X - plotBounds.Left) / plotDataWidth, 0d, 1d);
             var anchor = viewStart.Ticks + (long)((viewEnd.Ticks - viewStart.Ticks) * ratio);
             var span = Math.Max(1L, (long)((viewEnd.Ticks - viewStart.Ticks) * (e.Delta > 0 ? .8 : 1.25)));
             span = Math.Min(span, Math.Max(1L, fullEnd.Ticks - fullStart.Ticks));
