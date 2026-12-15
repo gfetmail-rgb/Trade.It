@@ -33,6 +33,7 @@ namespace Trade.It
             if (chartRuntimeInitialized) return;
             chartRuntimeInitialized = true;
             chartTypeComboBox.SelectedIndexChanged += ChartTypeComboBox_SelectedIndexChanged;
+            chartTabControl.SelectedIndexChanged += ChartTabControl_SelectedIndexChangedForChartType;
             stocksDataGridView.CellClick += StocksDataGridView_CellClickForChart;
             compareButton.Click += CompareButton_Click;
             resetChartButton.Click += (_, _) =>
@@ -834,6 +835,26 @@ namespace Trade.It
             if (e.RowIndex < 0 || e.ColumnIndex != symbolColumn.Index) return;
             var symbol = Convert.ToString(stocksDataGridView.Rows[e.RowIndex].Cells[symbolColumn.Index].Value)?.Trim();
             if (!string.IsNullOrWhiteSpace(symbol)) ShowSymbolChart(symbol);
+        }
+
+        private void ChartTabControl_SelectedIndexChangedForChartType(object? sender, EventArgs e)
+        {
+            var activeType = GetActiveComparisonChart()?.ChartType ?? GetActiveChart()?.ChartType;
+            if (activeType.HasValue)
+            {
+                var item = activeType.Value switch
+                {
+                    TradingChartType.Line => "خطی",
+                    TradingChartType.Bar => "میله ای",
+                    _ => "شمعی"
+                };
+                var index = chartTypeComboBox.Items.IndexOf(item);
+                if (index >= 0 && chartTypeComboBox.SelectedIndex != index)
+                    chartTypeComboBox.SelectedIndex = index;
+            }
+
+            SetToggleButtonState(compareButton,
+                comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage));
         }
 
         private void ChartTypeComboBox_SelectedIndexChanged(object? sender, EventArgs e)
