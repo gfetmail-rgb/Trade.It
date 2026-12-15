@@ -22,6 +22,8 @@ namespace Trade.It
         private string? lastChartDataLoadError;
         private TabPage? comparisonTabPage;
         private ComparisonChartControl? comparisonChart;
+        private string? comparisonPortfolioName;
+        private List<string> comparisonSymbols = new();
 
         private bool chartDrawingToolsInitialized;
         private readonly System.Windows.Forms.Timer drawingStateTimer = new();
@@ -813,6 +815,8 @@ namespace Trade.It
                     comparisonTabPage.Dispose();
                     comparisonChart = null;
                     comparisonTabPage = null;
+                    comparisonPortfolioName = null;
+                    comparisonSymbols.Clear();
                     SetToggleButtonState(compareButton, false);
                 }
                 while (chartTabControl.TabPages.Count > 1) chartTabControl.TabPages.RemoveAt(chartTabControl.TabPages.Count - 1);
@@ -985,16 +989,51 @@ namespace Trade.It
         private ComparisonChartControl? GetActiveComparisonChart() =>
             chartTabControl.SelectedTab?.Controls.OfType<ComparisonChartControl>().FirstOrDefault();
 
+        private static Color GetComparisonSeriesColor(int index)
+        {
+            // Golden-angle hue spacing keeps adjacent series visually distinct without a fixed series limit.
+            var hue = (index * 137.50776405003785) % 360.0;
+            var saturation = 0.68;
+            var value = 0.88;
+            var chroma = value * saturation;
+            var x = chroma * (1 - Math.Abs((hue / 60.0) % 2 - 1));
+            var m = value - chroma;
+            var (r, g, b) = hue switch
+            {
+                < 60 => (chroma, x, 0d),
+                < 120 => (x, chroma, 0d),
+                < 180 => (0d, chroma, x),
+                < 240 => (0d, x, chroma),
+                < 300 => (x, 0d, chroma),
+                _ => (chroma, 0d, x)
+            };
+            return Color.FromArgb(
+                (int)Math.Round((r + m) * 255),
+                (int)Math.Round((g + m) * 255),
+                (int)Math.Round((b + m) * 255));
+        }
+
         private void CompareButton_Click(object? sender, EventArgs e)
         {
-            if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage))
+            var hasPortfolio = !string.IsNullOrWhiteSpace(displayedPortfolioName) &&
+                loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition);
+            var selected = hasPortfolio
+                ? (definition!.Symbols ?? new List<string>())
+                    .Where(symbol => selectedStockSymbols.Contains(symbol))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList()
+                : new List<string>();
+
+            if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage) &&
+                hasPortfolio &&
+                string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase) &&
+                comparisonSymbols.SequenceEqual(selected, StringComparer.OrdinalIgnoreCase))
             {
                 CloseSingleChartTab(chartTabControl.TabPages.IndexOf(comparisonTabPage));
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(displayedPortfolioName) ||
-                !loadedPortfolios.TryGetValue(displayedPortfolioName, out var definition))
+            if (!hasPortfolio || string.IsNullOrWhiteSpace(displayedPortfolioName))
             {
                 MessageBox.Show(this, "ابتدا یک سبد انتخاب کنید.", "مقایسه نمودارها",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1008,11 +1047,6 @@ namespace Trade.It
                 return;
             }
 
-            var selected = (definition.Symbols ?? new List<string>())
-                .Where(symbol => selectedStockSymbols.Contains(symbol))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
             if (selected.Count < 2)
             {
                 MessageBox.Show(this, "برای مقایسه، حداقل دو نماد را در ستون انتخاب تیک بزنید.",
@@ -1025,14 +1059,6 @@ namespace Trade.It
             try
             {
                 var todayEnd = DateTime.Today.AddDays(1).AddTicks(-1);
-                var palette = new[]
-                {
-                    Color.FromArgb(35, 105, 190), Color.FromArgb(220, 95, 55),
-                    Color.FromArgb(35, 145, 105), Color.FromArgb(145, 90, 180),
-                    Color.FromArgb(205, 155, 35), Color.FromArgb(40, 155, 175),
-                    Color.FromArgb(190, 75, 125), Color.FromArgb(100, 110, 125),
-                    Color.FromArgb(115, 145, 55), Color.FromArgb(95, 90, 190)
-                };
                 var series = new List<ComparisonChartSeries>();
                 var skipped = new List<string>();
 
@@ -1063,7 +1089,7 @@ namespace Trade.It
                         Volume = point.Volume
                     }).ToList();
 
-                    series.Add(new ComparisonChartSeries(symbol, normalized, palette[i % palette.Length]));
+                    series.Add(new ComparisonChartSeries(symbol, normalized, GetComparisonSeriesColor(i)));
                 }
 
                 if (series.Count < 2)
@@ -1094,6 +1120,8 @@ namespace Trade.It
 
                 comparisonChart.SetSeries(series);
                 comparisonChart.SetChartType(GetSelectedChartType());
+                comparisonPortfolioName = displayedPortfolioName;
+                comparisonSymbols = selected.ToList();
                 chartTabControl.SelectedTab = comparisonTabPage;
                 SetToggleButtonState(compareButton, true);
 
@@ -1362,6 +1390,8 @@ namespace Trade.It
             comparisonChart = null;
             comparisonTabPage?.Dispose();
             comparisonTabPage = null;
+            comparisonPortfolioName = null;
+            comparisonSymbols.Clear();
             SetToggleButtonState(compareButton, false);
 
             foreach (var chart in chartControls.Values.ToList())
