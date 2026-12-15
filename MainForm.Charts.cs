@@ -1065,7 +1065,7 @@ namespace Trade.It
                 {
                     var symbol = selected[i];
                     var sourcePoints = LoadChartData(definition, symbol)
-                        .Where(point => point.Date <= todayEnd)
+                        .Where(point => point.Date <= todayEnd && double.IsFinite(point.Close) && point.Close > 0)
                         .OrderBy(point => point.Date)
                         .ToList();
 
