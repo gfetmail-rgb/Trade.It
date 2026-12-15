@@ -1026,8 +1026,8 @@ namespace Trade.It
                 : new List<string>();
 
             if (comparisonTabPage != null && chartTabControl.TabPages.Contains(comparisonTabPage) &&
-                definition != null &&
-                string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase))
+                (definition == null ||
+                 string.Equals(comparisonPortfolioName, displayedPortfolioName, StringComparison.OrdinalIgnoreCase)))
             {
                 CloseSingleChartTab(chartTabControl.TabPages.IndexOf(comparisonTabPage));
                 return;
