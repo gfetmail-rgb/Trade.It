@@ -267,9 +267,7 @@ namespace Trade.It
             button.BackColor = indicator.IsVisible
                 ? (BackColor == Color.Transparent ? Color.White : BackColor)
                 : Color.FromArgb(232, 232, 232);
-            button.FlatAppearance.BorderColor = indicator.IsVisible
-                ? Color.FromArgb(20, titleColor)
-                : Color.FromArgb(18, 128, 128, 128);
+            button.FlatAppearance.BorderSize = 0;
         }
 
         internal bool HasRsiIndicator => indicators.Any(x => x.Type == ChartIndicatorType.RelativeStrengthIndex);
