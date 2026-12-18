@@ -11,12 +11,13 @@ namespace Trade.It
         private bool ValidateVolumeTrendFilter()
         {
             var text = NormalizeTradingDigits(volumeTrendDaysTextBox.Text).Trim();
-            if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var days) && days >= 0)
+            if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var days) && days >= 0 &&
+                (volumeTrendAscendingCheckBox1.Checked || volumeTrendDescendingCheckBox1.Checked))
                 return true;
 
             MessageBox.Show(this,
-                "تعداد روزها باید یک عدد صحیح صفر یا بزرگ‌تر باشد.",
-                "اعتبارسنجی فیلتر حجم صعودی",
+                "تعداد روزها باید عدد صحیح صفر یا بزرگ‌تر باشد و حداقل یکی از گزینه‌های صعودی یا نزولی انتخاب شود.",
+                "اعتبارسنجی فیلتر روند حجم",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
             volumeTrendDaysTextBox.Focus();
@@ -56,6 +57,7 @@ namespace Trade.It
                     continue;
 
                 var isNonDecreasing = true;
+                var isNonIncreasing = true;
                 for (var offset = 0; offset <= days; offset++)
                 {
                     var currentRow = rows[rows.Count - 1 - offset];
@@ -67,15 +69,25 @@ namespace Trade.It
                         !double.IsFinite(currentVolume) ||
                         !double.IsFinite(previousVolume) ||
                         currentVolume < 0 ||
-                        previousVolume < 0 ||
-                        currentVolume < previousVolume)
+                        previousVolume < 0)
                     {
                         isNonDecreasing = false;
+                        isNonIncreasing = false;
                         break;
                     }
+
+                    if (currentVolume < previousVolume)
+                        isNonDecreasing = false;
+                    if (currentVolume > previousVolume)
+                        isNonIncreasing = false;
+
+                    if (!isNonDecreasing && !isNonIncreasing)
+                        break;
                 }
 
-                if (isNonDecreasing)
+                var matchesAscending = volumeTrendAscendingCheckBox1.Checked && isNonDecreasing;
+                var matchesDescending = volumeTrendDescendingCheckBox1.Checked && isNonIncreasing;
+                if (matchesAscending || matchesDescending)
                     result.Add(symbol);
             }
 
