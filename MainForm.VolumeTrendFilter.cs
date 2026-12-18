@@ -52,7 +52,7 @@ namespace Trade.It
                 // X days means today (offset 0) plus the preceding X trading days.
                 // Each day must have a valid volume that is >= the previous day's volume.
                 // Therefore X=3 requires four comparisons and five daily candles.
-                if (rows.Count < days + 2)
+                if (days > rows.Count - 2)
                     continue;
 
                 var isNonDecreasing = true;
