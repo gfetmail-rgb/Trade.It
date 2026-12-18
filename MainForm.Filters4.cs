@@ -9,6 +9,8 @@ namespace Trade.It
         private CheckBox aoRed4 = null!;
         private CheckBox aoAboveZero4 = null!;
         private CheckBox aoBelowZero4 = null!;
+        private CheckBox aoCrossAboveZero4 = null!;
+        private CheckBox aoCrossBelowZero4 = null!;
         private GroupBox macdFilterGroup4 = null!;
         private CheckBox macdFilterEnabled4 = null!;
         private CheckBox macdRising4 = null!;
@@ -103,7 +105,8 @@ namespace Trade.It
             switch (filterIndex)
             {
                 case 0:
-                    hasConditions = aoGreen4.Checked || aoRed4.Checked || aoAboveZero4.Checked || aoBelowZero4.Checked;
+                    hasConditions = aoGreen4.Checked || aoRed4.Checked || aoAboveZero4.Checked || aoBelowZero4.Checked ||
+                        aoCrossAboveZero4.Checked || aoCrossBelowZero4.Checked;
                     groupName = "AO";
                     focusControl = aoGreen4;
                     break;
@@ -167,6 +170,8 @@ namespace Trade.It
                         aoRed4.Checked = false;
                         aoAboveZero4.Checked = false;
                         aoBelowZero4.Checked = false;
+                        aoCrossAboveZero4.Checked = false;
+                        aoCrossBelowZero4.Checked = false;
                         break;
                     case 1:
                         ClearMacdControls4();
@@ -234,7 +239,8 @@ namespace Trade.It
             FilterRunContext context)
         {
             if (!aoFilterEnabled4.Checked || (!aoGreen4.Checked && !aoRed4.Checked &&
-                !aoAboveZero4.Checked && !aoBelowZero4.Checked))
+                !aoAboveZero4.Checked && !aoBelowZero4.Checked &&
+                !aoCrossAboveZero4.Checked && !aoCrossBelowZero4.Checked))
                 return symbols;
 
             var highColumn = GetMappingColumn(definition, "بیشترین");
@@ -276,6 +282,10 @@ namespace Trade.It
                 if (aoAboveZero4.Checked && currentAo <= 0)
                     return false;
                 if (aoBelowZero4.Checked && currentAo >= 0)
+                    return false;
+                if (aoCrossAboveZero4.Checked && !(previousAo < 0 && currentAo > 0))
+                    return false;
+                if (aoCrossBelowZero4.Checked && !(previousAo > 0 && currentAo < 0))
                     return false;
 
                 return true;
