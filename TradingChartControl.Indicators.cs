@@ -198,7 +198,7 @@ namespace Trade.It
         private void SyncPriceIndicatorButtons()
         {
             var plot = GetPlotRectangle();
-            var font = new Font(Font.FontFamily, Math.Max(9f, Font.Size), FontStyle.Bold);
+            var font = new Font(Font.FontFamily, Math.Max(6f, Font.Size - 3f), FontStyle.Bold);
             var buttonHeight = Math.Max(34, font.Height + 12);
             try
             {
