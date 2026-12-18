@@ -206,6 +206,8 @@ namespace Trade.It
         private System.Windows.Forms.Button candleVolumeRatioApply1;
         private System.Windows.Forms.Button candleVolumeRatioClear1;
         private System.Windows.Forms.GroupBox volumeTrendGroup1;
+        private System.Windows.Forms.CheckBox volumeTrendAscendingCheckBox1;
+        private System.Windows.Forms.CheckBox volumeTrendDescendingCheckBox1;
         private System.Windows.Forms.TextBox volumeTrendDaysTextBox;
         private System.Windows.Forms.Label volumeTrendDaysLabel;
         private System.Windows.Forms.Button volumeTrendApplyButton1;
@@ -449,6 +451,8 @@ namespace Trade.It
             candleVolumeRatioApply1 = new Button();
             candleVolumeRatioClear1 = new Button();
             volumeTrendGroup1 = new GroupBox();
+            volumeTrendAscendingCheckBox1 = new CheckBox();
+            volumeTrendDescendingCheckBox1 = new CheckBox();
             volumeTrendDaysTextBox = new TextBox();
             volumeTrendDaysLabel = new Label();
             volumeTrendApplyButton1 = new Button();
@@ -2181,6 +2185,8 @@ namespace Trade.It
             // 
             // volumeTrendGroup1
             // 
+            volumeTrendGroup1.Controls.Add(volumeTrendAscendingCheckBox1);
+            volumeTrendGroup1.Controls.Add(volumeTrendDescendingCheckBox1);
             volumeTrendGroup1.Controls.Add(volumeTrendDaysTextBox);
             volumeTrendGroup1.Controls.Add(volumeTrendDaysLabel);
             volumeTrendGroup1.Controls.Add(volumeTrendApplyButton1);
@@ -2191,15 +2197,37 @@ namespace Trade.It
             volumeTrendGroup1.Size = new Size(371, 85);
             volumeTrendGroup1.TabIndex = 4;
             volumeTrendGroup1.TabStop = false;
-            volumeTrendGroup1.Text = "روند صعودی حجم در روزهای اخیر";
+            volumeTrendGroup1.Text = "روند حجم در روزهای اخیر";
             // 
+            // 
+            // volumeTrendAscendingCheckBox1
+            // 
+            volumeTrendAscendingCheckBox1.AutoSize = true;
+            volumeTrendAscendingCheckBox1.Location = new Point(220, 10);
+            volumeTrendAscendingCheckBox1.Name = "volumeTrendAscendingCheckBox1";
+            volumeTrendAscendingCheckBox1.RightToLeft = RightToLeft.Yes;
+            volumeTrendAscendingCheckBox1.Size = new Size(130, 29);
+            volumeTrendAscendingCheckBox1.TabIndex = 2;
+            volumeTrendAscendingCheckBox1.Text = "صعودی بوده";
+            volumeTrendAscendingCheckBox1.UseVisualStyleBackColor = true;
+            // 
+            // volumeTrendDescendingCheckBox1
+            // 
+            volumeTrendDescendingCheckBox1.AutoSize = true;
+            volumeTrendDescendingCheckBox1.Location = new Point(110, 10);
+            volumeTrendDescendingCheckBox1.Name = "volumeTrendDescendingCheckBox1";
+            volumeTrendDescendingCheckBox1.RightToLeft = RightToLeft.Yes;
+            volumeTrendDescendingCheckBox1.Size = new Size(110, 29);
+            volumeTrendDescendingCheckBox1.TabIndex = 3;
+            volumeTrendDescendingCheckBox1.Text = "نزولی بوده";
+            volumeTrendDescendingCheckBox1.UseVisualStyleBackColor = true;
             // volumeTrendDaysTextBox
             // 
             volumeTrendDaysTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             volumeTrendDaysTextBox.Location = new Point(282, 44);
             volumeTrendDaysTextBox.Name = "volumeTrendDaysTextBox";
             volumeTrendDaysTextBox.Size = new Size(68, 31);
-            volumeTrendDaysTextBox.TabIndex = 3;
+            volumeTrendDaysTextBox.TabIndex = 4;
             volumeTrendDaysTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // volumeTrendDaysLabel
@@ -2207,7 +2235,7 @@ namespace Trade.It
             volumeTrendDaysLabel.Location = new Point(151, 44);
             volumeTrendDaysLabel.Name = "volumeTrendDaysLabel";
             volumeTrendDaysLabel.Size = new Size(121, 31);
-            volumeTrendDaysLabel.TabIndex = 4;
+            volumeTrendDaysLabel.TabIndex = 5;
             volumeTrendDaysLabel.Text = "روز (امروز = ۰)";
             volumeTrendDaysLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
