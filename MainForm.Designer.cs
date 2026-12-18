@@ -297,7 +297,7 @@ namespace Trade.It
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             chartToolsToolTip = new ToolTip(components);
             drawTrendLineButton = new Button();
             drawTrendChannelButton = new Button();
@@ -1473,8 +1473,8 @@ namespace Trade.It
             // 
             // volumeColumn
             // 
-            dataGridViewCellStyle2.Format = "N0";
-            volumeColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Format = "N0";
+            volumeColumn.DefaultCellStyle = dataGridViewCellStyle1;
             volumeColumn.HeaderText = "حجم";
             volumeColumn.MinimumWidth = 8;
             volumeColumn.Name = "volumeColumn";
@@ -1583,7 +1583,7 @@ namespace Trade.It
             groupBox3.Controls.Add(comparisonOperatorComboBox3);
             groupBox3.Controls.Add(comparisonSecondComboBox3);
             groupBox3.Dock = DockStyle.Top;
-            groupBox3.Location = new Point(8, 845);
+            groupBox3.Location = new Point(8, 856);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(371, 111);
             groupBox3.TabIndex = 10;
@@ -1718,7 +1718,7 @@ namespace Trade.It
             ohlcChangeFilterGroup.Controls.Add(ohlcChangePercentTextBox);
             ohlcChangeFilterGroup.Controls.Add(ohlcChangeDirectionComboBox);
             ohlcChangeFilterGroup.Dock = DockStyle.Top;
-            ohlcChangeFilterGroup.Location = new Point(8, 740);
+            ohlcChangeFilterGroup.Location = new Point(8, 751);
             ohlcChangeFilterGroup.Name = "ohlcChangeFilterGroup";
             ohlcChangeFilterGroup.Size = new Size(371, 105);
             ohlcChangeFilterGroup.TabIndex = 8;
@@ -1830,7 +1830,7 @@ namespace Trade.It
             comparisonGroup8.Controls.Add(comparisonOperatorComboBox1);
             comparisonGroup8.Controls.Add(comparisonSecondComboBox2);
             comparisonGroup8.Dock = DockStyle.Top;
-            comparisonGroup8.Location = new Point(8, 621);
+            comparisonGroup8.Location = new Point(8, 632);
             comparisonGroup8.Name = "comparisonGroup8";
             comparisonGroup8.Size = new Size(371, 119);
             comparisonGroup8.TabIndex = 7;
@@ -1943,7 +1943,7 @@ namespace Trade.It
             comparisonGroup7.Controls.Add(comparisonOperatorComboBox2);
             comparisonGroup7.Controls.Add(comparisonSecondComboBox1);
             comparisonGroup7.Dock = DockStyle.Top;
-            comparisonGroup7.Location = new Point(8, 502);
+            comparisonGroup7.Location = new Point(8, 513);
             comparisonGroup7.Name = "comparisonGroup7";
             comparisonGroup7.Size = new Size(371, 119);
             comparisonGroup7.TabIndex = 6;
@@ -2052,7 +2052,7 @@ namespace Trade.It
             pastDaysGroup.Controls.Add(pastDaysTextBox);
             pastDaysGroup.Controls.Add(pastDaysStatusComboBox);
             pastDaysGroup.Dock = DockStyle.Top;
-            pastDaysGroup.Location = new Point(8, 416);
+            pastDaysGroup.Location = new Point(8, 427);
             pastDaysGroup.Name = "pastDaysGroup";
             pastDaysGroup.Size = new Size(371, 86);
             pastDaysGroup.TabIndex = 3;
@@ -2121,7 +2121,7 @@ namespace Trade.It
             candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioApply1);
             candleVolumeRatioGroup1.Controls.Add(candleVolumeRatioClear1);
             candleVolumeRatioGroup1.Dock = DockStyle.Top;
-            candleVolumeRatioGroup1.Location = new Point(8, 331);
+            candleVolumeRatioGroup1.Location = new Point(8, 342);
             candleVolumeRatioGroup1.Name = "candleVolumeRatioGroup1";
             candleVolumeRatioGroup1.Size = new Size(371, 85);
             candleVolumeRatioGroup1.TabIndex = 3;
@@ -2192,53 +2192,64 @@ namespace Trade.It
             volumeTrendGroup1.Controls.Add(volumeTrendApplyButton1);
             volumeTrendGroup1.Controls.Add(volumeTrendClearButton1);
             volumeTrendGroup1.Dock = DockStyle.Top;
-            volumeTrendGroup1.Location = new Point(8, 246);
+            volumeTrendGroup1.Location = new Point(8, 240);
             volumeTrendGroup1.Name = "volumeTrendGroup1";
-            volumeTrendGroup1.Size = new Size(371, 85);
+            volumeTrendGroup1.Size = new Size(371, 102);
             volumeTrendGroup1.TabIndex = 4;
             volumeTrendGroup1.TabStop = false;
             volumeTrendGroup1.Text = "روند صعودی حجم در روزهای اخیر";
             // 
+            // volumeTrendAscendingCheckBox1
+            // 
+            volumeTrendAscendingCheckBox1.Location = new Point(221, 63);
+            volumeTrendAscendingCheckBox1.Name = "volumeTrendAscendingCheckBox1";
+            volumeTrendAscendingCheckBox1.Size = new Size(142, 29);
+            volumeTrendAscendingCheckBox1.TabIndex = 0;
+            volumeTrendAscendingCheckBox1.Text = "صعودی بوده";
+            // 
+            // volumeTrendDescendingCheckBox1
+            // 
             volumeTrendDescendingCheckBox1.AutoSize = true;
-            volumeTrendDescendingCheckBox1.Location = new Point(110, 10);
+            volumeTrendDescendingCheckBox1.Location = new Point(104, 65);
             volumeTrendDescendingCheckBox1.Name = "volumeTrendDescendingCheckBox1";
             volumeTrendDescendingCheckBox1.RightToLeft = RightToLeft.Yes;
-            volumeTrendDescendingCheckBox1.Size = new Size(110, 29);
+            volumeTrendDescendingCheckBox1.Size = new Size(118, 29);
             volumeTrendDescendingCheckBox1.TabIndex = 3;
             volumeTrendDescendingCheckBox1.Text = "نزولی بوده";
             volumeTrendDescendingCheckBox1.UseVisualStyleBackColor = true;
+            // 
             // volumeTrendDaysTextBox
             // 
             volumeTrendDaysTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            volumeTrendDaysTextBox.Location = new Point(282, 44);
+            volumeTrendDaysTextBox.Location = new Point(51, 63);
             volumeTrendDaysTextBox.Name = "volumeTrendDaysTextBox";
-            volumeTrendDaysTextBox.Size = new Size(68, 31);
+            volumeTrendDaysTextBox.Size = new Size(49, 31);
             volumeTrendDaysTextBox.TabIndex = 4;
             volumeTrendDaysTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // volumeTrendDaysLabel
             // 
-            volumeTrendDaysLabel.Location = new Point(151, 44);
+            volumeTrendDaysLabel.Location = new Point(8, 61);
             volumeTrendDaysLabel.Name = "volumeTrendDaysLabel";
-            volumeTrendDaysLabel.Size = new Size(121, 31);
+            volumeTrendDaysLabel.Size = new Size(51, 31);
             volumeTrendDaysLabel.TabIndex = 5;
-            volumeTrendDaysLabel.Text = "روز (امروز = ۰)";
+            volumeTrendDaysLabel.Text = "روز";
             volumeTrendDaysLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // volumeTrendApplyButton1
             // 
-            volumeTrendApplyButton1.Location = new Point(8, 8);
+            volumeTrendApplyButton1.Location = new Point(8, 25);
             volumeTrendApplyButton1.Name = "volumeTrendApplyButton1";
-            volumeTrendApplyButton1.Size = new Size(52, 30);
+            volumeTrendApplyButton1.Size = new Size(52, 31);
             volumeTrendApplyButton1.TabIndex = 0;
             volumeTrendApplyButton1.Text = "تایید";
             volumeTrendApplyButton1.UseVisualStyleBackColor = true;
             // 
             // volumeTrendClearButton1
             // 
-            volumeTrendClearButton1.Location = new Point(64, 8);
+            volumeTrendClearButton1.Location = new Point(64, 25);
             volumeTrendClearButton1.Name = "volumeTrendClearButton1";
-            volumeTrendClearButton1.Size = new Size(52, 30);
+            volumeTrendClearButton1.Size = new Size(52, 31);
             volumeTrendClearButton1.TabIndex = 1;
             volumeTrendClearButton1.Text = "پاک";
             volumeTrendClearButton1.UseVisualStyleBackColor = true;
@@ -2254,7 +2265,7 @@ namespace Trade.It
             volumeRatioGroup.Dock = DockStyle.Top;
             volumeRatioGroup.Location = new Point(8, 161);
             volumeRatioGroup.Name = "volumeRatioGroup";
-            volumeRatioGroup.Size = new Size(371, 85);
+            volumeRatioGroup.Size = new Size(371, 79);
             volumeRatioGroup.TabIndex = 2;
             volumeRatioGroup.TabStop = false;
             volumeRatioGroup.Text = " نسبت حجم آخرین کندل به میانگین: ";
@@ -2290,7 +2301,7 @@ namespace Trade.It
             // 
             volumeRatioOperatorComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             volumeRatioOperatorComboBox.Items.AddRange(new object[] { "=", ">", "<" });
-            volumeRatioOperatorComboBox.Location = new Point(109, 44);
+            volumeRatioOperatorComboBox.Location = new Point(109, 41);
             volumeRatioOperatorComboBox.Name = "volumeRatioOperatorComboBox";
             volumeRatioOperatorComboBox.Size = new Size(78, 33);
             volumeRatioOperatorComboBox.TabIndex = 4;
@@ -2298,14 +2309,14 @@ namespace Trade.It
             // textBox1
             // 
             textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            textBox1.Location = new Point(271, 47);
+            textBox1.Location = new Point(271, 44);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(79, 31);
             textBox1.TabIndex = 2;
             // 
             // volumeRatioTextBox
             // 
-            volumeRatioTextBox.Location = new Point(14, 44);
+            volumeRatioTextBox.Location = new Point(14, 41);
             volumeRatioTextBox.Name = "volumeRatioTextBox";
             volumeRatioTextBox.Size = new Size(86, 31);
             volumeRatioTextBox.TabIndex = 3;
@@ -4340,7 +4351,7 @@ namespace Trade.It
             filterCountLabel4.Location = new Point(86, 1066);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(192, 31);
+            filterCountLabel4.Size = new Size(166, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
