@@ -621,6 +621,8 @@ namespace Trade.It
             ichimokuPriceBelowCloud4 = new CheckBox();
             ichimokuPriceExitedCloudAbove4 = new CheckBox();
             ichimokuPriceExitedCloudBelow4 = new CheckBox();
+            ichimokuPriceEnteredCloudFromAbove4 = new CheckBox();
+            ichimokuPriceEnteredCloudFromBelow4 = new CheckBox();
             ichimokuPriceAboveKijun4 = new CheckBox();
             ichimokuPriceBelowKijun4 = new CheckBox();
             ichimokuBullishCloud4 = new CheckBox();
@@ -3908,6 +3910,8 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowCloud4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceExitedCloudAbove4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceExitedCloudBelow4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceEnteredCloudFromAbove4);
+            ichimokuFilterGroup4.Controls.Add(ichimokuPriceEnteredCloudFromBelow4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceAboveKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuPriceBelowKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuBullishCloud4);
@@ -3921,7 +3925,7 @@ namespace Trade.It
             ichimokuFilterGroup4.Location = new Point(8, 495);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
-            ichimokuFilterGroup4.Size = new Size(365, 421);
+            ichimokuFilterGroup4.Size = new Size(365, 477);
             ichimokuFilterGroup4.TabIndex = 2;
             ichimokuFilterGroup4.TabStop = false;
             ichimokuFilterGroup4.Text = "Ichimoku";
@@ -3980,6 +3984,28 @@ namespace Trade.It
             ichimokuPriceExitedCloudBelow4.TabIndex = 12;
             ichimokuPriceExitedCloudBelow4.Text = "قیمت از ابر به پایین خارج شد";
             ichimokuPriceExitedCloudBelow4.UseVisualStyleBackColor = true;
+            //
+            // ichimokuPriceEnteredCloudFromAbove4
+            //
+            ichimokuPriceEnteredCloudFromAbove4.AutoSize = true;
+            ichimokuPriceEnteredCloudFromAbove4.Location = new Point(87, 415);
+            ichimokuPriceEnteredCloudFromAbove4.Name = "ichimokuPriceEnteredCloudFromAbove4";
+            ichimokuPriceEnteredCloudFromAbove4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceEnteredCloudFromAbove4.Size = new Size(265, 29);
+            ichimokuPriceEnteredCloudFromAbove4.TabIndex = 13;
+            ichimokuPriceEnteredCloudFromAbove4.Text = "قیمت از بالا وارد ابر شد";
+            ichimokuPriceEnteredCloudFromAbove4.UseVisualStyleBackColor = true;
+            //
+            // ichimokuPriceEnteredCloudFromBelow4
+            //
+            ichimokuPriceEnteredCloudFromBelow4.AutoSize = true;
+            ichimokuPriceEnteredCloudFromBelow4.Location = new Point(87, 443);
+            ichimokuPriceEnteredCloudFromBelow4.Name = "ichimokuPriceEnteredCloudFromBelow4";
+            ichimokuPriceEnteredCloudFromBelow4.RightToLeft = RightToLeft.Yes;
+            ichimokuPriceEnteredCloudFromBelow4.Size = new Size(265, 29);
+            ichimokuPriceEnteredCloudFromBelow4.TabIndex = 14;
+            ichimokuPriceEnteredCloudFromBelow4.Text = "قیمت از پایین وارد ابر شد";
+            ichimokuPriceEnteredCloudFromBelow4.UseVisualStyleBackColor = true;
             //
             // ichimokuPriceAboveKijun4
             // 
