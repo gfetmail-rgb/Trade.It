@@ -72,8 +72,6 @@ namespace Trade.It
         private Button comparisonClearButton1 = null!;
         private Button comparisonApplyButton2 = null!;
         private Button comparisonClearButton2 = null!;
-        private Button comparisonApplyButton3 = null!;
-        private Button comparisonClearButton3 = null!;
         private Button ohlcApplyButton1 = null!;
         private Button ohlcClearButton1 = null!;
         private bool filters2Applied;
@@ -182,8 +180,6 @@ namespace Trade.It
             comparisonClearButton1.Click += (_, _) => ClearFilter1Group(4);
             comparisonApplyButton2.Click += (_, _) => ApplyFilter1Group(5);
             comparisonClearButton2.Click += (_, _) => ClearFilter1Group(5);
-            comparisonApplyButton3.Click += (_, _) => ApplyFilter1Group(6);
-            comparisonClearButton3.Click += (_, _) => ClearFilter1Group(6);
             ohlcApplyButton1.Click += (_, _) => ApplyFilter1Group(7);
             ohlcClearButton1.Click += (_, _) => ClearFilter1Group(7);
             aoApplyButton4.Click += (_, _) => ApplyFilter4Group(0);
@@ -724,7 +720,6 @@ namespace Trade.It
                 pastDaysStatusComboBox,
                 comparisonFirstComboBox1, comparisonOperatorComboBox1, comparisonSecondComboBox1,
                 comparisonFirstComboBox2, comparisonOperatorComboBox2, comparisonSecondComboBox2,
-                comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3,
                 ohlcChangeFieldComboBox, ohlcChangeDirectionComboBox,
                 comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1,
                 comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2,
@@ -779,9 +774,6 @@ namespace Trade.It
                         break;
                     case "comparison8":
                         ClearComparisonFilterControls(comparisonFirstComboBox2, comparisonFirstTextBox2, comparisonOperatorComboBox2, comparisonSecondComboBox2, comparisonSecondTextBox2);
-                        break;
-                    case "comparison9":
-                        ClearComparisonFilterControls(comparisonFirstComboBox3, comparisonFirstTextBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonSecondTextBox3);
                         break;
                     case "ohlcChange":
                         ohlcChangeFieldComboBox.SelectedIndex = -1;
@@ -2015,7 +2007,6 @@ namespace Trade.It
             {
                 (First: comparisonFirstComboBox1, Operator: comparisonOperatorComboBox2, Second: comparisonSecondComboBox1, FirstOffset: comparisonFirstTextBox2, SecondOffset: comparisonSecondTextBox2, GroupEnabled: comparisonGroup7.Enabled, Label: "فیلتر مقایسه ۱", Filter2Index: (int?)null, FirstTabIndex: (int?)4),
                 (First: comparisonFirstComboBox2, Operator: comparisonOperatorComboBox1, Second: comparisonSecondComboBox2, FirstOffset: comparisonFirstTextBox1, SecondOffset: comparisonSecondTextBox1, GroupEnabled: comparisonGroup8.Enabled, Label: "فیلتر مقایسه ۲", Filter2Index: (int?)null, FirstTabIndex: (int?)5),
-                (First: comparisonFirstComboBox3, Operator: comparisonOperatorComboBox3, Second: comparisonSecondComboBox3, FirstOffset: comparisonFirstTextBox3, SecondOffset: comparisonSecondTextBox3, GroupEnabled: groupBox3.Enabled, Label: "فیلتر مقایسه ۳", Filter2Index: (int?)null, FirstTabIndex: (int?)6),
                 (First: comparison2FirstComboBox1, Operator: comparison2OperatorComboBox1, Second: comparison2SecondComboBox1, FirstOffset: comparison2FirstOffsetTextBox1, SecondOffset: comparison2SecondOffsetTextBox1, GroupEnabled: comparison2Group1.Enabled, Label: "فیلتر مقایسه ۴", Filter2Index: (int?)1, FirstTabIndex: (int?)null),
                 (First: comparison2FirstComboBox2, Operator: comparison2OperatorComboBox2, Second: comparison2SecondComboBox2, FirstOffset: comparison2FirstOffsetTextBox2, SecondOffset: comparison2SecondOffsetTextBox2, GroupEnabled: comparison2Group2.Enabled, Label: "فیلتر مقایسه ۵", Filter2Index: (int?)2, FirstTabIndex: (int?)null),
                 (First: comparison2FirstComboBox3, Operator: comparison2OperatorComboBox3, Second: comparison2SecondComboBox3, FirstOffset: comparison2FirstOffsetTextBox3, SecondOffset: comparison2SecondOffsetTextBox3, GroupEnabled: comparison2Group3.Enabled, Label: "فیلتر مقایسه ۶", Filter2Index: (int?)3, FirstTabIndex: (int?)null)
@@ -2203,7 +2194,6 @@ namespace Trade.It
             nameFilterGroup.Enabled = hasStocks;
             comparisonGroup7.Enabled = hasStocks;
             comparisonGroup8.Enabled = hasStocks;
-            groupBox3.Enabled = hasStocks;
             ConfigureFilter2Group(1, comparison2Group1, comparison2ApplyButton1, comparison2ClearButton1, hasStocks);
             ConfigureFilter2Group(2, comparison2Group2, comparison2ApplyButton2, comparison2ClearButton2, hasStocks);
             ConfigureFilter2Group(3, comparison2Group3, comparison2ApplyButton3, comparison2ClearButton3, hasStocks);
@@ -2301,7 +2291,6 @@ namespace Trade.It
                         break;
                     case 4: ResetFilterControls(comparisonGroup7); break;
                     case 5: ResetFilterControls(comparisonGroup8); break;
-                    case 6: ResetFilterControls(groupBox3); break;
                     case 7: ResetFilterControls(ohlcChangeFilterGroup); break;
                     case 8:
                         candleVolumeReferenceOffset1.Text = string.Empty;
@@ -2336,7 +2325,6 @@ namespace Trade.It
             ConfigureFilter1Group(pastDaysGroup, pastDaysApplyButton1, pastDaysClearButton1, filter1GroupApplied[3]);
             ConfigureFilter1Group(comparisonGroup7, comparisonApplyButton1, comparisonClearButton1, filter1GroupApplied[4]);
             ConfigureFilter1Group(comparisonGroup8, comparisonApplyButton2, comparisonClearButton2, filter1GroupApplied[5]);
-            ConfigureFilter1Group(groupBox3, comparisonApplyButton3, comparisonClearButton3, filter1GroupApplied[6]);
             ConfigureFilter1Group(ohlcChangeFilterGroup, ohlcApplyButton1, ohlcClearButton1, filter1GroupApplied[7]);
         }
 
@@ -2562,9 +2550,6 @@ namespace Trade.It
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2);
             if (filter1GroupApplied[5])
                 filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1);
-            if (filter1GroupApplied[6])
-                filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3);
-
             if (filter1GroupApplied[7] && IsOhlcChangeFilterActive())
             {
                 var field = NormalizeOhlcChangeField(ohlcChangeFieldComboBox.SelectedItem?.ToString());
@@ -3262,7 +3247,6 @@ namespace Trade.It
             {
                 (comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2),
       (comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1),
-      (comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3),
       (comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1, comparison2FirstOffsetTextBox1, comparison2SecondOffsetTextBox1),
       (comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2, comparison2FirstOffsetTextBox2, comparison2SecondOffsetTextBox2),
       (comparison2FirstComboBox3, comparison2OperatorComboBox3, comparison2SecondComboBox3, comparison2FirstOffsetTextBox3, comparison2SecondOffsetTextBox3)
@@ -3283,7 +3267,6 @@ namespace Trade.It
             {
                 (comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2),
       (comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1),
-      (comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3),
       (comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1, comparison2FirstOffsetTextBox1, comparison2SecondOffsetTextBox1),
       (comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2, comparison2FirstOffsetTextBox2, comparison2SecondOffsetTextBox2),
       (comparison2FirstComboBox3, comparison2OperatorComboBox3, comparison2SecondComboBox3, comparison2FirstOffsetTextBox3, comparison2SecondOffsetTextBox3)
@@ -3347,7 +3330,6 @@ namespace Trade.It
                 .Distinct(StringComparer.OrdinalIgnoreCase);
             filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2);
             filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1);
-            filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3);
             filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1, comparison2FirstOffsetTextBox1, comparison2SecondOffsetTextBox1);
             filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2, comparison2FirstOffsetTextBox2, comparison2SecondOffsetTextBox2);
             filtered = ApplyComparisonFilter(filtered, definition, filterContext, comparison2FirstComboBox3, comparison2OperatorComboBox3, comparison2SecondComboBox3, comparison2FirstOffsetTextBox3, comparison2SecondOffsetTextBox3);
@@ -3382,7 +3364,6 @@ namespace Trade.It
         private bool HasAnyActiveComparisonFilter() =>
             IsComparisonFilterActive(comparisonFirstComboBox1, comparisonOperatorComboBox2, comparisonSecondComboBox1, comparisonFirstTextBox2, comparisonSecondTextBox2) ||
             IsComparisonFilterActive(comparisonFirstComboBox2, comparisonOperatorComboBox1, comparisonSecondComboBox2, comparisonFirstTextBox1, comparisonSecondTextBox1) ||
-            IsComparisonFilterActive(comparisonFirstComboBox3, comparisonOperatorComboBox3, comparisonSecondComboBox3, comparisonFirstTextBox3, comparisonSecondTextBox3) ||
             IsComparisonFilterActive(comparison2FirstComboBox1, comparison2OperatorComboBox1, comparison2SecondComboBox1, comparison2FirstOffsetTextBox1, comparison2SecondOffsetTextBox1) ||
             IsComparisonFilterActive(comparison2FirstComboBox2, comparison2OperatorComboBox2, comparison2SecondComboBox2, comparison2FirstOffsetTextBox2, comparison2SecondOffsetTextBox2) ||
             IsComparisonFilterActive(comparison2FirstComboBox3, comparison2OperatorComboBox3, comparison2SecondComboBox3, comparison2FirstOffsetTextBox3, comparison2SecondOffsetTextBox3) ||
