@@ -4148,7 +4148,7 @@ namespace Trade.It
             // aoRed4
             // 
             aoRed4.AutoSize = true;
-            aoRed4.Location = new Point(134, 90);
+            aoRed4.Location = new Point(134, 82);
             aoRed4.Name = "aoRed4";
             aoRed4.RightToLeft = RightToLeft.Yes;
             aoRed4.Size = new Size(217, 29);
@@ -4159,7 +4159,7 @@ namespace Trade.It
             // aoAboveZero4
             // 
             aoAboveZero4.AutoSize = true;
-            aoAboveZero4.Location = new Point(82, 125);
+            aoAboveZero4.Location = new Point(82, 109);
             aoAboveZero4.Name = "aoAboveZero4";
             aoAboveZero4.RightToLeft = RightToLeft.Yes;
             aoAboveZero4.Size = new Size(269, 29);
