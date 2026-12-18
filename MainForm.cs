@@ -2310,6 +2310,8 @@ namespace Trade.It
                         break;
                     case 9:
                         volumeTrendDaysTextBox.Clear();
+                        volumeTrendAscendingCheckBox1.Checked = false;
+                        volumeTrendDescendingCheckBox1.Checked = false;
                         break;
                 }
             }
