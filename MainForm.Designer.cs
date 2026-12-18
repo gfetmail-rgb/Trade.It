@@ -703,6 +703,7 @@ namespace Trade.It
             marketExchangeComboBox = new ComboBox();
             groupBox1 = new GroupBox();
             refreshButtonPortfolio = new Button();
+            label7 = new Label();
             drawingShapesMenu.SuspendLayout();
             mainMenuStrip.SuspendLayout();
             indicatorContextMenuStrip.SuspendLayout();
@@ -2059,6 +2060,7 @@ namespace Trade.It
             // 
             // volumeTrendGroup1
             // 
+            volumeTrendGroup1.Controls.Add(label7);
             volumeTrendGroup1.Controls.Add(volumeTrendAscendingCheckBox1);
             volumeTrendGroup1.Controls.Add(volumeTrendDescendingCheckBox1);
             volumeTrendGroup1.Controls.Add(volumeTrendDaysTextBox);
@@ -2075,7 +2077,7 @@ namespace Trade.It
             // 
             // volumeTrendAscendingCheckBox1
             // 
-            volumeTrendAscendingCheckBox1.Location = new Point(221, 63);
+            volumeTrendAscendingCheckBox1.Location = new Point(190, 65);
             volumeTrendAscendingCheckBox1.Name = "volumeTrendAscendingCheckBox1";
             volumeTrendAscendingCheckBox1.Size = new Size(142, 29);
             volumeTrendAscendingCheckBox1.TabIndex = 0;
@@ -2084,7 +2086,7 @@ namespace Trade.It
             // volumeTrendDescendingCheckBox1
             // 
             volumeTrendDescendingCheckBox1.AutoSize = true;
-            volumeTrendDescendingCheckBox1.Location = new Point(104, 65);
+            volumeTrendDescendingCheckBox1.Location = new Point(58, 67);
             volumeTrendDescendingCheckBox1.Name = "volumeTrendDescendingCheckBox1";
             volumeTrendDescendingCheckBox1.RightToLeft = RightToLeft.Yes;
             volumeTrendDescendingCheckBox1.Size = new Size(118, 29);
@@ -2095,15 +2097,16 @@ namespace Trade.It
             // volumeTrendDaysTextBox
             // 
             volumeTrendDaysTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            volumeTrendDaysTextBox.Location = new Point(42, 65);
+            volumeTrendDaysTextBox.Location = new Point(203, 30);
             volumeTrendDaysTextBox.Name = "volumeTrendDaysTextBox";
-            volumeTrendDaysTextBox.Size = new Size(63, 31);
+            volumeTrendDaysTextBox.Size = new Size(75, 31);
             volumeTrendDaysTextBox.TabIndex = 4;
             volumeTrendDaysTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // volumeTrendDaysLabel
             // 
-            volumeTrendDaysLabel.Location = new Point(8, 61);
+            volumeTrendDaysLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            volumeTrendDaysLabel.Location = new Point(161, 27);
             volumeTrendDaysLabel.Name = "volumeTrendDaysLabel";
             volumeTrendDaysLabel.Size = new Size(37, 31);
             volumeTrendDaysLabel.TabIndex = 5;
@@ -4225,7 +4228,7 @@ namespace Trade.It
             filterCountLabel4.Location = new Point(86, 1066);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(114, 31);
+            filterCountLabel4.Size = new Size(10, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
@@ -4801,6 +4804,16 @@ namespace Trade.It
             refreshButtonPortfolio.Size = new Size(75, 23);
             refreshButtonPortfolio.TabIndex = 0;
             // 
+            // label7
+            // 
+            label7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label7.Location = new Point(303, 28);
+            label7.Name = "label7";
+            label7.Size = new Size(37, 31);
+            label7.TabIndex = 6;
+            label7.Text = "در";
+            label7.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // MainForm
             // 
             ClientSize = new Size(1630, 1009);
@@ -4939,5 +4952,6 @@ namespace Trade.It
         private DataGridViewTextBoxColumn lastTradeColumn;
         private DataGridViewCheckBoxColumn selectColumn;
         private DataGridViewTextBoxColumn volumeColumn;
+        private Label label7;
     }
 }
