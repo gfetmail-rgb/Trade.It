@@ -1549,7 +1549,7 @@ namespace Trade.It
             textBox2.Enabled = false;
             textBox2.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
             textBox2.ForeColor = Color.Brown;
-            textBox2.Location = new Point(22, 876);
+            textBox2.Location = new Point(22, 862);
             textBox2.Multiline = true;
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(339, 29);
@@ -1559,35 +1559,12 @@ namespace Trade.It
             // 
             // filterCountLabel
             // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // filterCountLabel
-            // 
             filterCountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             filterCountLabel.Font = new Font("Segoe UI", 9F);
-            filterCountLabel.Location = new Point(132, 902);
+            filterCountLabel.Location = new Point(164, 901);
             filterCountLabel.Name = "filterCountLabel";
             filterCountLabel.RightToLeft = RightToLeft.Yes;
-            filterCountLabel.Size = new Size(185, 29);
+            filterCountLabel.Size = new Size(194, 29);
             filterCountLabel.TabIndex = 11;
             filterCountLabel.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel.TextAlign = ContentAlignment.MiddleCenter;
@@ -1595,9 +1572,9 @@ namespace Trade.It
             // clearFiltersButton
             // 
             clearFiltersButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            clearFiltersButton.Location = new Point(8, 902);
+            clearFiltersButton.Location = new Point(22, 898);
             clearFiltersButton.Name = "clearFiltersButton";
-            clearFiltersButton.Size = new Size(116, 29);
+            clearFiltersButton.Size = new Size(116, 32);
             clearFiltersButton.TabIndex = 9;
             clearFiltersButton.Text = "پاک کردن همه";
             clearFiltersButton.UseVisualStyleBackColor = true;
@@ -2094,7 +2071,7 @@ namespace Trade.It
             volumeTrendGroup1.Size = new Size(371, 102);
             volumeTrendGroup1.TabIndex = 4;
             volumeTrendGroup1.TabStop = false;
-            volumeTrendGroup1.Text = "روند صعودی حجم در روزهای اخیر";
+            volumeTrendGroup1.Text = "روند صعودی حجم در n روز اخیر";
             // 
             // volumeTrendAscendingCheckBox1
             // 
@@ -4248,7 +4225,7 @@ namespace Trade.It
             filterCountLabel4.Location = new Point(86, 1066);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(140, 31);
+            filterCountLabel4.Size = new Size(114, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
