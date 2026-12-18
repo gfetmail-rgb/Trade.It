@@ -66,8 +66,6 @@ namespace Trade.It
         private Button nameClearButton1 = null!;
         private Button volumeApplyButton1 = null!;
         private Button volumeClearButton1 = null!;
-        private Button volumeTrendApplyButton1 = null!;
-        private Button volumeTrendClearButton1 = null!;
         private Button pastDaysApplyButton1 = null!;
         private Button pastDaysClearButton1 = null!;
         private Button comparisonApplyButton1 = null!;
