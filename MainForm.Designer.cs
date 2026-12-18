@@ -390,17 +390,6 @@ namespace Trade.It
             portfolioLabel = new Label();
             tabPage2 = new TabPage();
             textBox2 = new TextBox();
-            groupBox3 = new GroupBox();
-            label7 = new Label();
-            comparisonApplyButton3 = new Button();
-            comparisonClearButton3 = new Button();
-            comparisonSecondTextBox3 = new TextBox();
-            label8 = new Label();
-            comparisonFirstTextBox3 = new TextBox();
-            label9 = new Label();
-            comparisonFirstComboBox3 = new ComboBox();
-            comparisonOperatorComboBox3 = new ComboBox();
-            comparisonSecondComboBox3 = new ComboBox();
             filterCountLabel = new Label();
             clearFiltersButton = new Button();
             ohlcChangeFilterGroup = new GroupBox();
@@ -726,7 +715,6 @@ namespace Trade.It
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)stocksDataGridView).BeginInit();
             tabPage2.SuspendLayout();
-            groupBox3.SuspendLayout();
             ohlcChangeFilterGroup.SuspendLayout();
             comparisonGroup8.SuspendLayout();
             comparisonGroup7.SuspendLayout();
@@ -1535,7 +1523,6 @@ namespace Trade.It
             // tabPage2
             // 
             tabPage2.Controls.Add(textBox2);
-            tabPage2.Controls.Add(groupBox3);
             tabPage2.Controls.Add(filterCountLabel);
             tabPage2.Controls.Add(clearFiltersButton);
             tabPage2.Controls.Add(ohlcChangeFilterGroup);
@@ -1570,118 +1557,28 @@ namespace Trade.It
             textBox2.Text = " n=0 آخرین کندل یا امروز، n=1 یک کندل قبل یا دیروز";
             textBox2.TextAlign = HorizontalAlignment.Center;
             // 
-            // groupBox3
+            // filterCountLabel
             // 
-            groupBox3.Controls.Add(label7);
-            groupBox3.Controls.Add(comparisonApplyButton3);
-            groupBox3.Controls.Add(comparisonClearButton3);
-            groupBox3.Controls.Add(comparisonSecondTextBox3);
-            groupBox3.Controls.Add(label8);
-            groupBox3.Controls.Add(comparisonFirstTextBox3);
-            groupBox3.Controls.Add(label9);
-            groupBox3.Controls.Add(comparisonFirstComboBox3);
-            groupBox3.Controls.Add(comparisonOperatorComboBox3);
-            groupBox3.Controls.Add(comparisonSecondComboBox3);
-            groupBox3.Dock = DockStyle.Top;
-            groupBox3.Location = new Point(8, 856);
-            groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(371, 111);
-            groupBox3.TabIndex = 10;
-            groupBox3.TabStop = false;
-            groupBox3.Text = "مقایسه قیمت:";
             // 
-            // label7
             // 
-            label7.AutoSize = true;
-            label7.Location = new Point(72, 76);
-            label7.Name = "label7";
-            label7.Size = new Size(80, 25);
-            label7.TabIndex = 0;
-            label7.Text = "کندل قبل";
             // 
-            // comparisonApplyButton3
             // 
-            comparisonApplyButton3.Location = new Point(8, 8);
-            comparisonApplyButton3.Name = "comparisonApplyButton3";
-            comparisonApplyButton3.Size = new Size(52, 30);
-            comparisonApplyButton3.TabIndex = 1;
-            comparisonApplyButton3.Text = "تایید";
-            comparisonApplyButton3.UseVisualStyleBackColor = true;
             // 
-            // comparisonClearButton3
             // 
-            comparisonClearButton3.Location = new Point(64, 8);
-            comparisonClearButton3.Name = "comparisonClearButton3";
-            comparisonClearButton3.Size = new Size(52, 30);
-            comparisonClearButton3.TabIndex = 2;
-            comparisonClearButton3.Text = "پاک";
-            comparisonClearButton3.UseVisualStyleBackColor = true;
             // 
-            // comparisonSecondTextBox3
             // 
-            comparisonSecondTextBox3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            comparisonSecondTextBox3.Location = new Point(156, 74);
-            comparisonSecondTextBox3.Name = "comparisonSecondTextBox3";
-            comparisonSecondTextBox3.Size = new Size(78, 31);
-            comparisonSecondTextBox3.TabIndex = 1;
-            comparisonSecondTextBox3.TextAlign = HorizontalAlignment.Center;
             // 
-            // label8
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(72, 38);
-            label8.Name = "label8";
-            label8.Size = new Size(80, 25);
-            label8.TabIndex = 3;
-            label8.Text = "کندل قبل";
             // 
-            // comparisonFirstTextBox3
             // 
-            comparisonFirstTextBox3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            comparisonFirstTextBox3.Location = new Point(156, 35);
-            comparisonFirstTextBox3.Name = "comparisonFirstTextBox3";
-            comparisonFirstTextBox3.Size = new Size(78, 31);
-            comparisonFirstTextBox3.TabIndex = 4;
-            comparisonFirstTextBox3.TextAlign = HorizontalAlignment.Center;
             // 
-            // label9
             // 
-            label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label9.AutoSize = true;
-            label9.Location = new Point(307, 38);
-            label9.Name = "label9";
-            label9.Size = new Size(55, 25);
-            label9.TabIndex = 5;
-            label9.Text = "قیمت";
             // 
-            // comparisonFirstComboBox3
             // 
-            comparisonFirstComboBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            comparisonFirstComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            comparisonFirstComboBox3.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparisonFirstComboBox3.Location = new Point(234, 34);
-            comparisonFirstComboBox3.Name = "comparisonFirstComboBox3";
-            comparisonFirstComboBox3.Size = new Size(75, 33);
-            comparisonFirstComboBox3.TabIndex = 6;
             // 
-            // comparisonOperatorComboBox3
             // 
-            comparisonOperatorComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            comparisonOperatorComboBox3.Items.AddRange(new object[] { "=", ">", "<" });
-            comparisonOperatorComboBox3.Location = new Point(5, 38);
-            comparisonOperatorComboBox3.Name = "comparisonOperatorComboBox3";
-            comparisonOperatorComboBox3.Size = new Size(65, 33);
-            comparisonOperatorComboBox3.TabIndex = 7;
             // 
-            // comparisonSecondComboBox3
             // 
-            comparisonSecondComboBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            comparisonSecondComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            comparisonSecondComboBox3.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparisonSecondComboBox3.Location = new Point(234, 73);
-            comparisonSecondComboBox3.Name = "comparisonSecondComboBox3";
-            comparisonSecondComboBox3.Size = new Size(75, 33);
-            comparisonSecondComboBox3.TabIndex = 8;
             // 
             // filterCountLabel
             // 
@@ -4955,8 +4852,6 @@ namespace Trade.It
             ((System.ComponentModel.ISupportInitialize)stocksDataGridView).EndInit();
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
-            groupBox3.ResumeLayout(false);
-            groupBox3.PerformLayout();
             ohlcChangeFilterGroup.ResumeLayout(false);
             ohlcChangeFilterGroup.PerformLayout();
             comparisonGroup8.ResumeLayout(false);
@@ -5036,15 +4931,6 @@ namespace Trade.It
         private ComboBox comparisonOperatorComboBox2;
         private ComboBox comparisonSecondComboBox1;
         private Button clearFiltersButton;
-        private GroupBox groupBox3;
-        private Label label7;
-        private TextBox comparisonSecondTextBox3;
-        private Label label8;
-        private TextBox comparisonFirstTextBox3;
-        private Label label9;
-        private ComboBox comparisonFirstComboBox3;
-        private ComboBox comparisonOperatorComboBox3;
-        private ComboBox comparisonSecondComboBox3;
         private Button closeAllChartsToolbarButton;
         private Label label12;
         private Label label11;
