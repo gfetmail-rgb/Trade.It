@@ -59,13 +59,15 @@ namespace Trade.It
         private bool comparisonFilterEventsAttached;
         private bool ohlcChangeFilterEventsAttached;
         private bool filtersApplied;
-        private readonly bool[] filter1GroupApplied = new bool[9];
+        private readonly bool[] filter1GroupApplied = new bool[10];
         private Button statusApplyButton1 = null!;
         private Button statusClearButton1 = null!;
         private Button nameApplyButton1 = null!;
         private Button nameClearButton1 = null!;
         private Button volumeApplyButton1 = null!;
         private Button volumeClearButton1 = null!;
+        private Button volumeTrendApplyButton1 = null!;
+        private Button volumeTrendClearButton1 = null!;
         private Button pastDaysApplyButton1 = null!;
         private Button pastDaysClearButton1 = null!;
         private Button comparisonApplyButton1 = null!;
@@ -174,6 +176,8 @@ namespace Trade.It
             volumeClearButton1.Click += (_, _) => ClearFilter1Group(2);
             candleVolumeRatioApply1.Click += (_, _) => ApplyFilter1Group(8);
             candleVolumeRatioClear1.Click += (_, _) => ClearFilter1Group(8);
+            volumeTrendApplyButton1.Click += (_, _) => ApplyFilter1Group(9);
+            volumeTrendClearButton1.Click += (_, _) => ClearFilter1Group(9);
             pastDaysApplyButton1.Click += (_, _) => ApplyFilter1Group(3);
             pastDaysClearButton1.Click += (_, _) => ClearFilter1Group(3);
             comparisonApplyButton1.Click += (_, _) => ApplyFilter1Group(4);
@@ -2186,6 +2190,7 @@ namespace Trade.It
             var hasStocks = definition?.Symbols?.Any(s => !string.IsNullOrWhiteSpace(s)) == true;
             var hasDate = hasStocks && HasDateColumn(definition);
             var hasVolume = hasStocks && HasVolumeColumn(definition);
+            var hasVolumeTrendData = hasVolume && hasDate;
             var hasClose = hasStocks && GetMappingColumn(definition, "آخرین") > 0;
             var hasHighLow = hasClose &&
                 GetMappingColumn(definition, "بیشترین") > 0 &&
@@ -2196,6 +2201,7 @@ namespace Trade.It
             pastDaysGroup.Enabled = hasStocks && hasDate;
             volumeRatioGroup.Enabled = hasStocks && hasVolume;
             candleVolumeRatioGroup1.Enabled = hasStocks && hasVolume;
+            volumeTrendGroup1.Enabled = hasVolumeTrendData;
             nameFilterGroup.Enabled = hasStocks;
             comparisonGroup7.Enabled = hasStocks;
             comparisonGroup8.Enabled = hasStocks;
@@ -2249,6 +2255,11 @@ namespace Trade.It
                 if (!ValidateCandleVolumeRatioFilter())
                     return;
             }
+            else if (filterIndex == 9)
+            {
+                if (!ValidateVolumeTrendFilter())
+                    return;
+            }
             else if (!ValidateFilterInputs(false, null, filterIndex))
             {
                 return;
@@ -2299,6 +2310,9 @@ namespace Trade.It
                         candleVolumeRatioThreshold1.Text = string.Empty;
                         candleVolumeRatioOperator1.SelectedIndex = -1;
                         break;
+                    case 9:
+                        volumeTrendDaysTextBox.Clear();
+                        break;
                 }
             }
             finally
@@ -2318,6 +2332,7 @@ namespace Trade.It
             ConfigureFilter1Group(nameFilterGroup, nameApplyButton1, nameClearButton1, filter1GroupApplied[1]);
             ConfigureFilter1Group(volumeRatioGroup, volumeApplyButton1, volumeClearButton1, filter1GroupApplied[2]);
             ConfigureFilter1Group(candleVolumeRatioGroup1, candleVolumeRatioApply1, candleVolumeRatioClear1, filter1GroupApplied[8]);
+            ConfigureFilter1Group(volumeTrendGroup1, volumeTrendApplyButton1, volumeTrendClearButton1, filter1GroupApplied[9]);
             ConfigureFilter1Group(pastDaysGroup, pastDaysApplyButton1, pastDaysClearButton1, filter1GroupApplied[3]);
             ConfigureFilter1Group(comparisonGroup7, comparisonApplyButton1, comparisonClearButton1, filter1GroupApplied[4]);
             ConfigureFilter1Group(comparisonGroup8, comparisonApplyButton2, comparisonClearButton2, filter1GroupApplied[5]);
@@ -2539,6 +2554,8 @@ namespace Trade.It
                 filtered = ApplyVolumeRatioFilter(filtered, definition, filterContext);
             if (filter1GroupApplied[8])
                 filtered = ApplyCandleVolumeRatioFilter(filtered, definition, filterContext);
+            if (filter1GroupApplied[9])
+                filtered = ApplyVolumeTrendFilter(filtered, definition, filterContext);
             if (filter1GroupApplied[3])
                 filtered = ApplyPastDaysFilter(filtered, definition, filterContext);
             if (filter1GroupApplied[4])
