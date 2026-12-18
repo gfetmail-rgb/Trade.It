@@ -2221,9 +2221,9 @@ namespace Trade.It
             // volumeTrendDaysTextBox
             // 
             volumeTrendDaysTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            volumeTrendDaysTextBox.Location = new Point(51, 63);
+            volumeTrendDaysTextBox.Location = new Point(42, 65);
             volumeTrendDaysTextBox.Name = "volumeTrendDaysTextBox";
-            volumeTrendDaysTextBox.Size = new Size(49, 31);
+            volumeTrendDaysTextBox.Size = new Size(63, 31);
             volumeTrendDaysTextBox.TabIndex = 4;
             volumeTrendDaysTextBox.TextAlign = HorizontalAlignment.Center;
             // 
@@ -2231,7 +2231,7 @@ namespace Trade.It
             // 
             volumeTrendDaysLabel.Location = new Point(8, 61);
             volumeTrendDaysLabel.Name = "volumeTrendDaysLabel";
-            volumeTrendDaysLabel.Size = new Size(51, 31);
+            volumeTrendDaysLabel.Size = new Size(37, 31);
             volumeTrendDaysLabel.TabIndex = 5;
             volumeTrendDaysLabel.Text = "روز";
             volumeTrendDaysLabel.TextAlign = ContentAlignment.MiddleCenter;
@@ -4351,7 +4351,7 @@ namespace Trade.It
             filterCountLabel4.Location = new Point(86, 1066);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(166, 31);
+            filterCountLabel4.Size = new Size(140, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
