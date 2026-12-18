@@ -24,6 +24,8 @@ namespace Trade.It
         private CheckBox ichimokuPriceAboveCloud4 = null!;
         private CheckBox ichimokuPriceInsideCloud4 = null!;
         private CheckBox ichimokuPriceBelowCloud4 = null!;
+        private CheckBox ichimokuPriceExitedCloudAbove4 = null!;
+        private CheckBox ichimokuPriceExitedCloudBelow4 = null!;
         private CheckBox ichimokuPriceAboveKijun4 = null!;
         private CheckBox ichimokuPriceBelowKijun4 = null!;
         private CheckBox ichimokuBullishCloud4 = null!;
@@ -121,7 +123,8 @@ namespace Trade.It
                     break;
                 case 2:
                     hasConditions = ichimokuPriceAboveCloud4.Checked || ichimokuPriceInsideCloud4.Checked ||
-                        ichimokuPriceBelowCloud4.Checked || ichimokuPriceAboveKijun4.Checked ||
+                        ichimokuPriceBelowCloud4.Checked || ichimokuPriceExitedCloudAbove4.Checked ||
+                        ichimokuPriceExitedCloudBelow4.Checked || ichimokuPriceAboveKijun4.Checked ||
                         ichimokuPriceBelowKijun4.Checked || ichimokuBullishCloud4.Checked ||
                         ichimokuBearishCloud4.Checked || ichimokuFutureBullishCloud4.Checked ||
                         ichimokuFutureBearishCloud4.Checked || ichimokuTenkanAboveKijun4.Checked ||
@@ -228,6 +231,8 @@ namespace Trade.It
             ichimokuPriceAboveCloud4.Checked = false;
             ichimokuPriceInsideCloud4.Checked = false;
             ichimokuPriceBelowCloud4.Checked = false;
+            ichimokuPriceExitedCloudAbove4.Checked = false;
+            ichimokuPriceExitedCloudBelow4.Checked = false;
             ichimokuPriceAboveKijun4.Checked = false;
             ichimokuPriceBelowKijun4.Checked = false;
             ichimokuBullishCloud4.Checked = false;
@@ -364,6 +369,8 @@ namespace Trade.It
             if (!ichimokuFilterEnabled4.Checked || (!ichimokuPriceAboveCloud4.Checked &&
                 !ichimokuPriceInsideCloud4.Checked &&
                 !ichimokuPriceBelowCloud4.Checked &&
+                !ichimokuPriceExitedCloudAbove4.Checked &&
+                !ichimokuPriceExitedCloudBelow4.Checked &&
                 !ichimokuPriceAboveKijun4.Checked &&
                 !ichimokuPriceBelowKijun4.Checked &&
                 !ichimokuBullishCloud4.Checked &&
@@ -390,7 +397,8 @@ namespace Trade.It
                     rows, highColumn, lowColumn, closeColumn,
                     out var close, out var tenkan, out var kijun,
                     out var currentSpanA, out var currentSpanB,
-                    out var futureSpanA, out var futureSpanB))
+                    out var futureSpanA, out var futureSpanB,
+                    out var previousClose, out var previousSpanA, out var previousSpanB))
                     return false;
 
                 var cloudTop = Math.Max(currentSpanA, currentSpanB);
@@ -402,6 +410,18 @@ namespace Trade.It
                     (close < cloudBottom || close > cloudTop))
                     return false;
                 if (ichimokuPriceBelowCloud4.Checked && close >= cloudBottom)
+                    return false;
+                if (ichimokuPriceExitedCloudAbove4.Checked &&
+                    (!double.IsFinite(previousClose) || !double.IsFinite(previousSpanA) ||
+                     !double.IsFinite(previousSpanB) ||
+                     previousClose < Math.Min(previousSpanA, previousSpanB) ||
+                     previousClose > Math.Max(previousSpanA, previousSpanB) || close <= cloudTop))
+                    return false;
+                if (ichimokuPriceExitedCloudBelow4.Checked &&
+                    (!double.IsFinite(previousClose) || !double.IsFinite(previousSpanA) ||
+                     !double.IsFinite(previousSpanB) ||
+                     previousClose < Math.Min(previousSpanA, previousSpanB) ||
+                     previousClose > Math.Max(previousSpanA, previousSpanB) || close >= cloudBottom))
                     return false;
                 if (ichimokuPriceAboveKijun4.Checked && close <= kijun)
                     return false;
@@ -435,10 +455,14 @@ namespace Trade.It
             out double currentSenkouA,
             out double currentSenkouB,
             out double futureSenkouA,
-            out double futureSenkouB)
+            out double futureSenkouB,
+            out double previousClose,
+            out double previousSenkouA,
+            out double previousSenkouB)
         {
             close = tenkan = kijun = currentSenkouA = currentSenkouB =
                 futureSenkouA = futureSenkouB = 0;
+            previousClose = previousSenkouA = previousSenkouB = double.NaN;
 
             // Standard Ichimoku periods: Tenkan 9, Kijun 26, Senkou B 52.
             // The cloud visible at the current candle was calculated 26 candles earlier.
@@ -479,6 +503,19 @@ namespace Trade.It
 
             currentSenkouA = (cloudTenkan + cloudKijun) / 2.0;
             futureSenkouA = (tenkan + kijun) / 2.0;
+
+            // Cloud boundaries and closing price on the preceding candle.
+            if (current >= displacement + 52)
+            {
+                var previousCloudSourceIndex = current - 1 - displacement;
+                if (TryIchimokuMidpoint(highs, lows, previousCloudSourceIndex, 9, out var previousCloudTenkan) &&
+                    TryIchimokuMidpoint(highs, lows, previousCloudSourceIndex, 26, out var previousCloudKijun) &&
+                    TryIchimokuMidpoint(highs, lows, previousCloudSourceIndex, 52, out previousSenkouB))
+                {
+                    previousClose = closes[current - 1];
+                    previousSenkouA = (previousCloudTenkan + previousCloudKijun) / 2.0;
+                }
+            }
 
             return double.IsFinite(close) &&
                    double.IsFinite(tenkan) &&
