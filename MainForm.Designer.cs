@@ -638,6 +638,8 @@ namespace Trade.It
             aoRed4 = new CheckBox();
             aoAboveZero4 = new CheckBox();
             aoBelowZero4 = new CheckBox();
+            aoCrossAboveZero4 = new CheckBox();
+            aoCrossBelowZero4 = new CheckBox();
             aoApplyButton4 = new Button();
             aoClearButton4 = new Button();
             filterCountLabel4 = new Label();
@@ -3713,7 +3715,7 @@ namespace Trade.It
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
             stochRsiFilterGroup4.Controls.Add(stochRsiApplyButton4);
             stochRsiFilterGroup4.Controls.Add(stochRsiClearButton4);
-            stochRsiFilterGroup4.Location = new Point(8, 768);
+            stochRsiFilterGroup4.Location = new Point(8, 798);
             stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
             stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
             stochRsiFilterGroup4.Size = new Size(365, 378);
@@ -3889,7 +3891,7 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuApplyButton4);
             ichimokuFilterGroup4.Controls.Add(ichimokuClearButton4);
-            ichimokuFilterGroup4.Location = new Point(8, 401);
+            ichimokuFilterGroup4.Location = new Point(8, 431);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
             ichimokuFilterGroup4.Size = new Size(365, 363);
@@ -4044,7 +4046,7 @@ namespace Trade.It
             macdFilterGroup4.Controls.Add(macdBelowZero4);
             macdFilterGroup4.Controls.Add(macdApplyButton4);
             macdFilterGroup4.Controls.Add(macdClearButton4);
-            macdFilterGroup4.Location = new Point(8, 208);
+            macdFilterGroup4.Location = new Point(8, 238);
             macdFilterGroup4.Name = "macdFilterGroup4";
             macdFilterGroup4.RightToLeft = RightToLeft.Yes;
             macdFilterGroup4.Size = new Size(365, 188);
@@ -4120,12 +4122,14 @@ namespace Trade.It
             aoFilterGroup4.Controls.Add(aoRed4);
             aoFilterGroup4.Controls.Add(aoAboveZero4);
             aoFilterGroup4.Controls.Add(aoBelowZero4);
+            aoFilterGroup4.Controls.Add(aoCrossAboveZero4);
+            aoFilterGroup4.Controls.Add(aoCrossBelowZero4);
             aoFilterGroup4.Controls.Add(aoApplyButton4);
             aoFilterGroup4.Controls.Add(aoClearButton4);
             aoFilterGroup4.Location = new Point(8, 8);
             aoFilterGroup4.Name = "aoFilterGroup4";
             aoFilterGroup4.RightToLeft = RightToLeft.Yes;
-            aoFilterGroup4.Size = new Size(365, 193);
+            aoFilterGroup4.Size = new Size(365, 223);
             aoFilterGroup4.TabIndex = 0;
             aoFilterGroup4.TabStop = false;
             aoFilterGroup4.Text = "AO";
@@ -4166,13 +4170,35 @@ namespace Trade.It
             // aoBelowZero4
             // 
             aoBelowZero4.AutoSize = true;
-            aoBelowZero4.Location = new Point(83, 154);
+            aoBelowZero4.Location = new Point(83, 136);
             aoBelowZero4.Name = "aoBelowZero4";
             aoBelowZero4.RightToLeft = RightToLeft.Yes;
             aoBelowZero4.Size = new Size(268, 29);
             aoBelowZero4.TabIndex = 3;
             aoBelowZero4.Text = "مقدار اندیکاتور پایین صفر باشد";
             aoBelowZero4.UseVisualStyleBackColor = true;
+            // 
+            // aoCrossAboveZero4
+            // 
+            aoCrossAboveZero4.AutoSize = true;
+            aoCrossAboveZero4.Location = new Point(55, 163);
+            aoCrossAboveZero4.Name = "aoCrossAboveZero4";
+            aoCrossAboveZero4.RightToLeft = RightToLeft.Yes;
+            aoCrossAboveZero4.Size = new Size(296, 29);
+            aoCrossAboveZero4.TabIndex = 4;
+            aoCrossAboveZero4.Text = "عبور از زیر صفر به بالای صفر در آخرین کندل";
+            aoCrossAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // aoCrossBelowZero4
+            // 
+            aoCrossBelowZero4.AutoSize = true;
+            aoCrossBelowZero4.Location = new Point(55, 190);
+            aoCrossBelowZero4.Name = "aoCrossBelowZero4";
+            aoCrossBelowZero4.RightToLeft = RightToLeft.Yes;
+            aoCrossBelowZero4.Size = new Size(296, 29);
+            aoCrossBelowZero4.TabIndex = 5;
+            aoCrossBelowZero4.Text = "عبور از بالای صفر به زیر صفر در آخرین کندل";
+            aoCrossBelowZero4.UseVisualStyleBackColor = true;
             // 
             // aoApplyButton4
             // 
