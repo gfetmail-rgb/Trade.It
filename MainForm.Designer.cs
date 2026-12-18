@@ -631,6 +631,8 @@ namespace Trade.It
             macdFalling4 = new CheckBox();
             macdAboveZero4 = new CheckBox();
             macdBelowZero4 = new CheckBox();
+            macdCrossAboveZero4 = new CheckBox();
+            macdCrossBelowZero4 = new CheckBox();
             macdApplyButton4 = new Button();
             macdClearButton4 = new Button();
             aoFilterGroup4 = new GroupBox();
@@ -3715,7 +3717,7 @@ namespace Trade.It
             stochRsiFilterGroup4.Controls.Add(stochRsiBearishCrossAbove80_4);
             stochRsiFilterGroup4.Controls.Add(stochRsiApplyButton4);
             stochRsiFilterGroup4.Controls.Add(stochRsiClearButton4);
-            stochRsiFilterGroup4.Location = new Point(8, 798);
+            stochRsiFilterGroup4.Location = new Point(8, 862);
             stochRsiFilterGroup4.Name = "stochRsiFilterGroup4";
             stochRsiFilterGroup4.RightToLeft = RightToLeft.Yes;
             stochRsiFilterGroup4.Size = new Size(365, 378);
@@ -3891,7 +3893,7 @@ namespace Trade.It
             ichimokuFilterGroup4.Controls.Add(ichimokuTenkanBelowKijun4);
             ichimokuFilterGroup4.Controls.Add(ichimokuApplyButton4);
             ichimokuFilterGroup4.Controls.Add(ichimokuClearButton4);
-            ichimokuFilterGroup4.Location = new Point(8, 431);
+            ichimokuFilterGroup4.Location = new Point(8, 495);
             ichimokuFilterGroup4.Name = "ichimokuFilterGroup4";
             ichimokuFilterGroup4.RightToLeft = RightToLeft.Yes;
             ichimokuFilterGroup4.Size = new Size(365, 363);
@@ -4044,12 +4046,14 @@ namespace Trade.It
             macdFilterGroup4.Controls.Add(macdFalling4);
             macdFilterGroup4.Controls.Add(macdAboveZero4);
             macdFilterGroup4.Controls.Add(macdBelowZero4);
+            macdFilterGroup4.Controls.Add(macdCrossAboveZero4);
+            macdFilterGroup4.Controls.Add(macdCrossBelowZero4);
             macdFilterGroup4.Controls.Add(macdApplyButton4);
             macdFilterGroup4.Controls.Add(macdClearButton4);
             macdFilterGroup4.Location = new Point(8, 238);
             macdFilterGroup4.Name = "macdFilterGroup4";
             macdFilterGroup4.RightToLeft = RightToLeft.Yes;
-            macdFilterGroup4.Size = new Size(365, 188);
+            macdFilterGroup4.Size = new Size(365, 252);
             macdFilterGroup4.TabIndex = 1;
             macdFilterGroup4.TabStop = false;
             macdFilterGroup4.Text = "MACD (12, 26, 9)";
@@ -4084,7 +4088,7 @@ namespace Trade.It
             macdAboveZero4.RightToLeft = RightToLeft.Yes;
             macdAboveZero4.Size = new Size(245, 29);
             macdAboveZero4.TabIndex = 2;
-            macdAboveZero4.Text = "میله‌ها بالای خط صفر باشند";
+            macdAboveZero4.Text = "آخرین میله بالای خط صفر باشد";
             macdAboveZero4.UseVisualStyleBackColor = true;
             // 
             // macdBelowZero4
@@ -4095,8 +4099,30 @@ namespace Trade.It
             macdBelowZero4.RightToLeft = RightToLeft.Yes;
             macdBelowZero4.Size = new Size(244, 29);
             macdBelowZero4.TabIndex = 3;
-            macdBelowZero4.Text = "میله‌ها پایین خط صفر باشند";
+            macdBelowZero4.Text = "آخرین میله پایین خط صفر باشد";
             macdBelowZero4.UseVisualStyleBackColor = true;
+            // 
+            // macdCrossAboveZero4
+            // 
+            macdCrossAboveZero4.AutoSize = true;
+            macdCrossAboveZero4.Location = new Point(45, 186);
+            macdCrossAboveZero4.Name = "macdCrossAboveZero4";
+            macdCrossAboveZero4.RightToLeft = RightToLeft.Yes;
+            macdCrossAboveZero4.Size = new Size(307, 29);
+            macdCrossAboveZero4.TabIndex = 4;
+            macdCrossAboveZero4.Text = "عبور آخرین میله از زیر صفر به بالای صفر";
+            macdCrossAboveZero4.UseVisualStyleBackColor = true;
+            // 
+            // macdCrossBelowZero4
+            // 
+            macdCrossBelowZero4.AutoSize = true;
+            macdCrossBelowZero4.Location = new Point(45, 218);
+            macdCrossBelowZero4.Name = "macdCrossBelowZero4";
+            macdCrossBelowZero4.RightToLeft = RightToLeft.Yes;
+            macdCrossBelowZero4.Size = new Size(307, 29);
+            macdCrossBelowZero4.TabIndex = 5;
+            macdCrossBelowZero4.Text = "عبور آخرین میله از بالای صفر به زیر صفر";
+            macdCrossBelowZero4.UseVisualStyleBackColor = true;
             // 
             // macdApplyButton4
             // 
