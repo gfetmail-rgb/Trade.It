@@ -632,6 +632,7 @@ namespace Trade.It
             macdFilterGroup4 = new GroupBox();
             macdRising4 = new CheckBox();
             macdFalling4 = new CheckBox();
+            macdAboveZero4 = new CheckBox();
             macdBelowZero4 = new CheckBox();
             macdCrossAboveZero4 = new CheckBox();
             macdCrossBelowZero4 = new CheckBox();
@@ -4064,6 +4065,7 @@ namespace Trade.It
             // 
             macdFilterGroup4.Controls.Add(macdRising4);
             macdFilterGroup4.Controls.Add(macdFalling4);
+            macdFilterGroup4.Controls.Add(macdAboveZero4);
             macdFilterGroup4.Controls.Add(macdBelowZero4);
             macdFilterGroup4.Controls.Add(macdCrossAboveZero4);
             macdFilterGroup4.Controls.Add(macdCrossBelowZero4);
@@ -4098,6 +4100,17 @@ namespace Trade.It
             macdFalling4.TabIndex = 1;
             macdFalling4.Text = "میله نزولی";
             macdFalling4.UseVisualStyleBackColor = true;
+            // 
+            // macdAboveZero4
+            // 
+            macdAboveZero4.AutoSize = true;
+            macdAboveZero4.Location = new Point(58, 75);
+            macdAboveZero4.Name = "macdAboveZero4";
+            macdAboveZero4.RightToLeft = RightToLeft.Yes;
+            macdAboveZero4.Size = new Size(190, 29);
+            macdAboveZero4.TabIndex = 2;
+            macdAboveZero4.Text = "آخرین میله بالای خط صفر";
+            macdAboveZero4.UseVisualStyleBackColor = true;
             // 
             // macdBelowZero4
             // 
