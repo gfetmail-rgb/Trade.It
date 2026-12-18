@@ -17,6 +17,8 @@ namespace Trade.It
         private CheckBox macdFalling4 = null!;
         private CheckBox macdAboveZero4 = null!;
         private CheckBox macdBelowZero4 = null!;
+        private CheckBox macdCrossAboveZero4 = null!;
+        private CheckBox macdCrossBelowZero4 = null!;
         private GroupBox ichimokuFilterGroup4 = null!;
         private CheckBox ichimokuFilterEnabled4 = null!;
         private CheckBox ichimokuPriceAboveCloud4 = null!;
@@ -112,7 +114,8 @@ namespace Trade.It
                     break;
                 case 1:
                     hasConditions = macdRising4.Checked || macdFalling4.Checked ||
-                        macdAboveZero4.Checked || macdBelowZero4.Checked;
+                        macdAboveZero4.Checked || macdBelowZero4.Checked ||
+                        macdCrossAboveZero4.Checked || macdCrossBelowZero4.Checked;
                     groupName = "MACD";
                     focusControl = macdRising4;
                     break;
@@ -201,6 +204,8 @@ namespace Trade.It
             macdFalling4.Checked = false;
             macdAboveZero4.Checked = false;
             macdBelowZero4.Checked = false;
+            macdCrossAboveZero4.Checked = false;
+            macdCrossBelowZero4.Checked = false;
         }
 
         private void ClearStochRsiControls4()
@@ -298,7 +303,8 @@ namespace Trade.It
             FilterRunContext context)
         {
             if (!macdFilterEnabled4.Checked || (!macdRising4.Checked && !macdFalling4.Checked &&
-                !macdAboveZero4.Checked && !macdBelowZero4.Checked))
+                !macdAboveZero4.Checked && !macdBelowZero4.Checked &&
+                !macdCrossAboveZero4.Checked && !macdCrossBelowZero4.Checked))
                 return symbols;
 
             var closeColumn = GetMappingColumn(definition, "آخرین");
@@ -340,6 +346,10 @@ namespace Trade.It
                 if (macdAboveZero4.Checked && currentHistogram <= 0)
                     return false;
                 if (macdBelowZero4.Checked && currentHistogram >= 0)
+                    return false;
+                if (macdCrossAboveZero4.Checked && !(previousHistogram < 0 && currentHistogram > 0))
+                    return false;
+                if (macdCrossBelowZero4.Checked && !(previousHistogram > 0 && currentHistogram < 0))
                     return false;
 
                 return true;
