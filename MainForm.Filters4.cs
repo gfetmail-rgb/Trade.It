@@ -15,6 +15,7 @@ namespace Trade.It
         private CheckBox macdFilterEnabled4 = null!;
         private CheckBox macdRising4 = null!;
         private CheckBox macdFalling4 = null!;
+        private CheckBox macdAboveZero4 = null!;
         private CheckBox macdBelowZero4 = null!;
         private CheckBox macdCrossAboveZero4 = null!;
         private CheckBox macdCrossBelowZero4 = null!;
