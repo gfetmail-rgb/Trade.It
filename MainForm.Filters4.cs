@@ -26,6 +26,8 @@ namespace Trade.It
         private CheckBox ichimokuPriceBelowCloud4 = null!;
         private CheckBox ichimokuPriceExitedCloudAbove4 = null!;
         private CheckBox ichimokuPriceExitedCloudBelow4 = null!;
+        private CheckBox ichimokuPriceEnteredCloudFromAbove4 = null!;
+        private CheckBox ichimokuPriceEnteredCloudFromBelow4 = null!;
         private CheckBox ichimokuPriceAboveKijun4 = null!;
         private CheckBox ichimokuPriceBelowKijun4 = null!;
         private CheckBox ichimokuBullishCloud4 = null!;
@@ -124,7 +126,9 @@ namespace Trade.It
                 case 2:
                     hasConditions = ichimokuPriceAboveCloud4.Checked || ichimokuPriceInsideCloud4.Checked ||
                         ichimokuPriceBelowCloud4.Checked || ichimokuPriceExitedCloudAbove4.Checked ||
-                        ichimokuPriceExitedCloudBelow4.Checked || ichimokuPriceAboveKijun4.Checked ||
+                        ichimokuPriceExitedCloudBelow4.Checked ||
+                        ichimokuPriceEnteredCloudFromAbove4.Checked ||
+                        ichimokuPriceEnteredCloudFromBelow4.Checked || ichimokuPriceAboveKijun4.Checked ||
                         ichimokuPriceBelowKijun4.Checked || ichimokuBullishCloud4.Checked ||
                         ichimokuBearishCloud4.Checked || ichimokuFutureBullishCloud4.Checked ||
                         ichimokuFutureBearishCloud4.Checked || ichimokuTenkanAboveKijun4.Checked ||
@@ -233,6 +237,8 @@ namespace Trade.It
             ichimokuPriceBelowCloud4.Checked = false;
             ichimokuPriceExitedCloudAbove4.Checked = false;
             ichimokuPriceExitedCloudBelow4.Checked = false;
+            ichimokuPriceEnteredCloudFromAbove4.Checked = false;
+            ichimokuPriceEnteredCloudFromBelow4.Checked = false;
             ichimokuPriceAboveKijun4.Checked = false;
             ichimokuPriceBelowKijun4.Checked = false;
             ichimokuBullishCloud4.Checked = false;
@@ -371,6 +377,8 @@ namespace Trade.It
                 !ichimokuPriceBelowCloud4.Checked &&
                 !ichimokuPriceExitedCloudAbove4.Checked &&
                 !ichimokuPriceExitedCloudBelow4.Checked &&
+                !ichimokuPriceEnteredCloudFromAbove4.Checked &&
+                !ichimokuPriceEnteredCloudFromBelow4.Checked &&
                 !ichimokuPriceAboveKijun4.Checked &&
                 !ichimokuPriceBelowKijun4.Checked &&
                 !ichimokuBullishCloud4.Checked &&
@@ -422,6 +430,18 @@ namespace Trade.It
                      !double.IsFinite(previousSpanB) ||
                      previousClose < Math.Min(previousSpanA, previousSpanB) ||
                      previousClose > Math.Max(previousSpanA, previousSpanB) || close >= cloudBottom))
+                    return false;
+                if (ichimokuPriceEnteredCloudFromAbove4.Checked &&
+                    (!double.IsFinite(previousClose) || !double.IsFinite(previousSpanA) ||
+                     !double.IsFinite(previousSpanB) ||
+                     previousClose <= Math.Max(previousSpanA, previousSpanB) ||
+                     close < cloudBottom || close > cloudTop))
+                    return false;
+                if (ichimokuPriceEnteredCloudFromBelow4.Checked &&
+                    (!double.IsFinite(previousClose) || !double.IsFinite(previousSpanA) ||
+                     !double.IsFinite(previousSpanB) ||
+                     previousClose >= Math.Min(previousSpanA, previousSpanB) ||
+                     close < cloudBottom || close > cloudTop))
                     return false;
                 if (ichimokuPriceAboveKijun4.Checked && close <= kijun)
                     return false;
