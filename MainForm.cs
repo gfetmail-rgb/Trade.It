@@ -3759,5 +3759,15 @@ namespace Trade.It
         {
 
         }
+
+        private void ichimokuPriceAboveCloud4_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void clearAllFiltersButton4_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
