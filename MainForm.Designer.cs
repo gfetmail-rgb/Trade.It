@@ -205,6 +205,11 @@ namespace Trade.It
         private System.Windows.Forms.Label candleVolumeRatioLabel1;
         private System.Windows.Forms.Button candleVolumeRatioApply1;
         private System.Windows.Forms.Button candleVolumeRatioClear1;
+        private System.Windows.Forms.GroupBox volumeTrendGroup1;
+        private System.Windows.Forms.TextBox volumeTrendDaysTextBox;
+        private System.Windows.Forms.Label volumeTrendDaysLabel;
+        private System.Windows.Forms.Button volumeTrendApplyButton1;
+        private System.Windows.Forms.Button volumeTrendClearButton1;
         private System.Windows.Forms.TextBox volumeRatioTextBox;
         private System.Windows.Forms.ComboBox volumeRatioOperatorComboBox;
         private System.Windows.Forms.GroupBox pastDaysGroup;
@@ -442,6 +447,11 @@ namespace Trade.It
             candleVolumeRatioOperator1 = new ComboBox();
             candleVolumeRatioApply1 = new Button();
             candleVolumeRatioClear1 = new Button();
+            volumeTrendGroup1 = new GroupBox();
+            volumeTrendDaysTextBox = new TextBox();
+            volumeTrendDaysLabel = new Label();
+            volumeTrendApplyButton1 = new Button();
+            volumeTrendClearButton1 = new Button();
             volumeRatioGroup = new GroupBox();
             label2 = new Label();
             volumeApplyButton1 = new Button();
@@ -710,6 +720,7 @@ namespace Trade.It
             comparisonGroup7.SuspendLayout();
             pastDaysGroup.SuspendLayout();
             candleVolumeRatioGroup1.SuspendLayout();
+            volumeTrendGroup1.SuspendLayout();
             volumeRatioGroup.SuspendLayout();
             nameFilterGroup.SuspendLayout();
             tradingStatusGroup.SuspendLayout();
@@ -1518,6 +1529,7 @@ namespace Trade.It
             tabPage2.Controls.Add(comparisonGroup7);
             tabPage2.Controls.Add(pastDaysGroup);
             tabPage2.Controls.Add(candleVolumeRatioGroup1);
+            tabPage2.Controls.Add(volumeTrendGroup1);
             tabPage2.Controls.Add(volumeRatioGroup);
             tabPage2.Controls.Add(nameFilterGroup);
             tabPage2.Controls.Add(tradingStatusGroup);
@@ -2075,6 +2087,56 @@ namespace Trade.It
             pastDaysStatusComboBox.Name = "pastDaysStatusComboBox";
             pastDaysStatusComboBox.Size = new Size(127, 33);
             pastDaysStatusComboBox.TabIndex = 3;
+            // 
+            // volumeTrendGroup1
+            // 
+            volumeTrendGroup1.Controls.Add(volumeTrendDaysTextBox);
+            volumeTrendGroup1.Controls.Add(volumeTrendDaysLabel);
+            volumeTrendGroup1.Controls.Add(volumeTrendApplyButton1);
+            volumeTrendGroup1.Controls.Add(volumeTrendClearButton1);
+            volumeTrendGroup1.Dock = DockStyle.Top;
+            volumeTrendGroup1.Location = new Point(8, 331);
+            volumeTrendGroup1.Name = "volumeTrendGroup1";
+            volumeTrendGroup1.Size = new Size(371, 85);
+            volumeTrendGroup1.TabIndex = 4;
+            volumeTrendGroup1.TabStop = false;
+            volumeTrendGroup1.Text = "روند صعودی حجم در روزهای اخیر";
+            // 
+            // volumeTrendDaysTextBox
+            // 
+            volumeTrendDaysTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            volumeTrendDaysTextBox.Location = new Point(282, 44);
+            volumeTrendDaysTextBox.Name = "volumeTrendDaysTextBox";
+            volumeTrendDaysTextBox.Size = new Size(68, 31);
+            volumeTrendDaysTextBox.TabIndex = 3;
+            volumeTrendDaysTextBox.TextAlign = HorizontalAlignment.Center;
+            // 
+            // volumeTrendDaysLabel
+            // 
+            volumeTrendDaysLabel.Location = new Point(151, 44);
+            volumeTrendDaysLabel.Name = "volumeTrendDaysLabel";
+            volumeTrendDaysLabel.Size = new Size(121, 31);
+            volumeTrendDaysLabel.TabIndex = 4;
+            volumeTrendDaysLabel.Text = "روز (امروز = ۰)";
+            volumeTrendDaysLabel.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // volumeTrendApplyButton1
+            // 
+            volumeTrendApplyButton1.Location = new Point(8, 8);
+            volumeTrendApplyButton1.Name = "volumeTrendApplyButton1";
+            volumeTrendApplyButton1.Size = new Size(52, 30);
+            volumeTrendApplyButton1.TabIndex = 0;
+            volumeTrendApplyButton1.Text = "تایید";
+            volumeTrendApplyButton1.UseVisualStyleBackColor = true;
+            // 
+            // volumeTrendClearButton1
+            // 
+            volumeTrendClearButton1.Location = new Point(64, 8);
+            volumeTrendClearButton1.Name = "volumeTrendClearButton1";
+            volumeTrendClearButton1.Size = new Size(52, 30);
+            volumeTrendClearButton1.TabIndex = 1;
+            volumeTrendClearButton1.Text = "پاک";
+            volumeTrendClearButton1.UseVisualStyleBackColor = true;
             // 
             // candleVolumeRatioGroup1
             // 
@@ -4769,6 +4831,8 @@ namespace Trade.It
             comparisonGroup7.PerformLayout();
             pastDaysGroup.ResumeLayout(false);
             pastDaysGroup.PerformLayout();
+            volumeTrendGroup1.ResumeLayout(false);
+            volumeTrendGroup1.PerformLayout();
             candleVolumeRatioGroup1.ResumeLayout(false);
             candleVolumeRatioGroup1.PerformLayout();
             volumeRatioGroup.ResumeLayout(false);
