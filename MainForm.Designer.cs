@@ -295,7 +295,7 @@ namespace Trade.It
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             chartToolsToolTip = new ToolTip(components);
             drawTrendLineButton = new Button();
             drawTrendChannelButton = new Button();
@@ -1469,8 +1469,8 @@ namespace Trade.It
             // 
             // volumeColumn
             // 
-            dataGridViewCellStyle5.Format = "N0";
-            volumeColumn.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Format = "N0";
+            volumeColumn.DefaultCellStyle = dataGridViewCellStyle2;
             volumeColumn.HeaderText = "حجم";
             volumeColumn.MinimumWidth = 8;
             volumeColumn.Name = "volumeColumn";
@@ -2191,7 +2191,7 @@ namespace Trade.It
             volumeTrendGroup1.Size = new Size(371, 85);
             volumeTrendGroup1.TabIndex = 4;
             volumeTrendGroup1.TabStop = false;
-            volumeTrendGroup1.Text = "روند صعودی حجم در روزهای اخیر";
+            volumeTrendGroup1.Text = "روند حجم در n روز اخیر";
             // 
             // volumeTrendDaysTextBox
             // 
@@ -2427,7 +2427,7 @@ namespace Trade.It
             // filterCountLabel2
             // 
             filterCountLabel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            filterCountLabel2.Location = new Point(132, 895);
+            filterCountLabel2.Location = new Point(114, 832);
             filterCountLabel2.Name = "filterCountLabel2";
             filterCountLabel2.Size = new Size(180, 36);
             filterCountLabel2.TabIndex = 11;
@@ -2437,7 +2437,7 @@ namespace Trade.It
             // clearAllFiltersButton2
             // 
             clearAllFiltersButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            clearAllFiltersButton2.Location = new Point(8, 895);
+            clearAllFiltersButton2.Location = new Point(147, 793);
             clearAllFiltersButton2.Name = "clearAllFiltersButton2";
             clearAllFiltersButton2.Size = new Size(116, 36);
             clearAllFiltersButton2.TabIndex = 12;
@@ -2456,7 +2456,7 @@ namespace Trade.It
             comparisonRangeGroup4.Controls.Add(comparisonRangeApplyButton4);
             comparisonRangeGroup4.Controls.Add(comparisonRangeClearButton4);
             comparisonRangeGroup4.Dock = DockStyle.Top;
-            comparisonRangeGroup4.Location = new Point(8, 680);
+            comparisonRangeGroup4.Location = new Point(8, 674);
             comparisonRangeGroup4.Name = "comparisonRangeGroup4";
             comparisonRangeGroup4.Size = new Size(371, 112);
             comparisonRangeGroup4.TabIndex = 12;
@@ -2529,7 +2529,7 @@ namespace Trade.It
             // 
             comparisonRangeApplyButton4.Location = new Point(6, 1);
             comparisonRangeApplyButton4.Name = "comparisonRangeApplyButton4";
-            comparisonRangeApplyButton4.Size = new Size(52, 23);
+            comparisonRangeApplyButton4.Size = new Size(52, 33);
             comparisonRangeApplyButton4.TabIndex = 12;
             comparisonRangeApplyButton4.Text = "تایید";
             comparisonRangeApplyButton4.UseVisualStyleBackColor = true;
@@ -2538,7 +2538,7 @@ namespace Trade.It
             // 
             comparisonRangeClearButton4.Location = new Point(60, 1);
             comparisonRangeClearButton4.Name = "comparisonRangeClearButton4";
-            comparisonRangeClearButton4.Size = new Size(52, 23);
+            comparisonRangeClearButton4.Size = new Size(52, 33);
             comparisonRangeClearButton4.TabIndex = 13;
             comparisonRangeClearButton4.Text = "پاک";
             comparisonRangeClearButton4.UseVisualStyleBackColor = true;
@@ -2555,7 +2555,7 @@ namespace Trade.It
             comparisonRangeGroup3.Controls.Add(comparisonRangeApplyButton3);
             comparisonRangeGroup3.Controls.Add(comparisonRangeClearButton3);
             comparisonRangeGroup3.Dock = DockStyle.Top;
-            comparisonRangeGroup3.Location = new Point(8, 568);
+            comparisonRangeGroup3.Location = new Point(8, 562);
             comparisonRangeGroup3.Name = "comparisonRangeGroup3";
             comparisonRangeGroup3.Size = new Size(371, 112);
             comparisonRangeGroup3.TabIndex = 13;
@@ -2628,7 +2628,7 @@ namespace Trade.It
             // 
             comparisonRangeApplyButton3.Location = new Point(6, 1);
             comparisonRangeApplyButton3.Name = "comparisonRangeApplyButton3";
-            comparisonRangeApplyButton3.Size = new Size(52, 23);
+            comparisonRangeApplyButton3.Size = new Size(52, 33);
             comparisonRangeApplyButton3.TabIndex = 10;
             comparisonRangeApplyButton3.Text = "تایید";
             comparisonRangeApplyButton3.UseVisualStyleBackColor = true;
@@ -2637,7 +2637,7 @@ namespace Trade.It
             // 
             comparisonRangeClearButton3.Location = new Point(60, 1);
             comparisonRangeClearButton3.Name = "comparisonRangeClearButton3";
-            comparisonRangeClearButton3.Size = new Size(52, 23);
+            comparisonRangeClearButton3.Size = new Size(52, 33);
             comparisonRangeClearButton3.TabIndex = 11;
             comparisonRangeClearButton3.Text = "پاک";
             comparisonRangeClearButton3.UseVisualStyleBackColor = true;
@@ -2654,7 +2654,7 @@ namespace Trade.It
             comparisonRangeGroup2.Controls.Add(comparisonRangeApplyButton2);
             comparisonRangeGroup2.Controls.Add(comparisonRangeClearButton2);
             comparisonRangeGroup2.Dock = DockStyle.Top;
-            comparisonRangeGroup2.Location = new Point(8, 456);
+            comparisonRangeGroup2.Location = new Point(8, 450);
             comparisonRangeGroup2.Name = "comparisonRangeGroup2";
             comparisonRangeGroup2.Size = new Size(371, 112);
             comparisonRangeGroup2.TabIndex = 14;
@@ -2727,7 +2727,7 @@ namespace Trade.It
             // 
             comparisonRangeApplyButton2.Location = new Point(6, 1);
             comparisonRangeApplyButton2.Name = "comparisonRangeApplyButton2";
-            comparisonRangeApplyButton2.Size = new Size(52, 23);
+            comparisonRangeApplyButton2.Size = new Size(52, 33);
             comparisonRangeApplyButton2.TabIndex = 8;
             comparisonRangeApplyButton2.Text = "تایید";
             comparisonRangeApplyButton2.UseVisualStyleBackColor = true;
@@ -2736,7 +2736,7 @@ namespace Trade.It
             // 
             comparisonRangeClearButton2.Location = new Point(60, 1);
             comparisonRangeClearButton2.Name = "comparisonRangeClearButton2";
-            comparisonRangeClearButton2.Size = new Size(52, 23);
+            comparisonRangeClearButton2.Size = new Size(52, 33);
             comparisonRangeClearButton2.TabIndex = 9;
             comparisonRangeClearButton2.Text = "پاک";
             comparisonRangeClearButton2.UseVisualStyleBackColor = true;
@@ -2753,7 +2753,7 @@ namespace Trade.It
             comparisonRangeGroup1.Controls.Add(comparisonRangeApplyButton1);
             comparisonRangeGroup1.Controls.Add(comparisonRangeClearButton1);
             comparisonRangeGroup1.Dock = DockStyle.Top;
-            comparisonRangeGroup1.Location = new Point(8, 344);
+            comparisonRangeGroup1.Location = new Point(8, 338);
             comparisonRangeGroup1.Name = "comparisonRangeGroup1";
             comparisonRangeGroup1.Size = new Size(371, 112);
             comparisonRangeGroup1.TabIndex = 15;
@@ -2826,7 +2826,7 @@ namespace Trade.It
             // 
             comparisonRangeApplyButton1.Location = new Point(6, 1);
             comparisonRangeApplyButton1.Name = "comparisonRangeApplyButton1";
-            comparisonRangeApplyButton1.Size = new Size(52, 23);
+            comparisonRangeApplyButton1.Size = new Size(52, 33);
             comparisonRangeApplyButton1.TabIndex = 6;
             comparisonRangeApplyButton1.Text = "تایید";
             comparisonRangeApplyButton1.UseVisualStyleBackColor = true;
@@ -2835,7 +2835,7 @@ namespace Trade.It
             // 
             comparisonRangeClearButton1.Location = new Point(60, 1);
             comparisonRangeClearButton1.Name = "comparisonRangeClearButton1";
-            comparisonRangeClearButton1.Size = new Size(52, 23);
+            comparisonRangeClearButton1.Size = new Size(52, 33);
             comparisonRangeClearButton1.TabIndex = 7;
             comparisonRangeClearButton1.Text = "پاک";
             comparisonRangeClearButton1.UseVisualStyleBackColor = true;
@@ -2853,7 +2853,7 @@ namespace Trade.It
             comparison2Group3.Controls.Add(comparison2ApplyButton3);
             comparison2Group3.Controls.Add(comparison2ClearButton3);
             comparison2Group3.Dock = DockStyle.Top;
-            comparison2Group3.Location = new Point(8, 232);
+            comparison2Group3.Location = new Point(8, 226);
             comparison2Group3.Name = "comparison2Group3";
             comparison2Group3.Size = new Size(371, 112);
             comparison2Group3.TabIndex = 16;
@@ -2864,7 +2864,7 @@ namespace Trade.It
             // 
             comparison2FirstComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2FirstComboBox3.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2FirstComboBox3.Location = new Point(234, 28);
+            comparison2FirstComboBox3.Location = new Point(229, 28);
             comparison2FirstComboBox3.Name = "comparison2FirstComboBox3";
             comparison2FirstComboBox3.Size = new Size(75, 33);
             comparison2FirstComboBox3.TabIndex = 0;
@@ -2882,14 +2882,14 @@ namespace Trade.It
             // 
             comparison2SecondComboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2SecondComboBox3.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2SecondComboBox3.Location = new Point(234, 68);
+            comparison2SecondComboBox3.Location = new Point(229, 68);
             comparison2SecondComboBox3.Name = "comparison2SecondComboBox3";
             comparison2SecondComboBox3.Size = new Size(75, 33);
             comparison2SecondComboBox3.TabIndex = 2;
             // 
             // comparison2FirstOffsetTextBox3
             // 
-            comparison2FirstOffsetTextBox3.Location = new Point(164, 29);
+            comparison2FirstOffsetTextBox3.Location = new Point(159, 29);
             comparison2FirstOffsetTextBox3.Name = "comparison2FirstOffsetTextBox3";
             comparison2FirstOffsetTextBox3.Size = new Size(62, 31);
             comparison2FirstOffsetTextBox3.TabIndex = 3;
@@ -2897,7 +2897,7 @@ namespace Trade.It
             // 
             // comparison2SecondOffsetTextBox3
             // 
-            comparison2SecondOffsetTextBox3.Location = new Point(164, 69);
+            comparison2SecondOffsetTextBox3.Location = new Point(159, 69);
             comparison2SecondOffsetTextBox3.Name = "comparison2SecondOffsetTextBox3";
             comparison2SecondOffsetTextBox3.Size = new Size(62, 31);
             comparison2SecondOffsetTextBox3.TabIndex = 4;
@@ -2924,7 +2924,7 @@ namespace Trade.It
             // comparison2LabelPrice3
             // 
             comparison2LabelPrice3.AutoSize = true;
-            comparison2LabelPrice3.Location = new Point(309, 31);
+            comparison2LabelPrice3.Location = new Point(304, 31);
             comparison2LabelPrice3.Name = "comparison2LabelPrice3";
             comparison2LabelPrice3.Size = new Size(55, 25);
             comparison2LabelPrice3.TabIndex = 7;
@@ -2934,7 +2934,7 @@ namespace Trade.It
             // 
             comparison2ApplyButton3.Location = new Point(6, 1);
             comparison2ApplyButton3.Name = "comparison2ApplyButton3";
-            comparison2ApplyButton3.Size = new Size(52, 23);
+            comparison2ApplyButton3.Size = new Size(52, 33);
             comparison2ApplyButton3.TabIndex = 4;
             comparison2ApplyButton3.Text = "تایید";
             comparison2ApplyButton3.UseVisualStyleBackColor = true;
@@ -2943,7 +2943,7 @@ namespace Trade.It
             // 
             comparison2ClearButton3.Location = new Point(60, 1);
             comparison2ClearButton3.Name = "comparison2ClearButton3";
-            comparison2ClearButton3.Size = new Size(52, 23);
+            comparison2ClearButton3.Size = new Size(52, 33);
             comparison2ClearButton3.TabIndex = 5;
             comparison2ClearButton3.Text = "پاک";
             comparison2ClearButton3.UseVisualStyleBackColor = true;
@@ -2961,7 +2961,7 @@ namespace Trade.It
             comparison2Group2.Controls.Add(comparison2ApplyButton2);
             comparison2Group2.Controls.Add(comparison2ClearButton2);
             comparison2Group2.Dock = DockStyle.Top;
-            comparison2Group2.Location = new Point(8, 120);
+            comparison2Group2.Location = new Point(8, 114);
             comparison2Group2.Name = "comparison2Group2";
             comparison2Group2.Size = new Size(371, 112);
             comparison2Group2.TabIndex = 17;
@@ -2972,7 +2972,7 @@ namespace Trade.It
             // 
             comparison2FirstComboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2FirstComboBox2.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2FirstComboBox2.Location = new Point(234, 28);
+            comparison2FirstComboBox2.Location = new Point(227, 28);
             comparison2FirstComboBox2.Name = "comparison2FirstComboBox2";
             comparison2FirstComboBox2.Size = new Size(75, 33);
             comparison2FirstComboBox2.TabIndex = 0;
@@ -2990,14 +2990,14 @@ namespace Trade.It
             // 
             comparison2SecondComboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2SecondComboBox2.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2SecondComboBox2.Location = new Point(234, 68);
+            comparison2SecondComboBox2.Location = new Point(227, 68);
             comparison2SecondComboBox2.Name = "comparison2SecondComboBox2";
             comparison2SecondComboBox2.Size = new Size(75, 33);
             comparison2SecondComboBox2.TabIndex = 2;
             // 
             // comparison2FirstOffsetTextBox2
             // 
-            comparison2FirstOffsetTextBox2.Location = new Point(164, 29);
+            comparison2FirstOffsetTextBox2.Location = new Point(157, 29);
             comparison2FirstOffsetTextBox2.Name = "comparison2FirstOffsetTextBox2";
             comparison2FirstOffsetTextBox2.Size = new Size(62, 31);
             comparison2FirstOffsetTextBox2.TabIndex = 3;
@@ -3005,7 +3005,7 @@ namespace Trade.It
             // 
             // comparison2SecondOffsetTextBox2
             // 
-            comparison2SecondOffsetTextBox2.Location = new Point(164, 69);
+            comparison2SecondOffsetTextBox2.Location = new Point(157, 69);
             comparison2SecondOffsetTextBox2.Name = "comparison2SecondOffsetTextBox2";
             comparison2SecondOffsetTextBox2.Size = new Size(62, 31);
             comparison2SecondOffsetTextBox2.TabIndex = 4;
@@ -3032,7 +3032,7 @@ namespace Trade.It
             // comparison2LabelPrice2
             // 
             comparison2LabelPrice2.AutoSize = true;
-            comparison2LabelPrice2.Location = new Point(309, 31);
+            comparison2LabelPrice2.Location = new Point(302, 31);
             comparison2LabelPrice2.Name = "comparison2LabelPrice2";
             comparison2LabelPrice2.Size = new Size(55, 25);
             comparison2LabelPrice2.TabIndex = 7;
@@ -3042,7 +3042,7 @@ namespace Trade.It
             // 
             comparison2ApplyButton2.Location = new Point(6, 1);
             comparison2ApplyButton2.Name = "comparison2ApplyButton2";
-            comparison2ApplyButton2.Size = new Size(52, 23);
+            comparison2ApplyButton2.Size = new Size(52, 33);
             comparison2ApplyButton2.TabIndex = 2;
             comparison2ApplyButton2.Text = "تایید";
             comparison2ApplyButton2.UseVisualStyleBackColor = true;
@@ -3051,7 +3051,7 @@ namespace Trade.It
             // 
             comparison2ClearButton2.Location = new Point(60, 1);
             comparison2ClearButton2.Name = "comparison2ClearButton2";
-            comparison2ClearButton2.Size = new Size(52, 23);
+            comparison2ClearButton2.Size = new Size(52, 33);
             comparison2ClearButton2.TabIndex = 3;
             comparison2ClearButton2.Text = "پاک";
             comparison2ClearButton2.UseVisualStyleBackColor = true;
@@ -3071,7 +3071,7 @@ namespace Trade.It
             comparison2Group1.Dock = DockStyle.Top;
             comparison2Group1.Location = new Point(8, 8);
             comparison2Group1.Name = "comparison2Group1";
-            comparison2Group1.Size = new Size(371, 112);
+            comparison2Group1.Size = new Size(371, 106);
             comparison2Group1.TabIndex = 18;
             comparison2Group1.TabStop = false;
             comparison2Group1.Text = "مقایسه قیمت:";
@@ -3080,7 +3080,7 @@ namespace Trade.It
             // 
             comparison2FirstComboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2FirstComboBox1.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2FirstComboBox1.Location = new Point(234, 28);
+            comparison2FirstComboBox1.Location = new Point(224, 28);
             comparison2FirstComboBox1.Name = "comparison2FirstComboBox1";
             comparison2FirstComboBox1.Size = new Size(75, 33);
             comparison2FirstComboBox1.TabIndex = 0;
@@ -3098,14 +3098,14 @@ namespace Trade.It
             // 
             comparison2SecondComboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comparison2SecondComboBox1.Items.AddRange(new object[] { "اولین", "بیشترین", "کمترین", "آخرین" });
-            comparison2SecondComboBox1.Location = new Point(234, 68);
+            comparison2SecondComboBox1.Location = new Point(224, 68);
             comparison2SecondComboBox1.Name = "comparison2SecondComboBox1";
             comparison2SecondComboBox1.Size = new Size(75, 33);
             comparison2SecondComboBox1.TabIndex = 2;
             // 
             // comparison2FirstOffsetTextBox1
             // 
-            comparison2FirstOffsetTextBox1.Location = new Point(164, 29);
+            comparison2FirstOffsetTextBox1.Location = new Point(154, 29);
             comparison2FirstOffsetTextBox1.Name = "comparison2FirstOffsetTextBox1";
             comparison2FirstOffsetTextBox1.Size = new Size(62, 31);
             comparison2FirstOffsetTextBox1.TabIndex = 3;
@@ -3113,7 +3113,7 @@ namespace Trade.It
             // 
             // comparison2SecondOffsetTextBox1
             // 
-            comparison2SecondOffsetTextBox1.Location = new Point(164, 69);
+            comparison2SecondOffsetTextBox1.Location = new Point(154, 69);
             comparison2SecondOffsetTextBox1.Name = "comparison2SecondOffsetTextBox1";
             comparison2SecondOffsetTextBox1.Size = new Size(62, 31);
             comparison2SecondOffsetTextBox1.TabIndex = 4;
@@ -3140,7 +3140,7 @@ namespace Trade.It
             // comparison2LabelPrice1
             // 
             comparison2LabelPrice1.AutoSize = true;
-            comparison2LabelPrice1.Location = new Point(309, 31);
+            comparison2LabelPrice1.Location = new Point(299, 31);
             comparison2LabelPrice1.Name = "comparison2LabelPrice1";
             comparison2LabelPrice1.Size = new Size(55, 25);
             comparison2LabelPrice1.TabIndex = 7;
@@ -3150,7 +3150,7 @@ namespace Trade.It
             // 
             comparison2ApplyButton1.Location = new Point(6, 1);
             comparison2ApplyButton1.Name = "comparison2ApplyButton1";
-            comparison2ApplyButton1.Size = new Size(52, 23);
+            comparison2ApplyButton1.Size = new Size(52, 33);
             comparison2ApplyButton1.TabIndex = 0;
             comparison2ApplyButton1.Text = "تایید";
             comparison2ApplyButton1.UseVisualStyleBackColor = true;
@@ -3159,7 +3159,7 @@ namespace Trade.It
             // 
             comparison2ClearButton1.Location = new Point(60, 1);
             comparison2ClearButton1.Name = "comparison2ClearButton1";
-            comparison2ClearButton1.Size = new Size(52, 23);
+            comparison2ClearButton1.Size = new Size(52, 33);
             comparison2ClearButton1.TabIndex = 1;
             comparison2ClearButton1.Text = "پاک";
             comparison2ClearButton1.UseVisualStyleBackColor = true;
@@ -3192,46 +3192,48 @@ namespace Trade.It
             maFilterGroup3.Controls.Add(maFilterPeriod2_3);
             maFilterGroup3.Controls.Add(maFilterMode3);
             maFilterGroup3.Controls.Add(maPriceMode3);
-            maFilterGroup3.Location = new Point(8, 8);
+            maFilterGroup3.Location = new Point(11, 8);
             maFilterGroup3.Name = "maFilterGroup3";
             maFilterGroup3.RightToLeft = RightToLeft.Yes;
-            maFilterGroup3.Size = new Size(365, 180);
+            maFilterGroup3.Size = new Size(346, 148);
             maFilterGroup3.TabIndex = 0;
             maFilterGroup3.TabStop = false;
             maFilterGroup3.Text = "میانگین متحرک";
             // 
             // maPeriod1Label3
             // 
-            maPeriod1Label3.Location = new Point(12, 48);
+            maPeriod1Label3.AutoSize = true;
+            maPeriod1Label3.Location = new Point(134, 39);
             maPeriod1Label3.Name = "maPeriod1Label3";
-            maPeriod1Label3.Size = new Size(82, 24);
+            maPeriod1Label3.Size = new Size(50, 25);
             maPeriod1Label3.TabIndex = 0;
             maPeriod1Label3.Text = "کوتاه";
             maPeriod1Label3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // maApplyButton3
             // 
-            maApplyButton3.Location = new Point(8, 18);
+            maApplyButton3.Location = new Point(8, 1);
             maApplyButton3.Name = "maApplyButton3";
-            maApplyButton3.Size = new Size(52, 25);
+            maApplyButton3.Size = new Size(52, 32);
             maApplyButton3.TabIndex = 1;
             maApplyButton3.Text = "تایید";
             maApplyButton3.UseVisualStyleBackColor = true;
             // 
             // maClearButton3
             // 
-            maClearButton3.Location = new Point(64, 18);
+            maClearButton3.Location = new Point(64, 1);
             maClearButton3.Name = "maClearButton3";
-            maClearButton3.Size = new Size(52, 25);
+            maClearButton3.Size = new Size(52, 32);
             maClearButton3.TabIndex = 2;
             maClearButton3.Text = "پاک";
             maClearButton3.UseVisualStyleBackColor = true;
             // 
             // maPeriod2Label3
             // 
-            maPeriod2Label3.Location = new Point(105, 48);
+            maPeriod2Label3.AutoSize = true;
+            maPeriod2Label3.Location = new Point(298, 36);
             maPeriod2Label3.Name = "maPeriod2Label3";
-            maPeriod2Label3.Size = new Size(82, 24);
+            maPeriod2Label3.Size = new Size(39, 25);
             maPeriod2Label3.TabIndex = 0;
             maPeriod2Label3.Text = "بلند";
             maPeriod2Label3.TextAlign = ContentAlignment.MiddleRight;
@@ -3239,7 +3241,7 @@ namespace Trade.It
             // maFilterPeriod1_3
             // 
             maFilterPeriod1_3.Enabled = false;
-            maFilterPeriod1_3.Location = new Point(12, 72);
+            maFilterPeriod1_3.Location = new Point(39, 39);
             maFilterPeriod1_3.Name = "maFilterPeriod1_3";
             maFilterPeriod1_3.Size = new Size(82, 31);
             maFilterPeriod1_3.TabIndex = 0;
@@ -3248,7 +3250,7 @@ namespace Trade.It
             // maFilterPeriod2_3
             // 
             maFilterPeriod2_3.Enabled = false;
-            maFilterPeriod2_3.Location = new Point(105, 72);
+            maFilterPeriod2_3.Location = new Point(201, 33);
             maFilterPeriod2_3.Name = "maFilterPeriod2_3";
             maFilterPeriod2_3.Size = new Size(82, 31);
             maFilterPeriod2_3.TabIndex = 0;
@@ -3260,10 +3262,10 @@ namespace Trade.It
             maFilterMode3.Enabled = false;
             maFilterMode3.FormattingEnabled = true;
             maFilterMode3.Items.AddRange(new object[] { "میانگین کوتاه بالاتر از میانگین بلند", "میانگین کوتاه پایین‌تر از میانگین بلند" });
-            maFilterMode3.Location = new Point(12, 105);
+            maFilterMode3.Location = new Point(12, 76);
             maFilterMode3.Name = "maFilterMode3";
             maFilterMode3.RightToLeft = RightToLeft.Yes;
-            maFilterMode3.Size = new Size(335, 33);
+            maFilterMode3.Size = new Size(325, 33);
             maFilterMode3.TabIndex = 0;
             // 
             // maPriceMode3
@@ -3272,10 +3274,10 @@ namespace Trade.It
             maPriceMode3.Enabled = false;
             maPriceMode3.FormattingEnabled = true;
             maPriceMode3.Items.AddRange(new object[] { "قیمت بالاتر از میانگین کوتاه", "قیمت پایین‌تر از میانگین بلند", "قیمت بین دو میانگین", "بدون شرط" });
-            maPriceMode3.Location = new Point(12, 137);
+            maPriceMode3.Location = new Point(12, 108);
             maPriceMode3.Name = "maPriceMode3";
             maPriceMode3.RightToLeft = RightToLeft.Yes;
-            maPriceMode3.Size = new Size(335, 33);
+            maPriceMode3.Size = new Size(325, 33);
             maPriceMode3.TabIndex = 0;
             // 
             // rsiFilterGroup3
@@ -3290,17 +3292,17 @@ namespace Trade.It
             rsiFilterGroup3.Controls.Add(rsiOperator3);
             rsiFilterGroup3.Controls.Add(rsiMinimum3);
             rsiFilterGroup3.Controls.Add(rsiMaximum3);
-            rsiFilterGroup3.Location = new Point(8, 206);
+            rsiFilterGroup3.Location = new Point(11, 159);
             rsiFilterGroup3.Name = "rsiFilterGroup3";
             rsiFilterGroup3.RightToLeft = RightToLeft.Yes;
-            rsiFilterGroup3.Size = new Size(365, 145);
+            rsiFilterGroup3.Size = new Size(345, 112);
             rsiFilterGroup3.TabIndex = 1;
             rsiFilterGroup3.TabStop = false;
             rsiFilterGroup3.Text = "شاخص قدرت نسبی (RSI)";
             // 
             // rsiPeriodLabel3
             // 
-            rsiPeriodLabel3.Location = new Point(12, 46);
+            rsiPeriodLabel3.Location = new Point(37, 46);
             rsiPeriodLabel3.Name = "rsiPeriodLabel3";
             rsiPeriodLabel3.Size = new Size(65, 24);
             rsiPeriodLabel3.TabIndex = 0;
@@ -3309,34 +3311,34 @@ namespace Trade.It
             // 
             // rsiApplyButton3
             // 
-            rsiApplyButton3.Location = new Point(8, 18);
+            rsiApplyButton3.Location = new Point(8, 1);
             rsiApplyButton3.Name = "rsiApplyButton3";
-            rsiApplyButton3.Size = new Size(52, 25);
+            rsiApplyButton3.Size = new Size(52, 31);
             rsiApplyButton3.TabIndex = 1;
             rsiApplyButton3.Text = "تایید";
             rsiApplyButton3.UseVisualStyleBackColor = true;
             // 
             // rsiClearButton3
             // 
-            rsiClearButton3.Location = new Point(64, 18);
+            rsiClearButton3.Location = new Point(64, 1);
             rsiClearButton3.Name = "rsiClearButton3";
-            rsiClearButton3.Size = new Size(52, 25);
+            rsiClearButton3.Size = new Size(52, 31);
             rsiClearButton3.TabIndex = 2;
             rsiClearButton3.Text = "پاک";
             rsiClearButton3.UseVisualStyleBackColor = true;
             // 
             // rsiConditionLabel3
             // 
-            rsiConditionLabel3.Location = new Point(92, 46);
+            rsiConditionLabel3.Location = new Point(155, 46);
             rsiConditionLabel3.Name = "rsiConditionLabel3";
-            rsiConditionLabel3.Size = new Size(112, 24);
+            rsiConditionLabel3.Size = new Size(54, 24);
             rsiConditionLabel3.TabIndex = 0;
             rsiConditionLabel3.Text = "شرط";
             rsiConditionLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // rsiMinimumLabel3
             // 
-            rsiMinimumLabel3.Location = new Point(212, 110);
+            rsiMinimumLabel3.Location = new Point(214, 37);
             rsiMinimumLabel3.Name = "rsiMinimumLabel3";
             rsiMinimumLabel3.Size = new Size(66, 32);
             rsiMinimumLabel3.TabIndex = 0;
@@ -3345,9 +3347,9 @@ namespace Trade.It
             // 
             // rsiMaximumLabel3
             // 
-            rsiMaximumLabel3.Location = new Point(290, 108);
+            rsiMaximumLabel3.Location = new Point(279, 35);
             rsiMaximumLabel3.Name = "rsiMaximumLabel3";
-            rsiMaximumLabel3.Size = new Size(64, 35);
+            rsiMaximumLabel3.Size = new Size(60, 35);
             rsiMaximumLabel3.TabIndex = 0;
             rsiMaximumLabel3.Text = "حداکثر";
             rsiMaximumLabel3.TextAlign = ContentAlignment.MiddleRight;
@@ -3368,7 +3370,7 @@ namespace Trade.It
             rsiOperator3.Enabled = false;
             rsiOperator3.FormattingEnabled = true;
             rsiOperator3.Items.AddRange(new object[] { "بین", "کمتر از", "بیشتر از" });
-            rsiOperator3.Location = new Point(92, 73);
+            rsiOperator3.Location = new Point(85, 73);
             rsiOperator3.Name = "rsiOperator3";
             rsiOperator3.RightToLeft = RightToLeft.Yes;
             rsiOperator3.Size = new Size(112, 33);
@@ -3377,7 +3379,7 @@ namespace Trade.It
             // rsiMinimum3
             // 
             rsiMinimum3.Enabled = false;
-            rsiMinimum3.Location = new Point(218, 73);
+            rsiMinimum3.Location = new Point(211, 73);
             rsiMinimum3.Name = "rsiMinimum3";
             rsiMinimum3.Size = new Size(55, 31);
             rsiMinimum3.TabIndex = 0;
@@ -3387,7 +3389,7 @@ namespace Trade.It
             // rsiMaximum3
             // 
             rsiMaximum3.Enabled = false;
-            rsiMaximum3.Location = new Point(290, 73);
+            rsiMaximum3.Location = new Point(283, 73);
             rsiMaximum3.Name = "rsiMaximum3";
             rsiMaximum3.Size = new Size(55, 31);
             rsiMaximum3.TabIndex = 0;
@@ -3406,10 +3408,10 @@ namespace Trade.It
             distanceFilterGroup3.Controls.Add(distanceHighMax3);
             distanceFilterGroup3.Controls.Add(distanceLowPeriod3);
             distanceFilterGroup3.Controls.Add(distanceLowMin3);
-            distanceFilterGroup3.Location = new Point(8, 369);
+            distanceFilterGroup3.Location = new Point(11, 274);
             distanceFilterGroup3.Name = "distanceFilterGroup3";
             distanceFilterGroup3.RightToLeft = RightToLeft.Yes;
-            distanceFilterGroup3.Size = new Size(365, 187);
+            distanceFilterGroup3.Size = new Size(345, 187);
             distanceFilterGroup3.TabIndex = 2;
             distanceFilterGroup3.TabStop = false;
             distanceFilterGroup3.Text = "فاصله قیمت از سقف و کف اخیر";
@@ -3426,18 +3428,18 @@ namespace Trade.It
             // 
             // distanceApplyButton3
             // 
-            distanceApplyButton3.Location = new Point(8, 18);
+            distanceApplyButton3.Location = new Point(8, 24);
             distanceApplyButton3.Name = "distanceApplyButton3";
-            distanceApplyButton3.Size = new Size(52, 25);
+            distanceApplyButton3.Size = new Size(52, 30);
             distanceApplyButton3.TabIndex = 1;
             distanceApplyButton3.Text = "تایید";
             distanceApplyButton3.UseVisualStyleBackColor = true;
             // 
             // distanceClearButton3
             // 
-            distanceClearButton3.Location = new Point(64, 18);
+            distanceClearButton3.Location = new Point(64, 24);
             distanceClearButton3.Name = "distanceClearButton3";
-            distanceClearButton3.Size = new Size(52, 25);
+            distanceClearButton3.Size = new Size(52, 30);
             distanceClearButton3.TabIndex = 2;
             distanceClearButton3.Text = "پاک";
             distanceClearButton3.UseVisualStyleBackColor = true;
@@ -3453,7 +3455,7 @@ namespace Trade.It
             // 
             // distanceLowPeriodLabel3
             // 
-            distanceLowPeriodLabel3.Location = new Point(18, 118);
+            distanceLowPeriodLabel3.Location = new Point(23, 118);
             distanceLowPeriodLabel3.Name = "distanceLowPeriodLabel3";
             distanceLowPeriodLabel3.Size = new Size(82, 24);
             distanceLowPeriodLabel3.TabIndex = 0;
@@ -3519,10 +3521,10 @@ namespace Trade.It
             volumePriceFilterGroup3.Controls.Add(volumePricePeriod3);
             volumePriceFilterGroup3.Controls.Add(volumePriceRatio3);
             volumePriceFilterGroup3.Controls.Add(volumePriceDirection3);
-            volumePriceFilterGroup3.Location = new Point(8, 562);
+            volumePriceFilterGroup3.Location = new Point(11, 464);
             volumePriceFilterGroup3.Name = "volumePriceFilterGroup3";
             volumePriceFilterGroup3.RightToLeft = RightToLeft.Yes;
-            volumePriceFilterGroup3.Size = new Size(365, 145);
+            volumePriceFilterGroup3.Size = new Size(345, 145);
             volumePriceFilterGroup3.TabIndex = 3;
             volumePriceFilterGroup3.TabStop = false;
             volumePriceFilterGroup3.Text = "افزایش حجم همراه با تغییر قیمت";
@@ -3538,18 +3540,18 @@ namespace Trade.It
             // 
             // volumePriceApplyButton3
             // 
-            volumePriceApplyButton3.Location = new Point(8, 18);
+            volumePriceApplyButton3.Location = new Point(8, 25);
             volumePriceApplyButton3.Name = "volumePriceApplyButton3";
-            volumePriceApplyButton3.Size = new Size(52, 25);
+            volumePriceApplyButton3.Size = new Size(52, 31);
             volumePriceApplyButton3.TabIndex = 1;
             volumePriceApplyButton3.Text = "تایید";
             volumePriceApplyButton3.UseVisualStyleBackColor = true;
             // 
             // volumePriceClearButton3
             // 
-            volumePriceClearButton3.Location = new Point(64, 18);
+            volumePriceClearButton3.Location = new Point(64, 25);
             volumePriceClearButton3.Name = "volumePriceClearButton3";
-            volumePriceClearButton3.Size = new Size(52, 25);
+            volumePriceClearButton3.Size = new Size(52, 31);
             volumePriceClearButton3.TabIndex = 2;
             volumePriceClearButton3.Text = "پاک";
             volumePriceClearButton3.UseVisualStyleBackColor = true;
@@ -3565,11 +3567,11 @@ namespace Trade.It
             // 
             // volumeDirectionLabel3
             // 
-            volumeDirectionLabel3.Location = new Point(219, 62);
+            volumeDirectionLabel3.Location = new Point(226, 62);
             volumeDirectionLabel3.Name = "volumeDirectionLabel3";
-            volumeDirectionLabel3.Size = new Size(140, 35);
+            volumeDirectionLabel3.Size = new Size(103, 35);
             volumeDirectionLabel3.TabIndex = 0;
-            volumeDirectionLabel3.Text = "جهت تغییر قیمت";
+            volumeDirectionLabel3.Text = "جهت تغییر";
             volumeDirectionLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // volumePricePeriod3
@@ -3598,10 +3600,10 @@ namespace Trade.It
             volumePriceDirection3.Enabled = false;
             volumePriceDirection3.FormattingEnabled = true;
             volumePriceDirection3.Items.AddRange(new object[] { "مثبت", "منفی", "بدون شرط" });
-            volumePriceDirection3.Location = new Point(245, 100);
+            volumePriceDirection3.Location = new Point(226, 98);
             volumePriceDirection3.Name = "volumePriceDirection3";
             volumePriceDirection3.RightToLeft = RightToLeft.Yes;
-            volumePriceDirection3.Size = new Size(100, 33);
+            volumePriceDirection3.Size = new Size(103, 33);
             volumePriceDirection3.TabIndex = 0;
             // 
             // trendStrengthFilterGroup3
@@ -3613,46 +3615,46 @@ namespace Trade.It
             trendStrengthFilterGroup3.Controls.Add(adxPeriod3);
             trendStrengthFilterGroup3.Controls.Add(adxMinimum3);
             trendStrengthFilterGroup3.Controls.Add(adxDirection3);
-            trendStrengthFilterGroup3.Location = new Point(8, 725);
+            trendStrengthFilterGroup3.Location = new Point(11, 609);
             trendStrengthFilterGroup3.Name = "trendStrengthFilterGroup3";
             trendStrengthFilterGroup3.RightToLeft = RightToLeft.Yes;
-            trendStrengthFilterGroup3.Size = new Size(365, 151);
+            trendStrengthFilterGroup3.Size = new Size(346, 151);
             trendStrengthFilterGroup3.TabIndex = 4;
             trendStrengthFilterGroup3.TabStop = false;
             trendStrengthFilterGroup3.Text = "قدرت روند (ADX)";
             // 
             // adxPeriodLabel3
             // 
-            adxPeriodLabel3.Location = new Point(12, 27);
+            adxPeriodLabel3.Location = new Point(78, 39);
             adxPeriodLabel3.Name = "adxPeriodLabel3";
-            adxPeriodLabel3.Size = new Size(98, 45);
+            adxPeriodLabel3.Size = new Size(90, 33);
             adxPeriodLabel3.TabIndex = 0;
             adxPeriodLabel3.Text = "دوره ADX";
             adxPeriodLabel3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // trendStrengthApplyButton3
             // 
-            trendStrengthApplyButton3.Location = new Point(250, 18);
+            trendStrengthApplyButton3.Location = new Point(8, 5);
             trendStrengthApplyButton3.Name = "trendStrengthApplyButton3";
-            trendStrengthApplyButton3.Size = new Size(52, 25);
+            trendStrengthApplyButton3.Size = new Size(52, 31);
             trendStrengthApplyButton3.TabIndex = 1;
             trendStrengthApplyButton3.Text = "تایید";
             trendStrengthApplyButton3.UseVisualStyleBackColor = true;
             // 
             // trendStrengthClearButton3
             // 
-            trendStrengthClearButton3.Location = new Point(306, 18);
+            trendStrengthClearButton3.Location = new Point(64, 5);
             trendStrengthClearButton3.Name = "trendStrengthClearButton3";
-            trendStrengthClearButton3.Size = new Size(52, 25);
+            trendStrengthClearButton3.Size = new Size(52, 31);
             trendStrengthClearButton3.TabIndex = 2;
             trendStrengthClearButton3.Text = "پاک";
             trendStrengthClearButton3.UseVisualStyleBackColor = true;
             // 
             // adxMinimumLabel3
             // 
-            adxMinimumLabel3.Location = new Point(108, 39);
+            adxMinimumLabel3.Location = new Point(183, 39);
             adxMinimumLabel3.Name = "adxMinimumLabel3";
-            adxMinimumLabel3.Size = new Size(136, 31);
+            adxMinimumLabel3.Size = new Size(111, 31);
             adxMinimumLabel3.TabIndex = 0;
             adxMinimumLabel3.Text = "حداقل قدرت روند";
             adxMinimumLabel3.TextAlign = ContentAlignment.MiddleRight;
@@ -3660,7 +3662,7 @@ namespace Trade.It
             // adxPeriod3
             // 
             adxPeriod3.Enabled = false;
-            adxPeriod3.Location = new Point(12, 75);
+            adxPeriod3.Location = new Point(78, 75);
             adxPeriod3.Name = "adxPeriod3";
             adxPeriod3.Size = new Size(82, 31);
             adxPeriod3.TabIndex = 0;
@@ -3670,7 +3672,7 @@ namespace Trade.It
             // adxMinimum3
             // 
             adxMinimum3.Enabled = false;
-            adxMinimum3.Location = new Point(122, 75);
+            adxMinimum3.Location = new Point(197, 75);
             adxMinimum3.Name = "adxMinimum3";
             adxMinimum3.Size = new Size(82, 31);
             adxMinimum3.TabIndex = 0;
@@ -3686,24 +3688,24 @@ namespace Trade.It
             adxDirection3.Location = new Point(12, 110);
             adxDirection3.Name = "adxDirection3";
             adxDirection3.RightToLeft = RightToLeft.Yes;
-            adxDirection3.Size = new Size(333, 33);
+            adxDirection3.Size = new Size(323, 33);
             adxDirection3.TabIndex = 0;
             // 
             // filterCountLabel3
             // 
             filterCountLabel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            filterCountLabel3.Location = new Point(132, 924);
+            filterCountLabel3.Location = new Point(32, 804);
             filterCountLabel3.Name = "filterCountLabel3";
-            filterCountLabel3.Size = new Size(198, 25);
+            filterCountLabel3.Size = new Size(301, 20);
             filterCountLabel3.TabIndex = 2;
             filterCountLabel3.Text = "---";
             filterCountLabel3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // clearFiltersButton3
             // 
-            clearFiltersButton3.Location = new Point(8, 924);
+            clearFiltersButton3.Location = new Point(122, 766);
             clearFiltersButton3.Name = "clearFiltersButton3";
-            clearFiltersButton3.Size = new Size(116, 25);
+            clearFiltersButton3.Size = new Size(116, 35);
             clearFiltersButton3.TabIndex = 1;
             clearFiltersButton3.Text = "پاک کردن همه";
             clearFiltersButton3.UseVisualStyleBackColor = true;
@@ -4003,9 +4005,9 @@ namespace Trade.It
             ichimokuPriceEnteredCloudFromBelow4.Location = new Point(149, 211);
             ichimokuPriceEnteredCloudFromBelow4.Name = "ichimokuPriceEnteredCloudFromBelow4";
             ichimokuPriceEnteredCloudFromBelow4.RightToLeft = RightToLeft.Yes;
-            ichimokuPriceEnteredCloudFromBelow4.Size = new Size(177, 29);
+            ichimokuPriceEnteredCloudFromBelow4.Size = new Size(173, 29);
             ichimokuPriceEnteredCloudFromBelow4.TabIndex = 14;
-            ichimokuPriceEnteredCloudFromBelow4.Text = "خروج از ابر از پایین";
+            ichimokuPriceEnteredCloudFromBelow4.Text = "ورود به ابر از پایین";
             ichimokuPriceEnteredCloudFromBelow4.UseVisualStyleBackColor = true;
             // 
             // ichimokuPriceAboveKijun4
@@ -4190,12 +4192,12 @@ namespace Trade.It
             // macdCrossBelowZero4
             // 
             macdCrossBelowZero4.AutoSize = true;
-            macdCrossBelowZero4.Location = new Point(98, 101);
+            macdCrossBelowZero4.Location = new Point(113, 100);
             macdCrossBelowZero4.Name = "macdCrossBelowZero4";
             macdCrossBelowZero4.RightToLeft = RightToLeft.Yes;
-            macdCrossBelowZero4.Size = new Size(220, 29);
+            macdCrossBelowZero4.Size = new Size(206, 29);
             macdCrossBelowZero4.TabIndex = 5;
-            macdCrossBelowZero4.Text = "عبور از بالای به زیر صفر";
+            macdCrossBelowZero4.Text = "عبور از بالا به زیر صفر";
             macdCrossBelowZero4.UseVisualStyleBackColor = true;
             // 
             // macdApplyButton4
@@ -4273,9 +4275,9 @@ namespace Trade.It
             aoBelowZero4.Location = new Point(44, 68);
             aoBelowZero4.Name = "aoBelowZero4";
             aoBelowZero4.RightToLeft = RightToLeft.Yes;
-            aoBelowZero4.Size = new Size(165, 29);
+            aoBelowZero4.Size = new Size(160, 29);
             aoBelowZero4.TabIndex = 3;
-            aoBelowZero4.Text = "مقدار اپایین صفر";
+            aoBelowZero4.Text = "مقدار پایین صفر";
             aoBelowZero4.UseVisualStyleBackColor = true;
             // 
             // aoCrossAboveZero4
@@ -4324,7 +4326,7 @@ namespace Trade.It
             filterCountLabel4.Location = new Point(86, 1066);
             filterCountLabel4.Name = "filterCountLabel4";
             filterCountLabel4.RightToLeft = RightToLeft.Yes;
-            filterCountLabel4.Size = new Size(218, 31);
+            filterCountLabel4.Size = new Size(192, 31);
             filterCountLabel4.TabIndex = 2;
             filterCountLabel4.Text = "کل: ۰    پیدا شده: ۰";
             filterCountLabel4.TextAlign = ContentAlignment.MiddleCenter;
