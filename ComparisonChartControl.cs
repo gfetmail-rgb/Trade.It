@@ -10,6 +10,7 @@ namespace Trade.It
         private readonly List<ComparisonChartSeries> series = new();
         private readonly HashSet<string> hiddenSymbols = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, RectangleF> legendHitAreas = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Color> customSeriesColors = new(StringComparer.OrdinalIgnoreCase);
         private TradingChartType chartType = TradingChartType.Candlestick;
         private DateTime fullStart, fullEnd, viewStart, viewEnd;
         private bool panning;
@@ -41,7 +42,10 @@ namespace Trade.It
             hiddenSymbols.Clear();
             legendHitAreas.Clear();
             series.AddRange(values.Where(x => x.Points.Count > 0)
-                .Select(x => new ComparisonChartSeries(x.Symbol, x.Points.OrderBy(p => p.Date).ToList(), x.Color)));
+                .Select(x => new ComparisonChartSeries(
+                    x.Symbol,
+                    x.Points.OrderBy(p => p.Date).ToList(),
+                    customSeriesColors.TryGetValue(x.Symbol, out var savedColor) ? savedColor : x.Color)));
             if (series.Count == 0)
                 fullStart = fullEnd = viewStart = viewEnd = DateTime.Today;
             else
@@ -307,6 +311,34 @@ namespace Trade.It
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (e.Button == MouseButtons.Right)
+            {
+                var clickedLegend = legendHitAreas.FirstOrDefault(x => x.Value.Contains(e.Location));
+                if (!string.IsNullOrEmpty(clickedLegend.Key))
+                {
+                    var seriesIndex = series.FindIndex(x =>
+                        string.Equals(x.Symbol, clickedLegend.Key, StringComparison.OrdinalIgnoreCase));
+                    if (seriesIndex >= 0)
+                    {
+                        var current = series[seriesIndex];
+                        using var colorDialog = new ColorDialog
+                        {
+                            Color = current.Color,
+                            FullOpen = true,
+                            AnyColor = true
+                        };
+
+                        if (colorDialog.ShowDialog(FindForm()) == DialogResult.OK)
+                        {
+                            series[seriesIndex] = current with { Color = colorDialog.Color };
+                            customSeriesColors[current.Symbol] = colorDialog.Color;
+                            Invalidate();
+                        }
+                    }
+                    return;
+                }
+            }
+
             if (e.Button == MouseButtons.Left)
             {
                 var hit = drawingToolHitAreas.FirstOrDefault(x => x.Value.Contains(e.Location));
